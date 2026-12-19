@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUCKY DICE - Register</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --card: #16161a;
+      --border: #2c1a1d;
+      --input-bg: #101013;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-glow: rgba(220, 38, 38, 0.35);
+      --text: #f5f5f5;
+      --muted: #a1a1aa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #2a0a0e 0%, var(--bg) 55%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(220, 38, 38, 0.08);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .logo-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      box-shadow: 0 6px 18px var(--red-glow);
+      font-size: 26px;
+    }
+
+    .brand h1 {
+      margin: 0 0 4px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #fff;
+    }
+
+    .brand h1 span {
+      color: var(--red);
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field { margin-bottom: 15px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #d4d4d8;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #2e2e36;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px var(--red-glow);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--red-glow);
+      transition: transform 0.1s, filter 0.2s;
+    }
+
+    button:hover { filter: brightness(1.08); }
+    button:active { transform: scale(0.98); }
+
+    .msg {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #fca5a5;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .footer-link {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-link a {
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <form class="card" id="registerForm">
+    <div class="brand">
+      <div class="logo-badge" aria-hidden="true">🎲</div>
+      <h1>LUCKY <span>DICE</span></h1>
+      <p>အကောင့်သစ် ဖွင့်ရန် အချက်အလက်များ ဖြည့်သွင်းပါ</p>
+    </div>
+
+    <div class="field">
+      <label for="phone">ဖုန်းနံပါတ် သို့မဟုတ် Username</label>
+      <input id="phone" name="phone" placeholder="09xxxxxxxxx" required />
+    </div>
+
+    <div class="field">
+      <label for="password">စကားဝှက်</label>
+      <input id="password" name="password" type="password" minlength="6" placeholder="အနည်းဆုံး ၆ လုံး" required />
+    </div>
+
+    <div class="field">
+      <label for="confirmPassword">စကားဝှက် အတည်ပြုရန်</label>
+      <input id="confirmPassword" name="confirmPassword" type="password" minlength="6" placeholder="စကားဝှက် ပြန်ရိုက်ပါ" required />
+    </div>
+
+    <button type="submit">Register</button>
+    <div class="msg" id="msg"></div>
+
+    <div class="footer-link">
+      အကောင့်ရှိပြီးသားလား? <a href="#">Login ဝင်ရန်</a>
+    </div>
+  </form>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+
+      if (data.password !== data.confirmPassword) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = "စကားဝှက်နှစ်ခု မတူညီပါ။";
+        return;
+      }
+
+      msg.style.color = "#86efac";
+      msg.textContent = `Demo submit: ${data.phone} (backend API ချိတ်ရန် လိုသည်)`;
+    });
+  </script>
+</body>
+</html>
