@@ -115,11 +115,11 @@
     }
     .chip-btn.active { border-color: var(--red); background: rgba(220,38,38,0.24); color: #fff; }
 
-    /* Lucky Dice */
+    /* Lucky Dice & ခြောက်ကောင်ဂျင် */
     .dice-stage { display: flex; justify-content: center; gap: 16px; margin: 12px 0; }
     .die {
-      width: 72px; height: 72px; display: grid; place-items: center; border-radius: 14px;
-      background: #101013; border: 2px solid var(--red); font-size: 38px; box-shadow: 0 0 18px var(--red-glow);
+      width: 76px; height: 76px; display: grid; place-items: center; border-radius: 14px;
+      background: #101013; border: 2px solid var(--red); font-size: 40px; box-shadow: 0 0 18px var(--red-glow);
     }
     .die.rolling { animation: shakeDice 0.14s linear infinite; }
     @keyframes shakeDice {
@@ -135,6 +135,15 @@
     .dice-bet-btn strong { display: block; font-size: 13px; }
     .dice-bet-btn span { font-size: 11px; color: #fca5a5; }
     .dice-bet-btn.active { border-color: var(--red); background: rgba(220,38,38,0.24); }
+
+    .animal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+    .animal-btn {
+      padding: 10px 6px; border-radius: 10px; border: 1px solid #333;
+      background: #101013; color: #fff; cursor: pointer; text-align: center;
+    }
+    .animal-btn .a-icon { font-size: 26px; display: block; line-height: 1.1; }
+    .animal-btn .a-name { font-size: 12px; font-weight: 700; margin-top: 4px; display: block; }
+    .animal-btn.active { border-color: var(--red); background: rgba(220,38,38,0.24); }
 
     /* Spin Wheel */
     .wheel-wrap { position: relative; width: 220px; height: 220px; margin: 10px auto 14px; }
@@ -274,11 +283,11 @@
     <div id="mainSection" class="hidden">
       <div class="topbar">
         <span id="userLabel">User</span>
-        <span class="points">Points: <span id="pointsValue">100000</span></span>
+        <span class="points">Points: <span id="pointsValue">0</span></span>
         <button type="button" class="mini-btn" id="soundToggleBtn" title="Sound On/Off">🔊</button>
       </div>
 
-      <!-- Home Lobby (7 Games) -->
+      <!-- Home Lobby (8 Games) -->
       <div id="viewGames">
         <div class="game-grid">
           <button class="game-tile" type="button" data-open="dice"><div class="icon">🎲</div><div class="name">1. Lucky Dice</div><div class="sub">2–6 / 7 / 8–12</div></button>
@@ -287,7 +296,8 @@
           <button class="game-tile" type="button" data-open="number"><div class="icon">🔢</div><div class="name">4. Lucky Number</div><div class="sub">1–10 (နိုင် 3ဆ)</div></button>
           <button class="game-tile" type="button" data-open="oddeven"><div class="icon">⚖️</div><div class="name">5. Odd / Even</div><div class="sub">မ / စုံ (နိုင် 1:1)</div></button>
           <button class="game-tile" type="button" data-open="2d3d"><div class="icon">🎯</div><div class="name">6. 2D / 3D</div><div class="sub">2D x80 / 3D x500</div></button>
-          <button class="game-tile" type="button" data-open="abcd" style="grid-column: span 2;"><div class="icon">🂡</div><div class="name">7. ABCD (ဒိုင်နှင့် ယှဉ်ပြိုင်)</div><div class="sub">A/B/C/D ၂ ကပ်စီ • 0–3 ဆွဲ • အပွင့်တူ ဆလျော်</div></button>
+          <button class="game-tile" type="button" data-open="abcd"><div class="icon">🂡</div><div class="name">7. ABCD</div><div class="sub">A/B/C/D • အပွင့်တူ</div></button>
+          <button class="game-tile" type="button" data-open="animals"><div class="icon">🐅</div><div class="name">8. ခြောက်ကောင်ဂျင်</div><div class="sub">အကောင် ၆ မျိုး • 2 တုံး</div></button>
         </div>
         <button class="ghost-btn" id="logoutBtn" type="button">Logout</button>
       </div>
@@ -427,6 +437,23 @@
             <button class="primary-btn" id="playAbcdBtn" type="button">Deal ABCD (0–3 ဆွဲ • အပွင့်တူ ဆလျော်)</button>
           </div>
 
+          <!-- 8. ခြောက်ကောင်ဂျင် -->
+          <div id="game-animals" class="game-subview hidden">
+            <div class="dice-stage">
+              <div class="die" id="animalDie1">🐅</div>
+              <div class="die" id="animalDie2">🐘</div>
+            </div>
+            <div class="animal-grid" id="animalGrid">
+              <button type="button" class="animal-btn active" data-animal="tiger"><span class="a-icon">🐅</span><span class="a-name">ကျား</span></button>
+              <button type="button" class="animal-btn" data-animal="elephant"><span class="a-icon">🐘</span><span class="a-name">ဆင်</span></button>
+              <button type="button" class="animal-btn" data-animal="turtle"><span class="a-icon">🐢</span><span class="a-name">လိပ်</span></button>
+              <button type="button" class="animal-btn" data-animal="fish"><span class="a-icon">🐟</span><span class="a-name">ငါး</span></button>
+              <button type="button" class="animal-btn" data-animal="shrimp"><span class="a-icon">🦐</span><span class="a-name">ပုစွန်</span></button>
+              <button type="button" class="animal-btn" data-animal="chicken"><span class="a-icon">🐓</span><span class="a-name">ကြက်</span></button>
+            </div>
+            <button class="primary-btn" id="rollAnimalsBtn" type="button">လှိမ့်မည် (1 တုံး 1:1 • 2 တုံး x2)</button>
+          </div>
+
           <div class="msg" id="gameMsg"></div>
         </div>
       </div>
@@ -520,7 +547,7 @@
 
     function getUserBalance(user) {
       const b = readJSON("ld_balances", memoryBalances);
-      if (typeof b[user] !== "number") { b[user] = 100000; memoryBalances[user] = 100000; writeJSON("ld_balances", b); }
+      if (typeof b[user] !== "number") { b[user] = 0; memoryBalances[user] = 0; writeJSON("ld_balances", b); }
       return b[user];
     }
     function setUserBalance(user, val) {
@@ -536,8 +563,17 @@
     const registerForm = document.getElementById("registerForm"), loginForm = document.getElementById("loginForm"), authMsg = document.getElementById("authMsg");
     const userLabel = document.getElementById("userLabel"), pointsValue = document.getElementById("pointsValue"), gameMsg = document.getElementById("gameMsg");
 
-    let currentUser = "", points = 100000, currentBet = 100, selectedDiceBet = "low", selectedPb = "player", selectedNum = 1, selectedOe = "odd", selected2d3d = "2d", selectedAbcd = "A", walletMode = "deposit", wheelRotation = 0;
+    let currentUser = "", points = 0, currentBet = 100, selectedDiceBet = "low", selectedPb = "player", selectedNum = 1, selectedOe = "odd", selected2d3d = "2d", selectedAbcd = "A", selectedAnimal = "tiger", walletMode = "deposit", wheelRotation = 0;
     const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+    const animals = [
+      { key: "tiger", icon: "🐅", name: "ကျား" },
+      { key: "elephant", icon: "🐘", name: "ဆင်" },
+      { key: "turtle", icon: "🐢", name: "လိပ်" },
+      { key: "fish", icon: "🐟", name: "ငါး" },
+      { key: "shrimp", icon: "🦐", name: "ပုစွန်" },
+      { key: "chicken", icon: "🐓", name: "ကြက်" }
+    ];
 
     const ranks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
     const suits = [
@@ -614,7 +650,7 @@
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => { sfxClick(); showNav(btn.dataset.nav); }));
 
     const activeTitle = document.getElementById("activeGameTitle");
-    const gameTitles = { dice: "1. Lucky Dice", wheel: "2. Spin Wheels (12 ကွက်)", pb: "3. Player & Banker (2 Cards)", number: "4. Lucky Number (1–10)", oddeven: "5. Odd / Even", "2d3d": "6. 2D / 3D", abcd: "7. ABCD Game" };
+    const gameTitles = { dice: "1. Lucky Dice", wheel: "2. Spin Wheels (12 ကွက်)", pb: "3. Player & Banker (2 Cards)", number: "4. Lucky Number (1–10)", oddeven: "5. Odd / Even", "2d3d": "6. 2D / 3D", abcd: "7. ABCD Game", animals: "8. ခြောက်ကောင်ဂျင်" };
     document.querySelectorAll(".game-tile").forEach((tile) => tile.addEventListener("click", () => {
       sfxClick(); const g = tile.dataset.open; activeTitle.textContent = gameTitles[g]; gameMsg.textContent = "";
       document.querySelectorAll(".game-subview").forEach((v) => v.classList.add("hidden"));
@@ -778,6 +814,29 @@
         const loss = currentBet * dealer.mult;
         updatePoints(-loss, `${selectedAbcd} ရှုံး (ဒိုင် ${dealer.score} vs ${selectedAbcd} ${pick.score})${dealer.mult > 1 ? ` • ဒိုင်အပွင့်တူ x${dealer.mult}` : ""} -${loss}`, false);
       }
+    });
+
+    // 8. ခြောက်ကောင်ဂျင် (2 Animal Dice)
+    document.querySelectorAll("[data-animal]").forEach((btn) => btn.addEventListener("click", () => {
+      sfxClick(); selectedAnimal = btn.dataset.animal;
+      document.querySelectorAll("[data-animal]").forEach((b) => b.classList.toggle("active", b === btn));
+    }));
+    document.getElementById("rollAnimalsBtn").addEventListener("click", () => {
+      if (!canBet()) return; sfxClick();
+      const d1El = document.getElementById("animalDie1"), d2El = document.getElementById("animalDie2");
+      d1El.classList.add("rolling"); d2El.classList.add("rolling");
+      gameMsg.style.color = "#d4d4d8"; gameMsg.textContent = "အကောင် ၆ မျိုး အံစာတုံး လှိမ့်နေသည်...";
+      setTimeout(() => {
+        d1El.classList.remove("rolling"); d2El.classList.remove("rolling");
+        const a1 = animals[Math.floor(Math.random() * animals.length)];
+        const a2 = animals[Math.floor(Math.random() * animals.length)];
+        d1El.textContent = a1.icon; d2El.textContent = a2.icon;
+        const matchCount = (a1.key === selectedAnimal ? 1 : 0) + (a2.key === selectedAnimal ? 1 : 0);
+        const pickedObj = animals.find((a) => a.key === selectedAnimal);
+        if (matchCount === 2) updatePoints(currentBet * 2, `${a1.name} / ${a2.name} — ${pickedObj.name} ၂ တုံးလုံးကျ! WIN x2 +${currentBet * 2}`, true);
+        else if (matchCount === 1) updatePoints(currentBet, `${a1.name} / ${a2.name} — ${pickedObj.name} ၁ တုံးကျ! WIN +${currentBet}`, true);
+        else updatePoints(-currentBet, `${a1.name} / ${a2.name} — LOSE! -${currentBet}`, false);
+      }, 850);
     });
 
     // Copy & Wallet
