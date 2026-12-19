@@ -3,593 +3,336 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUCKY DICE — Member &amp; Unit Control</title>
+  <title>LUCKY DICE</title>
   <style>
     :root {
-      --bg: #070709;
-      --card: #121216;
-      --card-2: #191920;
-      --border: #2b2b35;
+      --bg: #08080a;
+      --panel: #131318;
+      --line: #2a2a34;
       --red: #dc2626;
-      --red-bright: #ef4444;
-      --red-dark: #7f1d1d;
+      --red-2: #991b1b;
       --text: #f4f4f6;
       --muted: #a1a1aa;
-      --ok: #22c55e;
-      --warn: #f59e0b;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #350707 0%, var(--bg) 52%);
+      background: linear-gradient(180deg, #280606 0%, var(--bg) 280px);
       color: var(--text);
       min-height: 100vh;
-      padding: 14px;
     }
-    .wrap { max-width: 560px; margin: 0 auto 40px; }
-    .brand {
-      text-align: center;
-      padding: 18px 14px;
-      border: 1px solid var(--red-dark);
-      background: linear-gradient(180deg, rgba(127,29,29,0.28), rgba(18,18,22,0.96));
-      border-radius: 16px;
-      margin-bottom: 14px;
+    .page { max-width: 540px; margin: 0 auto; padding: 16px 14px 48px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--panel); margin-bottom: 14px;
     }
-    .brand h1 { margin: 0; color: var(--red-bright); letter-spacing: 3px; font-size: 28px; }
-    .brand p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .brand { font-weight: 900; letter-spacing: 2px; color: #ef4444; font-size: 20px; }
+    .nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+    .nav button {
+      padding: 10px 6px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--panel); color: var(--muted); font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .nav button.active { background: var(--red); color: #fff; border-color: var(--red); }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 14px; padding: 16px; margin-bottom: 12px;
     }
-    .card.admin-card {
-      border-color: var(--red-bright);
-      box-shadow: 0 0 0 1px rgba(220,38,38,0.2) inset;
-    }
-    h2, h3 { margin: 0 0 12px; font-size: 17px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-    .tab {
-      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--muted); font-weight: 700; cursor: pointer;
-    }
-    .tab.active { background: var(--red); color: #fff; border-color: var(--red); }
-    .quick-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .nav-btn {
-      padding: 11px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--red-dark);
-      background: #1a0b0d;
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-    }
-    .nav-btn.primary {
-      background: var(--red);
-      border-color: var(--red-bright);
-    }
-    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .chip {
-      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .chip.active { background: var(--red-dark); color: #fff; border-color: var(--red-bright); }
+    .hidden { display: none !important; }
     label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
     input, select {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #0a0a0d; color: var(--text); font-size: 15px;
+      width: 100%; padding: 11px; border-radius: 10px;
+      border: 1px solid var(--line); background: #0b0b0e; color: var(--text); font-size: 15px;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    button.btn {
+    .btn {
       width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 10px;
       background: var(--red); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
     }
-    button.btn.dark { background: #27272f; }
-    button.btn.green { background: #15803d; }
+    .btn.ghost { background: #26262e; }
+    .btn.ok { background: #15803d; }
+    .link-btn {
+      background: none; border: 0; color: #f87171; text-decoration: underline;
+      cursor: pointer; padding: 8px 0; font-size: 13px;
+    }
+    .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .game-tile {
+      border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+      background: #0d0d11; text-align: center; cursor: pointer;
+    }
+    .game-tile.selected { border-color: #ef4444; background: #220b0d; }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .balance { font-size: 26px; font-weight: 800; color: #fca5a5; }
-    .msg { margin-top: 10px; font-size: 13px; color: #fca5a5; min-height: 18px; }
-    .hidden { display: none !important; }
-    .log-item {
-      border: 1px solid var(--border); background: #0c0c10;
-      border-radius: 12px; padding: 11px; margin-bottom: 8px; font-size: 13px;
-    }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
-    .pending { background: rgba(245,158,11,.2); color: var(--warn); }
-    .approved { background: rgba(34,197,94,.2); color: var(--ok); }
-    .rejected { background: rgba(220,38,38,.25); color: #f87171; }
-    .actions { display: flex; gap: 8px; margin-top: 9px; }
-    .actions button {
-      flex: 1; padding: 9px; border: 0; border-radius: 8px;
-      font-weight: 700; cursor: pointer; color: #fff;
-    }
-    .approve-btn { background: #16a34a; }
-    .reject-btn { background: #991b1b; }
-    .note-box {
-      font-size: 12px; color: var(--muted); background: #0b0b0e;
-      border-left: 3px solid var(--red); padding: 10px 12px; border-radius: 8px;
-    }
-    .dice-row { display: flex; gap: 10px; margin: 10px 0; }
-    .dice-box {
-      flex: 1; text-align: center; padding: 14px; border-radius: 12px;
-      background: #0a0a0d; border: 1px solid var(--border); font-size: 24px; font-weight: 800;
-    }
+    .log { border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 13px; background: #0d0d11; }
+    .msg { margin-top: 8px; font-size: 13px; color: #fca5a5; min-height: 18px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="brand">
-      <h1>LUCKY DICE</h1>
-      <p>Red &amp; Black Member Portal • Admin Unit Control</p>
+  <div class="page">
+    <div class="topbar">
+      <div class="brand">LUCKY DICE</div>
+      <div id="session-info" style="font-size:12px;color:var(--muted);">Guest</div>
     </div>
 
-    <!-- Auth Card -->
-    <div id="auth-box" class="card">
-      <div class="tabs">
-        <button id="tab-login" class="tab active" onclick="switchTab('login')">Login</button>
-        <button id="tab-register" class="tab" onclick="switchTab('register')">Register</button>
+    <!-- Separate Page: Login -->
+    <section id="page-login" class="card">
+      <h2 style="margin:0 0 8px;">Login</h2>
+      <label>Phone Number</label>
+      <input id="login-phone" type="tel" placeholder="09xxxxxxxxx" />
+      <label>Password</label>
+      <input id="login-pass" type="password" placeholder="Password" />
+      <button class="btn" onclick="doLogin()">Login</button>
+      <button class="link-btn" onclick="showPage('page-register')">Account မရှိသေးဘူးလား? Register</button>
+      <div id="login-msg" class="msg"></div>
+    </section>
+
+    <!-- Separate Page: Register -->
+    <section id="page-register" class="card hidden">
+      <h2 style="margin:0 0 8px;">Register</h2>
+      <label>Phone Number</label>
+      <input id="reg-phone" type="tel" placeholder="09xxxxxxxxx" />
+      <label>Password</label>
+      <input id="reg-pass" type="password" placeholder="Password" />
+      <button class="btn" onclick="doRegister()">Register</button>
+      <button class="link-btn" onclick="showPage('page-login')">Account ရှိပြီးသားလား? Login</button>
+      <div id="reg-msg" class="msg"></div>
+    </section>
+
+    <!-- Logged-in Navigation (Unit Control tab ONLY for 09458442142) -->
+    <nav id="app-nav" class="nav hidden">
+      <button id="tab-games" class="active" onclick="showPage('page-games')">Games</button>
+      <button id="tab-wallet" onclick="showPage('page-wallet')">ငွေသွင်း/ထုတ်</button>
+      <button id="tab-contact" onclick="showPage('page-contact')">ဆက်သွယ်ရန်</button>
+      <button id="tab-admin" class="hidden" onclick="showPage('page-admin')">Unit Ctrl</button>
+    </nav>
+
+    <!-- Separate Page: Games -->
+    <section id="page-games" class="card hidden">
+      <div class="row" style="margin-bottom:10px;">
+        <strong>Balance: <span id="bal-games" style="color:#f87171;">0</span></strong>
+        <button class="link-btn" onclick="doLogout()">Logout</button>
       </div>
-
-      <div id="login-form">
-        <label>Phone Number</label>
-        <input id="login-phone" type="tel" placeholder="09458442142" />
-        <label>Password</label>
-        <input id="login-pass" type="password" placeholder="Password" />
-        <button class="btn" onclick="handleLogin()">Login ဝင်မယ်</button>
+      <div class="game-grid">
+        <div id="g-dice" class="game-tile selected" onclick="selectGame('Dice')">🎲<br /><strong>Dice</strong></div>
+        <div id="g-slot" class="game-tile" onclick="selectGame('Slot')">🎰<br /><strong>Slot</strong></div>
       </div>
+      <label>Bet Amount</label>
+      <input id="bet-amt" type="number" min="100" value="100" />
+      <button class="btn" onclick="playGame()">Play <span id="active-game-label">Dice</span></button>
+      <div id="game-msg" class="msg"></div>
+    </section>
 
-      <div id="register-form" class="hidden">
-        <label>Phone Number</label>
-        <input id="reg-phone" type="tel" placeholder="09xxxxxxxxx" />
-        <label>Password</label>
-        <input id="reg-pass" type="password" placeholder="Password" />
-        <button class="btn" onclick="handleRegister()">Account အသစ်ဖွင့်မယ်</button>
+    <!-- Separate Page: Deposit / Withdraw -->
+    <section id="page-wallet" class="card hidden">
+      <div class="row" style="margin-bottom:10px;">
+        <strong>Balance: <span id="bal-wallet" style="color:#f87171;">0</span></strong>
+        <button class="link-btn" onclick="doLogout()">Logout</button>
       </div>
+      <label>ငွေသွင်း / ငွေထုတ်</label>
+      <select id="tx-type">
+        <option value="deposit">ငွေသွင်း (Deposit)</option>
+        <option value="withdraw">ငွေထုတ် (Withdraw)</option>
+      </select>
+      <label>Amount</label>
+      <input id="tx-amt" type="number" min="1" placeholder="10000" />
+      <label>Payment Note</label>
+      <input id="tx-note" type="text" placeholder="KBZPay / Wave" />
+      <button class="btn" onclick="sendTx()">တောင်းဆိုမှု ပို့မယ်</button>
+      <div id="tx-msg" class="msg"></div>
+      <div id="my-tx-list"></div>
+    </section>
 
-      <div id="auth-msg" class="msg"></div>
-      <div class="note-box" style="margin-top:12px;">
-        Demo Admin: <strong>09458442142</strong> / <strong>admin123</strong> (Live သုံးမယ်ဆိုရင် Backend/Database ချိတ်ပါ။)
+    <!-- Separate Page: Contact Admin -->
+    <section id="page-contact" class="card hidden">
+      <h3 style="margin:0 0 8px;">Admin သို့ဆက်သွယ်ရန်</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">Admin Phone: <strong>09458442142</strong></p>
+      <div class="game-grid">
+        <a class="btn" style="text-align:center;text-decoration:none;margin:0;" href="tel:09458442142">ဖုန်းခေါ်မယ်</a>
+        <a class="btn ghost" style="text-align:center;text-decoration:none;margin:0;" href="sms:09458442142">SMS ပို့မယ်</a>
       </div>
-    </div>
+    </section>
 
-    <!-- Logged-in Area -->
-    <div id="user-box" class="hidden">
-      <div class="card">
-        <div class="row">
-          <div>
-            <div style="font-size:12px;color:var(--muted);">Logged in Account</div>
-            <strong id="current-user-phone">-</strong>
-            <span id="role-tag" class="badge approved hidden" style="margin-left:6px;">ADMIN</span>
-          </div>
-          <button class="tab" style="flex:0 0 auto;padding:8px 14px;" onclick="handleLogout()">Logout</button>
-        </div>
-        <div style="margin-top:12px;">
-          <div style="font-size:12px;color:var(--muted);">Current Unit Balance</div>
-          <div id="current-user-units" class="balance">0</div>
-        </div>
-
-        <!-- Requested 3 Main Buttons -->
-        <div class="quick-nav">
-          <button type="button" class="nav-btn primary" onclick="openSection('games-section')">Games</button>
-          <button type="button" class="nav-btn" onclick="openSection('wallet-section')">ငွေသွင်း / ငွေထုတ်</button>
-          <button type="button" class="nav-btn" onclick="openContactAdmin()">Admin သို့ဆက်သွယ်ရန်</button>
-        </div>
-      </div>
-
-      <!-- Games Section -->
-      <div id="games-section" class="card">
-        <h3>Games</h3>
-        <div class="dice-row">
-          <div id="dice-1" class="dice-box">🎲</div>
-          <div id="dice-2" class="dice-box">🎲</div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label>Bet Amount</label>
-            <input id="bet-amount" type="number" min="100" value="100" />
-          </div>
-          <div>
-            <label>Pick</label>
-            <select id="bet-pick">
-              <option value="high">High (8–12)</option>
-              <option value="low">Low (2–6)</option>
-            </select>
-          </div>
-        </div>
-        <button class="btn" onclick="rollDice()">Roll Dice</button>
-        <div id="game-msg" class="msg"></div>
-      </div>
-
-      <!-- User Deposit/Withdraw Request -->
-      <div id="wallet-section" class="card">
-        <h3>ငွေသွင်း / ငွေထုတ် (Unit အသွင်း / အထုတ် တောင်းဆိုရန်)</h3>
-        <div class="grid-2">
-          <div>
-            <label>Type</label>
-            <select id="req-type">
-              <option value="deposit">သွင်းမယ် (Deposit)</option>
-              <option value="withdraw">ထုတ်မယ် (Withdraw)</option>
-            </select>
-          </div>
-          <div>
-            <label>Amount</label>
-            <input id="req-amount" type="number" min="1" placeholder="10000" />
-          </div>
-        </div>
-        <label>Note / Payment Ref (Optional)</label>
-        <input id="req-note" type="text" placeholder="KBZPay / Wave last 4 digits" />
-        <button class="btn" onclick="submitRequest()">တောင်းဆိုမှု ပို့မယ်</button>
-        <div id="req-msg" class="msg"></div>
-      </div>
-
-      <!-- Admin Contact Card -->
-      <div id="contact-section" class="card">
-        <h3>Admin သို့ဆက်သွယ်ရန်</h3>
-        <div class="note-box">
-          Admin Phone: <strong>09458442142</strong><br />
-          Unit အသွင်း/အထုတ် အတည်ပြုချက်အတွက် Admin ထံ တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။
-        </div>
-        <div class="actions">
-          <a class="nav-btn primary" style="flex:1;" href="tel:09458442142">ဖုန်းခေါ်မယ်</a>
-          <a class="nav-btn" style="flex:1;" href="sms:09458442142">SMS ပို့မယ်</a>
-        </div>
-      </div>
-
-      <!-- User Request History -->
-      <div class="card">
-        <h3>ကျွန်တော့် တောင်းဆိုမှု မှတ်တမ်း</h3>
-        <div id="my-requests"></div>
-      </div>
-
-      <!-- Admin-only Unit Control (09458442142 ONLY) -->
-      <div id="admin-unit-control" class="card admin-card hidden">
-        <h3 style="color:var(--red-bright);">Unit Control (Admin: 09458442142)</h3>
-
-        <!-- Direct Adjust -->
-        <div class="log-item" style="margin-bottom:12px;">
-          <strong>User Acc ကို တိုက်ရိုက် Unit ဖြည့်/နှုတ်ရန်</strong>
-          <div class="grid-2">
-            <div>
-              <label>User Phone</label>
-              <input id="adj-phone" type="tel" placeholder="09xxxxxxxxx" />
-            </div>
-            <div>
-              <label>Amount (+/-)</label>
-              <input id="adj-amount" type="number" placeholder="5000 or -2000" />
-            </div>
-          </div>
-          <button class="btn green" onclick="directAdjustUnit()">Unit တိုက်ရိုက်ပြောင်းမယ်</button>
-          <div id="adj-msg" class="msg"></div>
-        </div>
-
-        <!-- Search & Filter -->
-        <input id="admin-search" type="search" placeholder="Phone နံပါတ်နဲ့ ရှာရန်..." oninput="render()" />
-        <div class="filters" style="margin-top:8px;">
-          <button class="chip active" data-f="all" onclick="setFilter('all', this)">All</button>
-          <button class="chip" data-f="pending" onclick="setFilter('pending', this)">Pending</button>
-          <button class="chip" data-f="approved" onclick="setFilter('approved', this)">Approved</button>
-          <button class="chip" data-f="rejected" onclick="setFilter('rejected', this)">Rejected</button>
-        </div>
-
-        <div id="admin-requests"></div>
-
-        <h3 style="margin-top:14px;">Balance Audit History</h3>
-        <div id="admin-audit"></div>
-      </div>
-    </div>
+    <!-- Separate Page: Admin Unit Control (09458442142 ONLY) -->
+    <section id="page-admin" class="card hidden">
+      <h3 style="margin:0 0 8px;color:#ef4444;">Unit Control (09458442142)</h3>
+      <label>User Phone</label>
+      <input id="adm-phone" type="tel" placeholder="09xxxxxxxxx" />
+      <label>Unit (+/-)</label>
+      <input id="adm-delta" type="number" placeholder="5000 or -2000" />
+      <button class="btn ok" onclick="admAdjust()">Unit ပြောင်းမယ်</button>
+      <div id="adm-msg" class="msg"></div>
+      <div id="adm-requests"></div>
+    </section>
   </div>
 
   <script>
-    const ADMIN_PHONE = "09458442142";
-    const DB_KEY = "lucky_dice_db_v2";
-    let activeFilter = "all";
+    const ADMIN = "09458442142";
+    const KEY = "lucky_dice_pages_v1";
+    let currentGame = "Dice";
 
-    function normPhone(p = "") {
-      let d = String(p).replace(/\D/g, "");
+    const norm = p => {
+      let d = String(p || "").replace(/\D/g, "");
       if (d.startsWith("959")) d = "0" + d.slice(2);
       if (d.startsWith("9") && d.length === 10) d = "0" + d;
       return d;
-    }
+    };
 
-    function loadDB() {
-      const raw = localStorage.getItem(DB_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        parsed.audit = parsed.audit || [];
-        return parsed;
-      }
-      const db = {
-        users: {
-          [ADMIN_PHONE]: { phone: ADMIN_PHONE, pass: "admin123", units: 0 }
-        },
-        requests: [],
-        audit: [],
-        sessionPhone: null
-      };
-      saveDB(db);
-      return db;
-    }
+    const getDB = () => JSON.parse(localStorage.getItem(KEY) || "null") || {
+      users: { [ADMIN]: { phone: ADMIN, pass: "admin123", units: 0 } },
+      requests: [],
+      session: null
+    };
+    const saveDB = db => localStorage.setItem(KEY, JSON.stringify(db));
 
-    function saveDB(db) {
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
-    }
-
-    function switchTab(mode) {
-      const isLogin = mode === "login";
-      document.getElementById("tab-login").classList.toggle("active", isLogin);
-      document.getElementById("tab-register").classList.toggle("active", !isLogin);
-      document.getElementById("login-form").classList.toggle("hidden", !isLogin);
-      document.getElementById("register-form").classList.toggle("hidden", isLogin);
-      document.getElementById("auth-msg").textContent = "";
-    }
-
-    function openSection(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function openContactAdmin() {
-      openSection("contact-section");
-    }
-
-    function setFilter(f, el) {
-      activeFilter = f;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      if (el) el.classList.add("active");
+    function showPage(id) {
+      const db = getDB();
+      if (id === "page-admin" && norm(db.session) !== ADMIN) id = "page-games";
+      ["page-login","page-register","page-games","page-wallet","page-contact","page-admin"]
+        .forEach(p => document.getElementById(p).classList.toggle("hidden", p !== id));
+      ["tab-games","tab-wallet","tab-contact","tab-admin"].forEach(t => {
+        const el = document.getElementById(t);
+        if (el) el.classList.toggle("active", "page-" + t.replace("tab-", "") === id);
+      });
       render();
     }
 
-    function handleRegister() {
-      const phone = normPhone(document.getElementById("reg-phone").value);
+    function doRegister() {
+      const phone = norm(document.getElementById("reg-phone").value);
       const pass = document.getElementById("reg-pass").value.trim();
-      const msg = document.getElementById("auth-msg");
+      const msg = document.getElementById("reg-msg");
       if (!phone || !pass) return (msg.textContent = "Phone နဲ့ Password ဖြည့်ပါ။");
-
-      const db = loadDB();
-      if (db.users[phone]) return (msg.textContent = "ဒီ Ph no. နဲ့ Account ရှိပြီးသားပါ။");
-
+      const db = getDB();
+      if (db.users[phone]) return (msg.textContent = "Account ရှိပြီးသားပါ။");
       db.users[phone] = { phone, pass, units: 0 };
-      db.sessionPhone = phone;
+      db.session = phone;
       saveDB(db);
-      render();
+      showPage("page-games");
     }
 
-    function handleLogin() {
-      const phone = normPhone(document.getElementById("login-phone").value);
+    function doLogin() {
+      const phone = norm(document.getElementById("login-phone").value);
       const pass = document.getElementById("login-pass").value.trim();
-      const msg = document.getElementById("auth-msg");
-      const db = loadDB();
-      const user = db.users[phone];
-      if (!user || user.pass !== pass) {
-        return (msg.textContent = "Phone သို့မဟုတ် Password မှားနေပါတယ်။");
-      }
-      db.sessionPhone = phone;
+      const msg = document.getElementById("login-msg");
+      const db = getDB();
+      const u = db.users[phone];
+      if (!u || u.pass !== pass) return (msg.textContent = "မှားနေပါတယ်။");
+      db.session = phone;
       saveDB(db);
-      msg.textContent = "";
-      render();
+      showPage("page-games");
     }
 
-    function handleLogout() {
-      const db = loadDB();
-      db.sessionPhone = null;
+    function doLogout() {
+      const db = getDB();
+      db.session = null;
       saveDB(db);
-      render();
+      showPage("page-login");
     }
 
-    function rollDice() {
-      const db = loadDB();
-      const phone = db.sessionPhone;
+    function selectGame(name) {
+      currentGame = name;
+      document.getElementById("active-game-label").textContent = name;
+      document.getElementById("g-dice").classList.toggle("selected", name === "Dice");
+      document.getElementById("g-slot").classList.toggle("selected", name === "Slot");
+    }
+
+    function playGame() {
+      const db = getDB();
+      const u = db.users[db.session];
+      const bet = Number(document.getElementById("bet-amt").value);
       const msg = document.getElementById("game-msg");
-      if (!phone || !db.users[phone]) return;
-
-      const bet = Number(document.getElementById("bet-amount").value);
-      const pick = document.getElementById("bet-pick").value;
-      const user = db.users[phone];
-
-      if (!bet || bet <= 0) return (msg.textContent = "Bet ပမာဏ မှန်ကန်စွာ ထည့်ပါ။");
-      if (user.units < bet) return (msg.textContent = "Unit မလောက်ပါ။ ငွေသွင်း တောင်းဆိုပါ။");
-
-      const d1 = Math.floor(Math.random() * 6) + 1;
-      const d2 = Math.floor(Math.random() * 6) + 1;
-      const sum = d1 + d2;
-      document.getElementById("dice-1").textContent = d1;
-      document.getElementById("dice-2").textContent = d2;
-
-      const win = (pick === "high" && sum >= 8) || (pick === "low" && sum <= 6);
-      const delta = win ? bet : -bet;
-      user.units += delta;
-
-      db.audit.unshift({
-        id: "AUD-" + Date.now(),
-        targetPhone: phone,
-        delta,
-        reason: `Dice ${pick.toUpperCase()} (Sum ${sum})`,
-        time: new Date().toLocaleString()
-      });
-
+      if (!u || !bet || bet <= 0) return;
+      if (u.units < bet) return (msg.textContent = "Balance မလောက်ပါ။");
+      const win = Math.random() >= 0.5;
+      u.units += win ? bet : -bet;
       saveDB(db);
-      msg.textContent = win
-        ? `အနိုင်ရပါတယ်! Sum ${sum} (+${bet.toLocaleString()})`
-        : `ရှုံးပါတယ်! Sum ${sum} (-${bet.toLocaleString()})`;
+      msg.textContent = win ? `${currentGame} အနိုင် (+${bet})` : `${currentGame} ရှုံး (-${bet})`;
       render();
     }
 
-    function submitRequest() {
-      const type = document.getElementById("req-type").value;
-      const amount = Number(document.getElementById("req-amount").value);
-      const note = document.getElementById("req-note").value.trim();
-      const msg = document.getElementById("req-msg");
-      if (!amount || amount <= 0) return (msg.textContent = "ပမာဏ မှန်ကန်စွာ ထည့်ပါ။");
-
-      const db = loadDB();
-      const phone = db.sessionPhone;
-      if (!phone) return;
-
-      db.requests.unshift({
-        id: "REQ-" + Date.now(),
-        phone, type, amount, note,
-        status: "pending",
-        time: new Date().toLocaleString()
-      });
+    function sendTx() {
+      const db = getDB();
+      const phone = db.session;
+      const type = document.getElementById("tx-type").value;
+      const amount = Number(document.getElementById("tx-amt").value);
+      const note = document.getElementById("tx-note").value.trim();
+      if (!phone || !amount || amount <= 0) return;
+      db.requests.unshift({ id: "TX-" + Date.now(), phone, type, amount, note, status: "pending" });
       saveDB(db);
-      document.getElementById("req-amount").value = "";
-      document.getElementById("req-note").value = "";
-      msg.textContent = "တောင်းဆိုမှု ပို့ပြီးပါပြီ။";
+      document.getElementById("tx-amt").value = "";
+      document.getElementById("tx-note").value = "";
+      document.getElementById("tx-msg").textContent = "တောင်းဆိုမှု ပို့ပြီးပါပြီ။";
       render();
     }
 
-    function reviewRequest(id, action) {
-      const db = loadDB();
-      if (normPhone(db.sessionPhone) !== ADMIN_PHONE) return;
-
-      const req = db.requests.find(r => r.id === id);
-      if (!req || req.status !== "pending") return;
-      const user = db.users[req.phone];
-      if (!user) return;
-
-      if (action === "approve") {
-        if (req.type === "deposit") {
-          user.units += req.amount;
-          req.status = "approved";
-        } else {
-          if (user.units < req.amount) {
-            alert("User ရဲ့ Unit မလောက်ပါ။ Reject လုပ်ပါ။");
-            return;
-          }
-          user.units -= req.amount;
-          req.status = "approved";
-        }
-        db.audit.unshift({
-          id: "AUD-" + Date.now(),
-          targetPhone: req.phone,
-          delta: req.type === "deposit" ? req.amount : -req.amount,
-          reason: `Approve ${req.type} (${req.id})`,
-          time: new Date().toLocaleString()
-        });
+    function admReview(id, ok) {
+      const db = getDB();
+      if (norm(db.session) !== ADMIN) return;
+      const r = db.requests.find(x => x.id === id);
+      if (!r || r.status !== "pending") return;
+      const u = db.users[r.phone];
+      if (ok && u) {
+        if (r.type === "withdraw" && u.units < r.amount) return alert("Balance မလောက်ပါ။");
+        u.units += r.type === "deposit" ? r.amount : -r.amount;
+        r.status = "approved";
       } else {
-        req.status = "rejected";
+        r.status = "rejected";
       }
       saveDB(db);
       render();
     }
 
-    function directAdjustUnit() {
-      const db = loadDB();
-      if (normPhone(db.sessionPhone) !== ADMIN_PHONE) return;
-
-      const phone = normPhone(document.getElementById("adj-phone").value);
-      const delta = Number(document.getElementById("adj-amount").value);
-      const msg = document.getElementById("adj-msg");
-      if (!phone || !delta) return (msg.textContent = "Phone နဲ့ Amount ဖြည့်ပါ။");
-
-      const user = db.users[phone];
-      if (!user) return (msg.textContent = "ဒီ Phone နဲ့ Account မရှိသေးပါ။");
-      if (user.units + delta < 0) return (msg.textContent = "Balance မလောက်ပါ။");
-
-      user.units += delta;
-      db.audit.unshift({
-        id: "AUD-" + Date.now(),
-        targetPhone: phone,
-        delta,
-        reason: "Admin Direct Adjust",
-        time: new Date().toLocaleString()
-      });
+    function admAdjust() {
+      const db = getDB();
+      if (norm(db.session) !== ADMIN) return;
+      const phone = norm(document.getElementById("adm-phone").value);
+      const delta = Number(document.getElementById("adm-delta").value);
+      const u = db.users[phone];
+      if (!u || !delta) return (document.getElementById("adm-msg").textContent = "Phone/Amount စစ်ပါ။");
+      if (u.units + delta < 0) return (document.getElementById("adm-msg").textContent = "Balance မလောက်ပါ။");
+      u.units += delta;
       saveDB(db);
-      document.getElementById("adj-amount").value = "";
-      msg.textContent = `Updated ${phone}: ${delta > 0 ? "+" : ""}${delta}`;
+      document.getElementById("adm-msg").textContent = "ပြောင်းပြီးပါပြီ။";
       render();
     }
 
     function render() {
-      const db = loadDB();
-      const phone = db.sessionPhone;
-      const authBox = document.getElementById("auth-box");
-      const userBox = document.getElementById("user-box");
+      const db = getDB();
+      const phone = db.session;
+      const loggedIn = !!(phone && db.users[phone]);
+      document.getElementById("app-nav").classList.toggle("hidden", !loggedIn);
+      document.getElementById("session-info").textContent = loggedIn ? phone : "Guest";
 
-      if (!phone || !db.users[phone]) {
-        authBox.classList.remove("hidden");
-        userBox.classList.add("hidden");
+      if (!loggedIn) {
+        if (document.getElementById("page-register").classList.contains("hidden")) {
+          document.getElementById("page-login").classList.remove("hidden");
+        }
         return;
       }
 
-      authBox.classList.add("hidden");
-      userBox.classList.remove("hidden");
+      document.getElementById("page-login").classList.add("hidden");
+      document.getElementById("page-register").classList.add("hidden");
 
-      const me = db.users[phone];
-      const isAdmin = normPhone(phone) === ADMIN_PHONE;
+      const isAdmin = norm(phone) === ADMIN;
+      document.getElementById("tab-admin").classList.toggle("hidden", !isAdmin);
 
-      document.getElementById("current-user-phone").textContent = me.phone;
-      document.getElementById("current-user-units").textContent = me.units.toLocaleString();
-      document.getElementById("role-tag").classList.toggle("hidden", !isAdmin);
+      const bal = db.users[phone].units.toLocaleString();
+      document.getElementById("bal-games").textContent = bal;
+      document.getElementById("bal-wallet").textContent = bal;
 
       const mine = db.requests.filter(r => r.phone === phone);
-      document.getElementById("my-requests").innerHTML = mine.length
-        ? mine.map(r => `
-            <div class="log-item row">
-              <div>
-                <strong>${r.type.toUpperCase()}</strong> • ${r.amount.toLocaleString()}
-                ${r.note ? `<div style="font-size:11px;color:#d4d4d8;">Note: ${r.note}</div>` : ""}
-                <div style="font-size:11px;color:var(--muted);">${r.time}</div>
-              </div>
-              <span class="badge ${r.status}">${r.status}</span>
-            </div>
-          `).join("")
-        : `<div style="color:var(--muted);font-size:13px;">မှတ်တမ်း မရှိသေးပါ။</div>`;
-
-      const adminPanel = document.getElementById("admin-unit-control");
-      adminPanel.classList.toggle("hidden", !isAdmin);
+      document.getElementById("my-tx-list").innerHTML = mine.map(r =>
+        `<div class="log row"><span>${r.type} • ${r.amount}</span><strong>${r.status}</strong></div>`
+      ).join("");
 
       if (isAdmin) {
-        const q = (document.getElementById("admin-search")?.value || "").trim();
-        const rows = db.requests.filter(r => {
-          const matchStatus = activeFilter === "all" || r.status === activeFilter;
-          const matchPhone = !q || r.phone.includes(q);
-          return matchStatus && matchPhone;
-        });
-
-        document.getElementById("admin-requests").innerHTML = rows.length
-          ? rows.map(r => `
-              <div class="log-item">
-                <div class="row">
-                  <div>
-                    <strong>Acc: ${r.phone}</strong> — ${r.type.toUpperCase()} (${r.amount.toLocaleString()})
-                    ${r.note ? `<div style="font-size:11px;color:#d4d4d8;">Note: ${r.note}</div>` : ""}
-                    <div style="font-size:11px;color:var(--muted);">${r.time}</div>
-                  </div>
-                  <span class="badge ${r.status}">${r.status}</span>
-                </div>
-                ${r.status === "pending" ? `
-                  <div class="actions">
-                    <button class="approve-btn" onclick="reviewRequest('${r.id}','approve')">Approve</button>
-                    <button class="reject-btn" onclick="reviewRequest('${r.id}','reject')">Reject</button>
-                  </div>
-                ` : ""}
-              </div>
-            `).join("")
-          : `<div style="color:var(--muted);font-size:13px;">ကိုက်ညီတဲ့ မှတ်တမ်း မရှိပါ။</div>`;
-
-        document.getElementById("admin-audit").innerHTML = db.audit.length
-          ? db.audit.slice(0, 20).map(a => `
-              <div class="log-item row">
-                <div>
-                  <strong>${a.targetPhone}</strong> • ${a.reason}
-                  <div style="font-size:11px;color:var(--muted);">${a.time}</div>
-                </div>
-                <strong style="color:${a.delta >= 0 ? "#4ade80" : "#f87171"};">
-                  ${a.delta >= 0 ? "+" : ""}${a.delta.toLocaleString()}
-                </strong>
-              </div>
-            `).join("")
-          : `<div style="color:var(--muted);font-size:13px;">Audit မှတ်တမ်း မရှိသေးပါ။</div>`;
+        document.getElementById("adm-requests").innerHTML = db.requests.map(r => `
+          <div class="log">
+            <div class="row"><span>${r.phone} • ${r.type} • ${r.amount}</span><strong>${r.status}</strong></div>
+            ${r.status === "pending" ? `
+              <div class="game-grid" style="margin-top:8px;">
+                <button class="btn ok" style="margin:0;padding:8px;" onclick="admReview('${r.id}',true)">Approve</button>
+                <button class="btn ghost" style="margin:0;padding:8px;" onclick="admReview('${r.id}',false)">Reject</button>
+              </div>` : ""}
+          </div>
+        `).join("");
       }
     }
 
