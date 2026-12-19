@@ -16,7 +16,6 @@
       --red-glow: rgba(220, 38, 38, 0.35);
       --text: #f5f5f5;
       --muted: #a1a1aa;
-      --green: #86efac;
     }
 
     * { box-sizing: border-box; }
@@ -44,12 +43,9 @@
       overflow: hidden;
     }
 
-    .card.auth-mode {
-      padding-bottom: 24px;
-    }
+    .card.auth-mode { padding-bottom: 24px; }
 
     .brand { text-align: center; margin-bottom: 16px; }
-
     .logo-badge {
       display: inline-grid;
       place-items: center;
@@ -61,17 +57,10 @@
       box-shadow: 0 6px 18px var(--red-glow);
       font-size: 24px;
     }
-
     .brand h1 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: 1.5px; }
     .brand h1 span { color: var(--red); }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       padding: 10px;
       border-radius: 10px;
@@ -81,16 +70,10 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .tab-btn.active {
-      border-color: var(--red);
-      background: rgba(220, 38, 38, 0.16);
-      color: #fff;
-    }
+    .tab-btn.active { border-color: var(--red); background: rgba(220, 38, 38, 0.16); color: #fff; }
 
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 13px; margin-bottom: 5px; color: #d4d4d8; }
-
     input, select {
       width: 100%;
       padding: 10px 12px;
@@ -101,11 +84,7 @@
       font-size: 14px;
       outline: none;
     }
-
-    input:focus, select:focus {
-      border-color: var(--red);
-      box-shadow: 0 0 0 3px var(--red-glow);
-    }
+    input:focus, select:focus { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-glow); }
 
     .primary-btn {
       width: 100%;
@@ -120,7 +99,6 @@
       cursor: pointer;
       box-shadow: 0 6px 18px var(--red-glow);
     }
-
     .ghost-btn {
       margin-top: 8px;
       width: 100%;
@@ -133,14 +111,7 @@
       font-size: 13px;
     }
 
-    .msg {
-      margin-top: 10px;
-      font-size: 13px;
-      color: #fca5a5;
-      text-align: center;
-      min-height: 18px;
-      line-height: 1.4;
-    }
+    .msg { margin-top: 10px; font-size: 13px; color: #fca5a5; text-align: center; min-height: 18px; line-height: 1.4; }
 
     .topbar {
       display: flex;
@@ -153,16 +124,9 @@
       border-radius: 10px;
       margin-bottom: 12px;
     }
-
     .points { color: #fca5a5; font-weight: 700; }
 
-    .game-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-
+    .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
     .game-tile {
       background: var(--card-2);
       border: 1px solid #2e2e36;
@@ -171,173 +135,62 @@
       text-align: center;
       cursor: pointer;
       color: var(--text);
-      transition: border-color 0.2s, transform 0.1s;
     }
-
-    .game-tile:hover { border-color: var(--red); transform: translateY(-1px); }
+    .game-tile:hover { border-color: var(--red); }
     .game-tile .icon { font-size: 24px; margin-bottom: 6px; }
     .game-tile .name { font-size: 13px; font-weight: 700; }
     .game-tile .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .panel-box {
-      background: var(--card-2);
-      border: 1px solid #2e2e36;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 8px;
-    }
-
-    .bet-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .chip-btn {
-      padding: 7px 4px;
-      border-radius: 8px;
-      border: 1px solid #333;
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 12px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
+    .panel-box { background: var(--card-2); border: 1px solid #2e2e36; border-radius: 12px; padding: 14px; margin-top: 8px; }
+    .bet-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .chip-btn { padding: 7px 4px; border-radius: 8px; border: 1px solid #333; background: var(--input-bg); color: var(--text); font-size: 12px; cursor: pointer; font-weight: 600; }
     .chip-btn.active { border-color: var(--red); background: rgba(220,38,38,0.2); }
 
-    /* Dice animation */
     .dice-stage { display: flex; justify-content: center; gap: 16px; margin: 14px 0; }
     .die {
-      width: 72px;
-      height: 72px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: #101013;
-      border: 2px solid var(--red);
-      font-size: 38px;
-      box-shadow: 0 0 18px var(--red-glow);
+      width: 72px; height: 72px; display: grid; place-items: center;
+      border-radius: 14px; background: #101013; border: 2px solid var(--red);
+      font-size: 38px; box-shadow: 0 0 18px var(--red-glow);
     }
-
-    .die.rolling {
-      animation: shakeDice 0.14s linear infinite;
-    }
-
+    .die.rolling { animation: shakeDice 0.14s linear infinite; }
     @keyframes shakeDice {
       0% { transform: rotate(-14deg) scale(1.05); }
       50% { transform: rotate(14deg) scale(0.95); }
       100% { transform: rotate(-14deg) scale(1.05); }
     }
 
-    /* Spin wheel 12 segments */
-    .wheel-wrap {
-      position: relative;
-      width: 220px;
-      height: 220px;
-      margin: 10px auto 14px;
-    }
-
+    .wheel-wrap { position: relative; width: 220px; height: 220px; margin: 10px auto 14px; }
     .wheel-pointer {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 10px solid transparent;
-      border-right: 10px solid transparent;
-      border-top: 18px solid #fff;
-      z-index: 3;
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent;
+      border-top: 18px solid #fff; z-index: 3;
     }
-
     .wheel-canvas {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      border: 4px solid var(--red);
-      transition: transform 3.2s cubic-bezier(0.15, 0.85, 0.25, 1);
-      box-shadow: 0 0 22px var(--red-glow);
+      width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--red);
+      transition: transform 3.2s cubic-bezier(0.15, 0.85, 0.25, 1); box-shadow: 0 0 22px var(--red-glow);
     }
 
-    /* Number grid 1-10 */
-    .num-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin: 10px 0;
-    }
-
-    .num-btn {
-      padding: 10px 0;
-      border-radius: 8px;
-      border: 1px solid #333;
-      background: var(--input-bg);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+    .num-btn { padding: 10px 0; border-radius: 8px; border: 1px solid #333; background: var(--input-bg); color: #fff; font-weight: 700; cursor: pointer; }
     .num-btn.active { border-color: var(--red); background: var(--red); }
 
-    .choice-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 10px 0;
-    }
+    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
 
-    /* Bottom navigation bar */
     .bottom-nav {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #101013;
-      border-top: 1px solid var(--border);
-      padding: 8px 6px;
-      gap: 6px;
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: #101013; border-top: 1px solid var(--border); padding: 8px 6px; gap: 6px;
     }
-
     .nav-btn {
-      background: transparent;
-      border: 0;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 4px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
+      background: transparent; border: 0; color: var(--muted); font-size: 11px; font-weight: 700;
+      padding: 6px 4px; border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
+    .nav-btn.active { color: #fff; background: rgba(220, 38, 38, 0.2); }
 
-    .nav-btn.active {
-      color: #fff;
-      background: rgba(220, 38, 38, 0.2);
-    }
+    .history-list { margin-top: 10px; max-height: 150px; overflow-y: auto; font-size: 12px; color: #d4d4d8; }
+    .history-item { padding: 7px 8px; border-bottom: 1px solid #26262e; display: flex; justify-content: space-between; }
 
-    .history-list {
-      margin-top: 10px;
-      max-height: 150px;
-      overflow-y: auto;
-      font-size: 12px;
-      color: #d4d4d8;
-    }
-
-    .history-item {
-      padding: 7px 8px;
-      border-bottom: 1px solid #26262e;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .hidden { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -347,7 +200,6 @@
       <h1>LUCKY <span>DICE</span></h1>
     </div>
 
-    <!-- Auth Section (Unchanged) -->
     <div id="authSection">
       <div class="tabs">
         <button class="tab-btn active" id="tabRegister" type="button">Register</button>
@@ -385,55 +237,27 @@
       <div class="msg" id="authMsg"></div>
     </div>
 
-    <!-- Main App Section -->
     <div id="mainSection" class="hidden">
       <div class="topbar">
         <span id="userLabel">User</span>
         <span class="points">Points: <span id="pointsValue">1000</span></span>
       </div>
 
-      <!-- Games Lobby -->
       <div id="viewGames">
         <div class="game-grid">
-          <button class="game-tile" type="button" data-open="dice">
-            <div class="icon">🎲</div>
-            <div class="name">1. Lucky Dice</div>
-            <div class="sub">Animation အပါ</div>
-          </button>
-          <button class="game-tile" type="button" data-open="wheel">
-            <div class="icon">🎡</div>
-            <div class="name">2. Spin Wheels</div>
-            <div class="sub">၁၂ ကွက်</div>
-          </button>
-          <button class="game-tile" type="button" data-open="pb">
-            <div class="icon">🃏</div>
-            <div class="name">3. Player & Banker</div>
-            <div class="sub">P 1:1 / B 1:0.95</div>
-          </button>
-          <button class="game-tile" type="button" data-open="number">
-            <div class="icon">🔢</div>
-            <div class="name">4. Lucky Number</div>
-            <div class="sub">1–10 (နိုင် 3ဆ)</div>
-          </button>
-          <button class="game-tile" type="button" data-open="oddeven">
-            <div class="icon">⚖️</div>
-            <div class="name">5. Odd / Even</div>
-            <div class="sub">မ / စုံ</div>
-          </button>
-          <button class="game-tile" type="button" data-open="2d3d">
-            <div class="icon">🎯</div>
-            <div class="name">6. 2D / 3D</div>
-            <div class="sub">ဂဏန်းလောင်းရန်</div>
-          </button>
+          <button class="game-tile" type="button" data-open="dice"><div class="icon">🎲</div><div class="name">1. Lucky Dice</div><div class="sub">Animation အပါ</div></button>
+          <button class="game-tile" type="button" data-open="wheel"><div class="icon">🎡</div><div class="name">2. Spin Wheels</div><div class="sub">၁၂ ကွက်</div></button>
+          <button class="game-tile" type="button" data-open="pb"><div class="icon">🃏</div><div class="name">3. Player & Banker</div><div class="sub">P 1:1 / B 1:0.95</div></button>
+          <button class="game-tile" type="button" data-open="number"><div class="icon">🔢</div><div class="name">4. Lucky Number</div><div class="sub">1–10 (နိုင် 3ဆ)</div></button>
+          <button class="game-tile" type="button" data-open="oddeven"><div class="icon">⚖️</div><div class="name">5. Odd / Even</div><div class="sub">မ / စုံ</div></button>
+          <button class="game-tile" type="button" data-open="2d3d"><div class="icon">🎯</div><div class="name">6. 2D / 3D</div><div class="sub">ဂဏန်းလောင်းရန်</div></button>
         </div>
 
-        <!-- Active Game Container -->
         <div id="activeGamePanel" class="panel-box hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <strong id="activeGameTitle">Game</strong>
             <button type="button" id="closeGameBtn" style="background:none;border:0;color:#fca5a5;cursor:pointer;font-size:12px;">✕ ပြန်ပိတ်ရန်</button>
           </div>
-
           <label style="font-size:12px;color:#a1a1aa;">Bet Points ရွေးရန်</label>
           <div class="bet-row" id="betChips">
             <button type="button" class="chip-btn active" data-bet="10">10</button>
@@ -442,25 +266,16 @@
             <button type="button" class="chip-btn" data-bet="200">200</button>
           </div>
 
-          <!-- 1. Lucky Dice -->
           <div id="game-dice" class="game-subview hidden">
-            <div class="dice-stage">
-              <div class="die" id="die1">🎲</div>
-              <div class="die" id="die2">🎲</div>
-            </div>
+            <div class="dice-stage"><div class="die" id="die1">🎲</div><div class="die" id="die2">🎲</div></div>
             <button class="primary-btn" id="rollDiceBtn" type="button">Roll Dice (ပေါင်း 7 ကျော်နိုင်)</button>
           </div>
 
-          <!-- 2. Spin Wheel (12 segments) -->
           <div id="game-wheel" class="game-subview hidden">
-            <div class="wheel-wrap">
-              <div class="wheel-pointer"></div>
-              <canvas id="wheelCanvas" class="wheel-canvas" width="220" height="220"></canvas>
-            </div>
+            <div class="wheel-wrap"><div class="wheel-pointer"></div><canvas id="wheelCanvas" class="wheel-canvas" width="220" height="220"></canvas></div>
             <button class="primary-btn" id="spinBtn" type="button">Spin Wheel (12 ကွက်)</button>
           </div>
 
-          <!-- 3. Player & Banker -->
           <div id="game-pb" class="game-subview hidden">
             <div class="choice-row">
               <button class="tab-btn active" type="button" data-pb="player">Player (1:1)</button>
@@ -469,13 +284,11 @@
             <button class="primary-btn" id="playPbBtn" type="button">Deal Cards</button>
           </div>
 
-          <!-- 4. Lucky Number 1-10 -->
           <div id="game-number" class="game-subview hidden">
             <div class="num-grid" id="numGrid"></div>
             <button class="primary-btn" id="playNumBtn" type="button">Play Lucky Number (နိုင် 3ဆ)</button>
           </div>
 
-          <!-- 5. Odd / Even -->
           <div id="game-oddeven" class="game-subview hidden">
             <div class="choice-row">
               <button class="tab-btn active" type="button" data-oe="odd">Odd (မ)</button>
@@ -484,92 +297,66 @@
             <button class="primary-btn" id="playOeBtn" type="button">Roll Odd / Even</button>
           </div>
 
-          <!-- 6. 2D / 3D -->
           <div id="game-2d3d" class="game-subview hidden">
             <div class="choice-row">
               <button class="tab-btn active" type="button" data-dmode="2d">2D (00–99)</button>
               <button class="tab-btn" type="button" data-dmode="3d">3D (000–999)</button>
             </div>
-            <div class="field">
-              <label for="dNumberInput">ထိုးမည့် ဂဏန်း</label>
-              <input id="dNumberInput" maxlength="2" placeholder="ဥပမာ- 45" />
-            </div>
+            <div class="field"><label for="dNumberInput">ထိုးမည့် ဂဏန်း</label><input id="dNumberInput" maxlength="2" placeholder="ဥပမာ- 45" /></div>
             <button class="primary-btn" id="play2d3dBtn" type="button">Submit 2D/3D Demo</button>
           </div>
 
           <div class="msg" id="gameMsg"></div>
         </div>
-
         <button class="ghost-btn" id="logoutBtn" type="button">Logout</button>
       </div>
 
-      <!-- Wallet: Deposit / Withdraw View -->
       <div id="viewWallet" class="hidden">
         <div class="tabs">
           <button class="tab-btn active" id="tabDeposit" type="button">ငွေသွင်းရန်</button>
           <button class="tab-btn" id="tabWithdraw" type="button">ငွေထုတ်ရန်</button>
         </div>
-
         <form id="walletForm" class="panel-box">
-          <div class="field">
-            <label for="walletMethod">ငွေပေးချေမှု အမျိုးအစား</label>
-            <select id="walletMethod">
-              <option value="KBZPay">KBZPay</option>
-              <option value="WavePay">WavePay</option>
-              <option value="AYA Pay">AYA Pay</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="walletAmount">ပမာဏ (Points / ကျပ်)</label>
-            <input id="walletAmount" type="number" min="100" required placeholder="ဥပမာ- 10000" />
-          </div>
-          <div class="field">
-            <label for="walletRef" id="walletRefLabel">လွှဲငွေ နောက်ဆုံး ၆ လုံး / ဖုန်းနံပါတ်</label>
-            <input id="walletRef" required placeholder="ဥပမာ- 123456" />
-          </div>
+          <div class="field"><label for="walletMethod">ငွေပေးချေမှု အမျိုးအစား</label><select id="walletMethod"><option value="KBZPay">KBZPay</option><option value="WavePay">WavePay</option><option value="AYA Pay">AYA Pay</option></select></div>
+          <div class="field"><label for="walletAmount">ပမာဏ (Points / ကျပ်)</label><input id="walletAmount" type="number" min="100" required placeholder="ဥပမာ- 10000" /></div>
+          <div class="field"><label for="walletRef" id="walletRefLabel">လွှဲငွေ နောက်ဆုံး ၆ လုံး</label><input id="walletRef" required placeholder="ဥပမာ- 123456" /></div>
           <button class="primary-btn" type="submit" id="walletSubmitBtn">ငွေသွင်း တောင်းဆိုမည်</button>
           <div class="msg" id="walletMsg"></div>
         </form>
-
-        <div class="panel-box">
-          <strong style="font-size:13px;">တင်ထားသည့် မှတ်တမ်း (Demo)</strong>
-          <div class="history-list" id="walletHistory"></div>
-        </div>
+        <div class="panel-box"><strong style="font-size:13px;">တင်ထားသည့် မှတ်တမ်း (Demo)</strong><div class="history-list" id="walletHistory"></div></div>
       </div>
 
-      <!-- Contact Admin View -->
       <div id="viewAdmin" class="hidden">
         <div class="panel-box" style="text-align:center;">
           <div style="font-size:32px;margin-bottom:6px;">☎️</div>
           <h3 style="margin:0 0 6px;">ဆက်သွယ်ရန် Admin Acc</h3>
-          <p style="font-size:13px;color:#a1a1aa;margin:0 0 14px;">
-            ငွေသွင်း/ငွေထုတ်နှင့် အကောင့်အခက်အခဲများအတွက် အောက်ပါလင့်များမှ ဆက်သွယ်နိုင်ပါသည်။
-          </p>
-          <a href="https://t.me/LuckyDiceMM_Bot" target="_blank" rel="noopener" style="text-decoration:none;">
-            <button class="primary-btn" type="button">Telegram Admin (@LuckyDiceMM_Bot)</button>
-          </a>
-          <a href="viber://chat?number=+959660825468" style="text-decoration:none;">
-            <button class="ghost-btn" type="button">Viber Admin: 09660825468</button>
-          </a>
+          <p style="font-size:13px;color:#a1a1aa;margin:0 0 14px;">ငွေသွင်း/ငွေထုတ်နှင့် အကောင့်အခက်အခဲများအတွက် ဆက်သွယ်နိုင်ပါသည်။</p>
+          <a href="https://t.me/LuckyDiceMM_Bot" target="_blank" rel="noopener" style="text-decoration:none;"><button class="primary-btn" type="button">Telegram Admin (@LuckyDiceMM_Bot)</button></a>
+          <a href="viber://chat?number=+959660825468" style="text-decoration:none;"><button class="ghost-btn" type="button">Viber Admin: 09660825468</button></a>
         </div>
       </div>
 
-      <!-- Bottom Navigation -->
       <nav class="bottom-nav">
-        <button type="button" class="nav-btn active" data-nav="games">
-          <span>🎮</span><span>Games</span>
-        </button>
-        <button type="button" class="nav-btn" data-nav="wallet">
-          <span>💳</span><span>ငွေသွင်း/ထုတ်</span>
-        </button>
-        <button type="button" class="nav-btn" data-nav="admin">
-          <span>💬</span><span>ဆက်သွယ်ရန် Admin Acc</span>
-        </button>
+        <button type="button" class="nav-btn active" data-nav="games"><span>🎮</span><span>Games</span></button>
+        <button type="button" class="nav-btn" data-nav="wallet"><span>💳</span><span>ငွေသွင်း/ထုတ်</span></button>
+        <button type="button" class="nav-btn" data-nav="admin"><span>💬</span><span>ဆက်သွယ်ရန် Admin Acc</span></button>
       </nav>
     </div>
   </div>
 
   <script>
+    const memoryUsers = {};
+    let memoryHistory = [];
+
+    function readUsers() {
+      try { return JSON.parse(localStorage.getItem("ld_demo_users") || "{}"); }
+      catch { return memoryUsers; }
+    }
+    function saveUsers(users) {
+      try { localStorage.setItem("ld_demo_users", JSON.stringify(users)); }
+      catch { Object.assign(memoryUsers, users); }
+    }
+
     const appCard = document.getElementById("appCard");
     const tabRegister = document.getElementById("tabRegister");
     const tabLogin = document.getElementById("tabLogin");
@@ -582,15 +369,7 @@
     const pointsValue = document.getElementById("pointsValue");
     const gameMsg = document.getElementById("gameMsg");
 
-    let points = 1000;
-    let currentBet = 10;
-    let selectedPb = "player";
-    let selectedNum = 1;
-    let selectedOe = "odd";
-    let selected2d3d = "2d";
-    let walletMode = "deposit";
-    let wheelRotation = 0;
-
+    let points = 1000, currentBet = 10, selectedPb = "player", selectedNum = 1, selectedOe = "odd", selected2d3d = "2d", walletMode = "deposit", wheelRotation = 0;
     const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 
     function updatePoints(delta, text, isWin) {
@@ -599,17 +378,11 @@
       gameMsg.style.color = isWin ? "#86efac" : "#fca5a5";
       gameMsg.textContent = text;
     }
-
     function canBet() {
-      if (points < currentBet) {
-        gameMsg.style.color = "#fca5a5";
-        gameMsg.textContent = "Points မလုံလောက်ပါ။";
-        return false;
-      }
+      if (points < currentBet) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "Points မလုံလောက်ပါ။"; return false; }
       return true;
     }
 
-    // Auth Tabs (Unchanged logic)
     function switchTab(mode) {
       authMsg.textContent = "";
       const isReg = mode === "register";
@@ -618,7 +391,6 @@
       registerForm.classList.toggle("hidden", !isReg);
       loginForm.classList.toggle("hidden", isReg);
     }
-
     tabRegister.addEventListener("click", () => switchTab("register"));
     tabLogin.addEventListener("click", () => switchTab("login"));
 
@@ -636,22 +408,25 @@
       const phone = document.getElementById("regPhone").value.trim();
       const pass = document.getElementById("regPass").value;
       const confirm = document.getElementById("regConfirm").value;
-      if (pass !== confirm) {
-        authMsg.textContent = "စကားဝှက်နှစ်ခု မတူညီပါ။";
-        return;
-      }
-      localStorage.setItem("ld_demo_user", phone);
+      if (pass !== confirm) { authMsg.textContent = "စကားဝှက်နှစ်ခု မတူညီပါ။"; return; }
+
+      const users = readUsers();
+      users[phone] = pass;
+      memoryUsers[phone] = pass;
+      saveUsers(users);
+      try { localStorage.setItem("ld_demo_user", phone); } catch {}
       enterApp(phone);
     });
 
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const phone = document.getElementById("loginPhone").value.trim();
-      const saved = localStorage.getItem("ld_demo_user");
-      if (!saved || saved !== phone) {
-        authMsg.textContent = "Demo အကောင့် မတွေ့ပါ — Register အရင်လုပ်ပါ။";
-        return;
-      }
+      const pass = document.getElementById("loginPass").value;
+      const users = readUsers();
+      const savedPass = users[phone] || memoryUsers[phone];
+      if (!savedPass) { authMsg.textContent = "အကောင့်မတွေ့ပါ — Register အရင်လုပ်ပါ။"; return; }
+      if (savedPass !== pass) { authMsg.textContent = "စကားဝှက် မှားနေပါသည်။"; return; }
+      try { localStorage.setItem("ld_demo_user", phone); } catch {}
       enterApp(phone);
     });
 
@@ -662,13 +437,7 @@
       authMsg.textContent = "";
     });
 
-    // Bottom Navigation
-    const navViews = {
-      games: document.getElementById("viewGames"),
-      wallet: document.getElementById("viewWallet"),
-      admin: document.getElementById("viewAdmin"),
-    };
-
+    const navViews = { games: document.getElementById("viewGames"), wallet: document.getElementById("viewWallet"), admin: document.getElementById("viewAdmin") };
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.nav;
@@ -677,12 +446,150 @@
       });
     });
 
-    // Open Games
     const activePanel = document.getElementById("activeGamePanel");
     const activeTitle = document.getElementById("activeGameTitle");
-    const gameTitles = {
-      dice: "1. Lucky Dice",
-      wheel: "2. Spin Wheels (12 ကွက်)",
-      pb: "3. Player & Banker",
-      number: "4. Lucky Number (1–10)",
-      oddeven: "5
+    const gameTitles = { dice: "1. Lucky Dice", wheel: "2. Spin Wheels (12 ကွက်)", pb: "3. Player & Banker", number: "4. Lucky Number (1–10)", oddeven: "5. Odd / Even", "2d3d": "6. 2D / 3D" };
+    document.querySelectorAll(".game-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        const g = tile.dataset.open;
+        activePanel.classList.remove("hidden");
+        activeTitle.textContent = gameTitles[g];
+        gameMsg.textContent = "";
+        document.querySelectorAll(".game-subview").forEach((v) => v.classList.add("hidden"));
+        document.getElementById(`game-${g}`).classList.remove("hidden");
+        if (g === "wheel") drawWheel();
+      });
+    });
+    document.getElementById("closeGameBtn").addEventListener("click", () => activePanel.classList.add("hidden"));
+
+    document.querySelectorAll(".chip-btn").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        currentBet = Number(chip.dataset.bet);
+        document.querySelectorAll(".chip-btn").forEach((c) => c.classList.toggle("active", c === chip));
+      });
+    });
+
+    document.getElementById("rollDiceBtn").addEventListener("click", () => {
+      if (!canBet()) return;
+      const d1El = document.getElementById("die1"), d2El = document.getElementById("die2");
+      d1El.classList.add("rolling"); d2El.classList.add("rolling");
+      gameMsg.style.color = "#d4d4d8"; gameMsg.textContent = "အံစာတုံး လှိမ့်နေသည်...";
+      setTimeout(() => {
+        d1El.classList.remove("rolling"); d2El.classList.remove("rolling");
+        const d1 = Math.floor(Math.random() * 6) + 1, d2 = Math.floor(Math.random() * 6) + 1;
+        d1El.textContent = faces[d1 - 1]; d2El.textContent = faces[d2 - 1];
+        const sum = d1 + d2;
+        if (sum > 7) updatePoints(currentBet, `စုစုပေါင်း ${sum} — WIN! +${currentBet}`, true);
+        else updatePoints(-currentBet, `စုစုပေါင်း ${sum} — LOSE! -${currentBet}`, false);
+      }, 850);
+    });
+
+    const wheelLabels = ["x2", "0", "x1", "0", "x3", "0", "x1", "x2", "0", "x1", "0", "x5"];
+    function drawWheel() {
+      const canvas = document.getElementById("wheelCanvas"), ctx = canvas.getContext("2d");
+      const cx = 110, cy = 110, r = 108, slice = (Math.PI * 2) / 12;
+      ctx.clearRect(0, 0, 220, 220);
+      for (let i = 0; i < 12; i++) {
+        const start = i * slice - Math.PI / 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, start + slice); ctx.closePath();
+        ctx.fillStyle = i % 2 === 0 ? "#dc2626" : "#16161a"; ctx.fill(); ctx.strokeStyle = "#2c1a1d"; ctx.stroke();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + slice / 2); ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(wheelLabels[i], r - 12, 5); ctx.restore();
+      }
+    }
+    document.getElementById("spinBtn").addEventListener("click", () => {
+      if (!canBet()) return;
+      const canvas = document.getElementById("wheelCanvas"), idx = Math.floor(Math.random() * 12), degPerSlice = 360 / 12;
+      const targetAngle = 360 - (idx * degPerSlice + degPerSlice / 2);
+      wheelRotation += 1440 + targetAngle - (wheelRotation % 360);
+      canvas.style.transform = `rotate(${wheelRotation}deg)`;
+      setTimeout(() => {
+        const label = wheelLabels[idx], mult = Number(label.replace("x", "")) || 0;
+        if (mult > 0) { const win = currentBet * (mult - 1); updatePoints(win, `ကျရာအကွက် ${label} — ${win > 0 ? `+${win}` : "အရင်းပြန်ရ"}`, true); }
+        else updatePoints(-currentBet, `ကျရာအကွက် 0 — LOSE -${currentBet}`, false);
+      }, 3250);
+    });
+
+    document.querySelectorAll("[data-pb]").forEach((btn) => btn.addEventListener("click", () => { selectedPb = btn.dataset.pb; document.querySelectorAll("[data-pb]").forEach((b) => b.classList.toggle("active", b === btn)); }));
+    document.getElementById("playPbBtn").addEventListener("click", () => {
+      if (!canBet()) return;
+      const pScore = Math.floor(Math.random() * 10), bScore = Math.floor(Math.random() * 10);
+      const winner = pScore > bScore ? "player" : bScore > pScore ? "banker" : "tie";
+      if (winner === "tie") updatePoints(0, `Player ${pScore} - Banker ${bScore} (Tie)`, true);
+      else if (winner === selectedPb) { const win = Math.round(currentBet * (selectedPb === "banker" ? 0.95 : 1) * 100) / 100; updatePoints(win, `P:${pScore} / B:${bScore} — ${winner.toUpperCase()} WIN! +${win}`, true); }
+      else updatePoints(-currentBet, `P:${pScore} / B:${bScore} — ${winner.toUpperCase()} နိုင် (-${currentBet})`, false);
+    });
+
+    const numGrid = document.getElementById("numGrid");
+    for (let i = 1; i <= 10; i++) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "num-btn" + (i === 1 ? " active" : ""); b.textContent = i;
+      b.addEventListener("click", () => { selectedNum = i; numGrid.querySelectorAll(".num-btn").forEach((x) => x.classList.toggle("active", x === b)); });
+      numGrid.appendChild(b);
+    }
+    document.getElementById("playNumBtn").addEventListener("click", () => {
+      if (!canBet()) return;
+      const hit = Math.floor(Math.random() * 10) + 1;
+      if (hit === selectedNum) updatePoints(currentBet * 3, `ထွက်ဂဏန်း ${hit} — WIN 3ဆ! +${currentBet * 3}`, true);
+      else updatePoints(-currentBet, `ထွက်ဂဏန်း ${hit} — -${currentBet}`, false);
+    });
+
+    document.querySelectorAll("[data-oe]").forEach((btn) => btn.addEventListener("click", () => { selectedOe = btn.dataset.oe; document.querySelectorAll("[data-oe]").forEach((b) => b.classList.toggle("active", b === btn)); }));
+    document.getElementById("playOeBtn").addEventListener("click", () => {
+      if (!canBet()) return;
+      const n = Math.floor(Math.random() * 100), res = n % 2 === 0 ? "even" : "odd";
+      if (res === selectedOe) updatePoints(currentBet, `ထွက်ဂဏန်း ${n} — WIN! +${currentBet}`, true);
+      else updatePoints(-currentBet, `ထွက်ဂဏန်း ${n} — LOSE! -${currentBet}`, false);
+    });
+
+    const dInput = document.getElementById("dNumberInput");
+    document.querySelectorAll("[data-dmode]").forEach((btn) => btn.addEventListener("click", () => {
+      selected2d3d = btn.dataset.dmode;
+      document.querySelectorAll("[data-dmode]").forEach((b) => b.classList.toggle("active", b === btn));
+      dInput.maxLength = selected2d3d === "2d" ? 2 : 3;
+      dInput.placeholder = selected2d3d === "2d" ? "ဥပမာ- 45" : "ဥပမာ- 456";
+      dInput.value = "";
+    }));
+    document.getElementById("play2d3dBtn").addEventListener("click", () => {
+      if (!canBet()) return;
+      const val = dInput.value.trim(), len = selected2d3d === "2d" ? 2 : 3;
+      if (!new RegExp(`^\\d{${len}}$`).test(val)) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = `${selected2d3d.toUpperCase()} ဂဏန်း ${len} လုံး ရိုက်ပါ။`; return; }
+      const draw = String(Math.floor(Math.random() * (len === 2 ? 100 : 1000))).padStart(len, "0");
+      if (val === draw) { const win = currentBet * (len === 2 ? 80 : 500); updatePoints(win, `${selected2d3d.toUpperCase()} ထွက် ${draw} — WIN! +${win}`, true); }
+      else updatePoints(-currentBet, `${selected2d3d.toUpperCase()} ထွက် ${draw} — -${currentBet}`, false);
+    });
+
+    const tabDeposit = document.getElementById("tabDeposit"), tabWithdraw = document.getElementById("tabWithdraw"), walletSubmitBtn = document.getElementById("walletSubmitBtn"), walletRefLabel = document.getElementById("walletRefLabel"), walletMsg = document.getElementById("walletMsg"), walletHistory = document.getElementById("walletHistory");
+    function setWalletMode(mode) {
+      walletMode = mode; const isDep = mode === "deposit";
+      tabDeposit.classList.toggle("active", isDep); tabWithdraw.classList.toggle("active", !isDep);
+      walletSubmitBtn.textContent = isDep ? "ငွေသွင်း တောင်းဆိုမည်" : "ငွေထုတ် တောင်းဆိုမည်";
+      walletRefLabel.textContent = isDep ? "လွှဲငွေ နောက်ဆုံး ၆ လုံး" : "ငွေလက်ခံမည့် ဖုန်းနံပါတ်";
+      walletMsg.textContent = "";
+    }
+    tabDeposit.addEventListener("click", () => setWalletMode("deposit"));
+    tabWithdraw.addEventListener("click", () => setWalletMode("withdraw"));
+
+    function renderWalletHistory() {
+      let list = memoryHistory;
+      try { list = JSON.parse(localStorage.getItem("ld_wallet_history") || "[]"); } catch {}
+      walletHistory.innerHTML = list.length ? list.map((x) => `<div class="history-item"><span>${x.type} (${x.method})</span><span>${x.amount} - Pending</span></div>`).join("") : `<div style="color:#a1a1aa;padding:6px 0;">မှတ်တမ်း မရှိသေးပါ</div>`;
+    }
+    document.getElementById("walletForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const method = document.getElementById("walletMethod").value, amount = document.getElementById("walletAmount").value, ref = document.getElementById("walletRef").value.trim();
+      const entry = { type: walletMode === "deposit" ? "ငွေသွင်း" : "ငွေထုတ်", method, amount, ref };
+      memoryHistory.unshift(entry);
+      try {
+        const list = JSON.parse(localStorage.getItem("ld_wallet_history") || "[]");
+        list.unshift(entry);
+        localStorage.setItem("ld_wallet_history", JSON.stringify(list.slice(0, 15)));
+      } catch {}
+      renderWalletHistory();
+      walletMsg.style.color = "#86efac";
+      walletMsg.textContent = `Demo တင်ပြီးပါပြီ (${amount}) — Admin အတည်ပြုရန် Backend ချိတ်ရန် လိုသည်။`;
+      e.target.reset();
+    });
+    renderWalletHistory();
+  </script>
+</body>
+</html>
