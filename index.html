@@ -90,7 +90,7 @@
       display: flex; justify-content: space-between; align-items: center; font-size: 12px;
       background: var(--card-2); border: 1px solid #2e2e36; padding: 8px 10px; border-radius: 10px; margin-bottom: 12px; gap: 6px;
     }
-    .points { color: #fca5a5; font-weight: 700; }
+    .coins { color: #fde047; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
 
     .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
     .game-tile {
@@ -113,7 +113,18 @@
       padding: 8px 4px; border-radius: 8px; border: 1px solid #333;
       background: var(--input-bg); color: var(--text); font-size: 11px; cursor: pointer; font-weight: 700;
     }
-    .chip-btn.active { border-color: var(--red); background: rgba(220,38,38,0.24); color: #fff; }
+    .chip-btn.active { border-color: #eab308; background: rgba(234,179,8,0.2); color: #fef08a; }
+
+    .bet-status {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: #fde047; margin: 4px 0 8px;
+      background: #101013; border: 1px solid #2e2e36; padding: 6px 10px; border-radius: 8px;
+    }
+    .coin-badge {
+      display: inline-block; margin-top: 4px; padding: 2px 6px; border-radius: 999px;
+      background: rgba(234, 179, 8, 0.22); border: 1px solid #eab308;
+      color: #fef08a; font-size: 10px; font-weight: 800;
+    }
 
     /* Lucky Dice & ခြောက်ကောင်ဂျင် */
     .dice-stage { display: flex; justify-content: center; gap: 16px; margin: 12px 0; }
@@ -127,23 +138,23 @@
       50% { transform: rotate(14deg) scale(0.95); }
       100% { transform: rotate(-14deg) scale(1.05); }
     }
-    .dice-bets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+    .dice-bets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 10px; }
     .dice-bet-btn {
       padding: 10px 6px; border-radius: 10px; border: 1px solid #333;
       background: #101013; color: #fff; cursor: pointer; text-align: center;
     }
     .dice-bet-btn strong { display: block; font-size: 13px; }
     .dice-bet-btn span { font-size: 11px; color: #fca5a5; }
-    .dice-bet-btn.active { border-color: var(--red); background: rgba(220,38,38,0.24); }
+    .dice-bet-btn.active { border-color: #eab308; background: rgba(234,179,8,0.16); }
 
-    .animal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+    .animal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 10px; }
     .animal-btn {
       padding: 10px 6px; border-radius: 10px; border: 1px solid #333;
       background: #101013; color: #fff; cursor: pointer; text-align: center;
     }
     .animal-btn .a-icon { font-size: 26px; display: block; line-height: 1.1; }
     .animal-btn .a-name { font-size: 12px; font-weight: 700; margin-top: 4px; display: block; }
-    .animal-btn.active { border-color: var(--red); background: rgba(220,38,38,0.24); }
+    .animal-btn.active { border-color: #eab308; background: rgba(234,179,8,0.16); }
 
     /* Spin Wheel */
     .wheel-wrap { position: relative; width: 220px; height: 220px; margin: 10px auto 14px; }
@@ -195,7 +206,7 @@
       background: #101013; border: 1.5px solid #2e2e36; border-radius: 12px;
       padding: 8px 6px; text-align: center; cursor: pointer;
     }
-    .abcd-slot.active { border-color: var(--red); background: rgba(220,38,38,0.16); }
+    .abcd-slot.active { border-color: #eab308; background: rgba(234,179,8,0.14); }
     .abcd-slot .slot-head {
       display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 6px; padding: 0 2px;
     }
@@ -219,10 +230,21 @@
     }
 
     .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
-    .num-btn { padding: 10px 0; border-radius: 8px; border: 1px solid #333; background: var(--input-bg); color: #fff; font-weight: 700; cursor: pointer; }
-    .num-btn.active { border-color: var(--red); background: var(--red); }
+    .num-btn { padding: 8px 2px; border-radius: 8px; border: 1px solid #333; background: var(--input-bg); color: #fff; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .num-btn.active { border-color: #eab308; background: rgba(234,179,8,0.2); }
 
     .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+
+    /* Colors Game */
+    .color-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+    .color-btn {
+      padding: 12px 6px; border-radius: 10px; border: 2px solid #333;
+      background: #101013; color: #fff; cursor: pointer; text-align: center; font-weight: 700; font-size: 12px;
+    }
+    .color-btn span { display: block; font-size: 10px; color: #d4d4d8; margin-top: 3px; }
+    .color-btn.red.active { border-color: #ef4444; background: rgba(239,68,68,0.25); }
+    .color-btn.green.active { border-color: #22c55e; background: rgba(34,197,94,0.25); }
+    .color-btn.purple.active { border-color: #a855f7; background: rgba(168,85,247,0.25); }
 
     /* Wallet QR */
     .wallet-card {
@@ -283,21 +305,21 @@
     <div id="mainSection" class="hidden">
       <div class="topbar">
         <span id="userLabel">User</span>
-        <span class="points">Points: <span id="pointsValue">0</span></span>
+        <span class="coins">🪙 <span id="coinsValue">0</span> Coins</span>
         <button type="button" class="mini-btn" id="soundToggleBtn" title="Sound On/Off">🔊</button>
       </div>
 
       <!-- Home Lobby (8 Games) -->
       <div id="viewGames">
         <div class="game-grid">
-          <button class="game-tile" type="button" data-open="dice"><div class="icon">🎲</div><div class="name">1. Lucky Dice</div><div class="sub">2–6 / 7 / 8–12</div></button>
+          <button class="game-tile" type="button" data-open="dice"><div class="icon">🎲</div><div class="name">1. Lucky Dice</div><div class="sub">အများဆုံး 2 နေရာ</div></button>
           <button class="game-tile" type="button" data-open="wheel"><div class="icon">🎡</div><div class="name">2. Spin Wheels</div><div class="sub">၁၂ ကွက် (Max x5)</div></button>
           <button class="game-tile" type="button" data-open="pb"><div class="icon">🃏</div><div class="name">3. Player & Banker</div><div class="sub">2 ကပ်စီ (P 1:1 / B 1:0.95)</div></button>
-          <button class="game-tile" type="button" data-open="number"><div class="icon">🔢</div><div class="name">4. Lucky Number</div><div class="sub">1–10 (နိုင် 3ဆ)</div></button>
+          <button class="game-tile" type="button" data-open="number"><div class="icon">🔢</div><div class="name">4. Lucky Number</div><div class="sub">1–10 • အများဆုံး 3 နေရာ</div></button>
           <button class="game-tile" type="button" data-open="oddeven"><div class="icon">⚖️</div><div class="name">5. Odd / Even</div><div class="sub">မ / စုံ (နိုင် 1:1)</div></button>
-          <button class="game-tile" type="button" data-open="2d3d"><div class="icon">🎯</div><div class="name">6. 2D / 3D</div><div class="sub">2D x80 / 3D x500</div></button>
-          <button class="game-tile" type="button" data-open="abcd"><div class="icon">🂡</div><div class="name">7. ABCD</div><div class="sub">A/B/C/D • အပွင့်တူ</div></button>
-          <button class="game-tile" type="button" data-open="animals"><div class="icon">🐅</div><div class="name">8. ခြောက်ကောင်ဂျင်</div><div class="sub">အကောင် ၆ မျိုး • 2 တုံး</div></button>
+          <button class="game-tile" type="button" data-open="colors"><div class="icon">🎨</div><div class="name">6. Colors Game</div><div class="sub">အနီ / အစိမ်း / ခရမ်း</div></button>
+          <button class="game-tile" type="button" data-open="abcd"><div class="icon">🂡</div><div class="name">7. ABCD</div><div class="sub">4 ကွက်လုံး လောင်းနိုင်</div></button>
+          <button class="game-tile" type="button" data-open="animals"><div class="icon">🐅</div><div class="name">8. ခြောက်ကောင်ဂျင်</div><div class="sub">အများဆုံး 4 နေရာ • 2 တုံး</div></button>
         </div>
         <button class="ghost-btn" id="logoutBtn" type="button">Logout</button>
       </div>
@@ -311,24 +333,28 @@
         </div>
 
         <div class="panel-box">
-          <label style="font-size:12px;color:#a1a1aa;">Bet Points ရွေးရန် (100 – 50000)</label>
+          <label style="font-size:12px;color:#a1a1aa;">🪙 Coin Chip ရွေးရန် (100 – 50000)</label>
           <div class="bet-row" id="betChips">
-            <button type="button" class="chip-btn active" data-bet="100">100</button>
-            <button type="button" class="chip-btn" data-bet="500">500</button>
-            <button type="button" class="chip-btn" data-bet="1000">1000</button>
-            <button type="button" class="chip-btn" data-bet="3000">3000</button>
-            <button type="button" class="chip-btn" data-bet="5000">5000</button>
-            <button type="button" class="chip-btn" data-bet="10000">10000</button>
-            <button type="button" class="chip-btn" data-bet="50000">50000</button>
+            <button type="button" class="chip-btn active" data-bet="100">🪙 100</button>
+            <button type="button" class="chip-btn" data-bet="500">🪙 500</button>
+            <button type="button" class="chip-btn" data-bet="1000">🪙 1000</button>
+            <button type="button" class="chip-btn" data-bet="3000">🪙 3000</button>
+            <button type="button" class="chip-btn" data-bet="5000">🪙 5000</button>
+            <button type="button" class="chip-btn" data-bet="10000">🪙 10000</button>
+            <button type="button" class="chip-btn" data-bet="50000">🪙 50000</button>
           </div>
 
-          <!-- 1. Lucky Dice -->
+          <!-- 1. Lucky Dice (Max 2 spots) -->
           <div id="game-dice" class="game-subview hidden">
             <div class="dice-stage"><div class="die" id="die1">🎲</div><div class="die" id="die2">🎲</div></div>
+            <div class="bet-status">
+              <span id="diceBetInfo">0/2 နေရာ • စုစုပေါင်း 🪙 0</span>
+              <button type="button" class="mini-btn" id="clearDiceBtn">Clear Bets</button>
+            </div>
             <div class="dice-bets" id="diceBetRow">
-              <button type="button" class="dice-bet-btn active" data-dice="low"><strong>2 to 6</strong><span>1:1 ဆ</span></button>
-              <button type="button" class="dice-bet-btn" data-dice="seven"><strong>7</strong><span>1:6 ဆ</span></button>
-              <button type="button" class="dice-bet-btn" data-dice="high"><strong>8 to 12</strong><span>1:1 ဆ</span></button>
+              <button type="button" class="dice-bet-btn" data-dice="low"><strong>2 to 6</strong><span>1:1 ဆ</span><div class="coin-badge hidden" id="badge-dice-low"></div></button>
+              <button type="button" class="dice-bet-btn" data-dice="seven"><strong>7</strong><span>1:6 ဆ</span><div class="coin-badge hidden" id="badge-dice-seven"></div></button>
+              <button type="button" class="dice-bet-btn" data-dice="high"><strong>8 to 12</strong><span>1:1 ဆ</span><div class="coin-badge hidden" id="badge-dice-high"></div></button>
             </div>
             <button class="primary-btn" id="rollDiceBtn" type="button">Roll Dice</button>
           </div>
@@ -364,13 +390,17 @@
             <button class="primary-btn" id="playPbBtn" type="button">Deal 2 Cards Each</button>
           </div>
 
-          <!-- 4. Lucky Number -->
+          <!-- 4. Lucky Number (Max 3 spots) -->
           <div id="game-number" class="game-subview hidden">
             <div class="result-square-wrap">
               <div class="result-square" id="numSquare">
                 <div class="big-val" id="numResultVal">?</div>
                 <div class="tag-val">LUCKY #</div>
               </div>
+            </div>
+            <div class="bet-status">
+              <span id="numBetInfo">0/3 နေရာ • စုစုပေါင်း 🪙 0</span>
+              <button type="button" class="mini-btn" id="clearNumBtn">Clear Bets</button>
             </div>
             <div class="num-grid" id="numGrid"></div>
             <button class="primary-btn" id="playNumBtn" type="button">Play Lucky Number (နိုင် 3ဆ)</button>
@@ -391,17 +421,23 @@
             <button class="primary-btn" id="playOeBtn" type="button">Roll Odd / Even</button>
           </div>
 
-          <!-- 6. 2D / 3D -->
-          <div id="game-2d3d" class="game-subview hidden">
-            <div class="choice-row">
-              <button class="tab-btn active" type="button" data-dmode="2d">2D (00–99 / x80)</button>
-              <button class="tab-btn" type="button" data-dmode="3d">3D (000–999 / x500)</button>
+          <!-- 6. Colors Game -->
+          <div id="game-colors" class="game-subview hidden">
+            <div class="result-square-wrap">
+              <div class="result-square" id="colorSquare">
+                <div class="big-val" id="colorResultIcon">🎨</div>
+                <div class="tag-val" id="colorResultTag">COLORS</div>
+              </div>
             </div>
-            <div class="field"><label for="dNumberInput">ထိုးမည့် ဂဏန်း</label><input id="dNumberInput" maxlength="2" placeholder="ဥပမာ- 45" /></div>
-            <button class="primary-btn" id="play2d3dBtn" type="button">Submit 2D/3D Demo</button>
+            <div class="color-row">
+              <button type="button" class="color-btn red active" data-color="red">🔴 အနီ<span>1:1 ဆ</span></button>
+              <button type="button" class="color-btn green" data-color="green">🟢 အစိမ်း<span>1:1 ဆ</span></button>
+              <button type="button" class="color-btn purple" data-color="purple">🟣 ခရမ်း<span>1:4.5 ဆ</span></button>
+            </div>
+            <button class="primary-btn" id="playColorBtn" type="button">Spin Color</button>
           </div>
 
-          <!-- 7. ABCD Game -->
+          <!-- 7. ABCD Game (All 4 spots) -->
           <div id="game-abcd" class="game-subview hidden">
             <div class="abcd-dealer">
               <div class="card-slot-label" style="color:#fca5a5;">ဒိုင် (DEALER) <span id="abcdDealerScore"></span></div>
@@ -412,44 +448,57 @@
               <div class="abcd-badge" id="abcdDealerBadge"></div>
             </div>
 
+            <div class="bet-status">
+              <span id="abcdBetInfo">0/4 နေရာ • စုစုပေါင်း 🪙 0</span>
+              <button type="button" class="mini-btn" id="clearAbcdBtn">Clear Bets</button>
+            </div>
+
             <div class="abcd-grid" id="abcdGrid">
-              <div class="abcd-slot active" data-abcd="A">
+              <div class="abcd-slot" data-abcd="A">
                 <div class="slot-head"><span>A</span><span id="abcdScoreA"></span></div>
                 <div class="abcd-card-row" id="abcdCardsA"><div class="mini-card back">🂠</div><div class="mini-card back">🂠</div></div>
+                <div class="coin-badge hidden" id="badge-abcd-A"></div>
                 <div class="abcd-badge" id="abcdBadgeA"></div>
               </div>
               <div class="abcd-slot" data-abcd="B">
                 <div class="slot-head"><span>B</span><span id="abcdScoreB"></span></div>
                 <div class="abcd-card-row" id="abcdCardsB"><div class="mini-card back">🂠</div><div class="mini-card back">🂠</div></div>
+                <div class="coin-badge hidden" id="badge-abcd-B"></div>
                 <div class="abcd-badge" id="abcdBadgeB"></div>
               </div>
               <div class="abcd-slot" data-abcd="C">
                 <div class="slot-head"><span>C</span><span id="abcdScoreC"></span></div>
                 <div class="abcd-card-row" id="abcdCardsC"><div class="mini-card back">🂠</div><div class="mini-card back">🂠</div></div>
+                <div class="coin-badge hidden" id="badge-abcd-C"></div>
                 <div class="abcd-badge" id="abcdBadgeC"></div>
               </div>
               <div class="abcd-slot" data-abcd="D">
                 <div class="slot-head"><span>D</span><span id="abcdScoreD"></span></div>
                 <div class="abcd-card-row" id="abcdCardsD"><div class="mini-card back">🂠</div><div class="mini-card back">🂠</div></div>
+                <div class="coin-badge hidden" id="badge-abcd-D"></div>
                 <div class="abcd-badge" id="abcdBadgeD"></div>
               </div>
             </div>
             <button class="primary-btn" id="playAbcdBtn" type="button">Deal ABCD (0–3 ဆွဲ • အပွင့်တူ ဆလျော်)</button>
           </div>
 
-          <!-- 8. ခြောက်ကောင်ဂျင် -->
+          <!-- 8. ခြောက်ကောင်ဂျင် (Max 4 spots) -->
           <div id="game-animals" class="game-subview hidden">
             <div class="dice-stage">
               <div class="die" id="animalDie1">🐅</div>
               <div class="die" id="animalDie2">🐘</div>
             </div>
+            <div class="bet-status">
+              <span id="animalBetInfo">0/4 နေရာ • စုစုပေါင်း 🪙 0</span>
+              <button type="button" class="mini-btn" id="clearAnimalBtn">Clear Bets</button>
+            </div>
             <div class="animal-grid" id="animalGrid">
-              <button type="button" class="animal-btn active" data-animal="tiger"><span class="a-icon">🐅</span><span class="a-name">ကျား</span></button>
-              <button type="button" class="animal-btn" data-animal="elephant"><span class="a-icon">🐘</span><span class="a-name">ဆင်</span></button>
-              <button type="button" class="animal-btn" data-animal="turtle"><span class="a-icon">🐢</span><span class="a-name">လိပ်</span></button>
-              <button type="button" class="animal-btn" data-animal="fish"><span class="a-icon">🐟</span><span class="a-name">ငါး</span></button>
-              <button type="button" class="animal-btn" data-animal="shrimp"><span class="a-icon">🦐</span><span class="a-name">ပုစွန်</span></button>
-              <button type="button" class="animal-btn" data-animal="chicken"><span class="a-icon">🐓</span><span class="a-name">ကြက်</span></button>
+              <button type="button" class="animal-btn" data-animal="tiger"><span class="a-icon">🐅</span><span class="a-name">ကျား</span><div class="coin-badge hidden" id="badge-animal-tiger"></div></button>
+              <button type="button" class="animal-btn" data-animal="elephant"><span class="a-icon">🐘</span><span class="a-name">ဆင်</span><div class="coin-badge hidden" id="badge-animal-elephant"></div></button>
+              <button type="button" class="animal-btn" data-animal="turtle"><span class="a-icon">🐢</span><span class="a-name">လိပ်</span><div class="coin-badge hidden" id="badge-animal-turtle"></div></button>
+              <button type="button" class="animal-btn" data-animal="fish"><span class="a-icon">🐟</span><span class="a-name">ငါး</span><div class="coin-badge hidden" id="badge-animal-fish"></div></button>
+              <button type="button" class="animal-btn" data-animal="shrimp"><span class="a-icon">🦐</span><span class="a-name">ပုစွန်</span><div class="coin-badge hidden" id="badge-animal-shrimp"></div></button>
+              <button type="button" class="animal-btn" data-animal="chicken"><span class="a-icon">🐓</span><span class="a-name">ကြက်</span><div class="coin-badge hidden" id="badge-animal-chicken"></div></button>
             </div>
             <button class="primary-btn" id="rollAnimalsBtn" type="button">လှိမ့်မည် (1 တုံး 1:1 • 2 တုံး x2)</button>
           </div>
@@ -492,7 +541,7 @@
 
         <form id="walletForm" class="panel-box">
           <div class="field"><label for="walletMethod">ငွေပေးချေမှု အမျိုးအစား</label><select id="walletMethod"><option value="KPay">KPay</option><option value="Wave">Wave</option></select></div>
-          <div class="field"><label for="walletAmount">ပမာဏ (Units / ကျပ်)</label><input id="walletAmount" type="number" min="100" required placeholder="ဥပမာ- 10000" /></div>
+          <div class="field"><label for="walletAmount">ပမာဏ (🪙 Coins / ကျပ်)</label><input id="walletAmount" type="number" min="100" required placeholder="ဥပမာ- 10000" /></div>
           <div class="field"><label for="walletRef" id="walletRefLabel">လွှဲငွေ နောက်ဆုံး ၆ လုံး</label><input id="walletRef" required placeholder="ဥပမာ- 123456" /></div>
           <button class="primary-btn" type="submit" id="walletSubmitBtn">ငွေသွင်း တောင်းဆိုမည်</button>
           <div class="msg" id="walletMsg"></div>
@@ -554,17 +603,25 @@
       const rounded = Math.max(0, Math.round(val * 100) / 100);
       const b = readJSON("ld_balances", memoryBalances);
       b[user] = rounded; memoryBalances[user] = rounded; writeJSON("ld_balances", b);
-      if (user === currentUser) { points = rounded; pointsValue.textContent = points; }
+      if (user === currentUser) { coins = rounded; coinsValue.textContent = coins; }
       return rounded;
     }
 
     const appCard = document.getElementById("appCard"), authSection = document.getElementById("authSection"), mainSection = document.getElementById("mainSection");
     const tabRegister = document.getElementById("tabRegister"), tabLogin = document.getElementById("tabLogin");
     const registerForm = document.getElementById("registerForm"), loginForm = document.getElementById("loginForm"), authMsg = document.getElementById("authMsg");
-    const userLabel = document.getElementById("userLabel"), pointsValue = document.getElementById("pointsValue"), gameMsg = document.getElementById("gameMsg");
+    const userLabel = document.getElementById("userLabel"), coinsValue = document.getElementById("coinsValue"), gameMsg = document.getElementById("gameMsg");
 
-    let currentUser = "", points = 0, currentBet = 100, selectedDiceBet = "low", selectedPb = "player", selectedNum = 1, selectedOe = "odd", selected2d3d = "2d", selectedAbcd = "A", selectedAnimal = "tiger", walletMode = "deposit", wheelRotation = 0;
+    let currentUser = "", coins = 0, currentBet = 100, selectedPb = "player", selectedOe = "odd", selectedColor = "red", walletMode = "deposit", wheelRotation = 0;
     const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+    // Multi-bet maps: { key: amount }
+    let diceBets = {};
+    let numBets = {};
+    let abcdBets = {};
+    let animalBets = {};
+
+    const sumMap = (m) => Object.values(m).reduce((a, b) => a + b, 0);
 
     const animals = [
       { key: "tiger", icon: "🐅", name: "ကျား" },
@@ -598,14 +655,15 @@
       return 1;
     }
 
-    function updatePoints(delta, text, isWin) {
-      setUserBalance(currentUser, points + delta);
+    function updateCoins(delta, text, isWin) {
+      setUserBalance(currentUser, coins + delta);
       gameMsg.style.color = isWin ? "#86efac" : "#fca5a5";
       gameMsg.textContent = text;
       isWin ? sfxWin() : sfxLose();
     }
-    function canBet() {
-      if (points < currentBet) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "Points မလုံလောက်ပါ။"; sfxLose(); return false; }
+    function canBet(amount = currentBet) {
+      if (amount <= 0) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "လောင်းမည့်အကွက်ကို အရင်ရွေးပါ။"; sfxLose(); return false; }
+      if (coins < amount) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return false; }
       return true;
     }
 
@@ -619,8 +677,8 @@
     tabLogin.addEventListener("click", () => switchTab("login"));
 
     function enterApp(username) {
-      currentUser = username; points = getUserBalance(username);
-      userLabel.textContent = username; pointsValue.textContent = points;
+      currentUser = username; coins = getUserBalance(username);
+      userLabel.textContent = username; coinsValue.textContent = coins;
       authSection.classList.add("hidden"); mainSection.classList.remove("hidden"); appCard.classList.remove("auth-mode");
       showNav("games"); renderWalletHistory();
     }
@@ -650,7 +708,7 @@
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => { sfxClick(); showNav(btn.dataset.nav); }));
 
     const activeTitle = document.getElementById("activeGameTitle");
-    const gameTitles = { dice: "1. Lucky Dice", wheel: "2. Spin Wheels (12 ကွက်)", pb: "3. Player & Banker (2 Cards)", number: "4. Lucky Number (1–10)", oddeven: "5. Odd / Even", "2d3d": "6. 2D / 3D", abcd: "7. ABCD Game", animals: "8. ခြောက်ကောင်ဂျင်" };
+    const gameTitles = { dice: "1. Lucky Dice (Max 2)", wheel: "2. Spin Wheels (12 ကွက်)", pb: "3. Player & Banker", number: "4. Lucky Number (Max 3)", oddeven: "5. Odd / Even", colors: "6. Colors Game", abcd: "7. ABCD Game (4 ကွက်လုံး)", animals: "8. ခြောက်ကောင်ဂျင် (Max 4)" };
     document.querySelectorAll(".game-tile").forEach((tile) => tile.addEventListener("click", () => {
       sfxClick(); const g = tile.dataset.open; activeTitle.textContent = gameTitles[g]; gameMsg.textContent = "";
       document.querySelectorAll(".game-subview").forEach((v) => v.classList.add("hidden"));
@@ -665,12 +723,33 @@
       document.querySelectorAll(".chip-btn").forEach((c) => c.classList.toggle("active", c === chip));
     }));
 
-    // 1. Lucky Dice
+    // 1. Lucky Dice (Multi-bet up to 2 spots)
+    function renderDiceBets() {
+      const keys = Object.keys(diceBets);
+      document.getElementById("diceBetInfo").textContent = `${keys.length}/2 နေရာ • စုစုပေါင်း 🪙 ${sumMap(diceBets)}`;
+      ["low", "seven", "high"].forEach((k) => {
+        const btn = document.querySelector(`[data-dice="${k}"]`), badge = document.getElementById(`badge-dice-${k}`);
+        const amt = diceBets[k] || 0;
+        btn.classList.toggle("active", amt > 0);
+        badge.classList.toggle("hidden", amt === 0);
+        badge.textContent = `🪙 ${amt}`;
+      });
+    }
     document.querySelectorAll("[data-dice]").forEach((btn) => btn.addEventListener("click", () => {
-      sfxClick(); selectedDiceBet = btn.dataset.dice; document.querySelectorAll("[data-dice]").forEach((b) => b.classList.toggle("active", b === btn));
+      const k = btn.dataset.dice;
+      if (!diceBets[k] && Object.keys(diceBets).length >= 2) {
+        gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "Lucky Dice မှာ အများဆုံး ၂ နေရာပဲ ရွေးနိုင်ပါတယ်။"; sfxLose(); return;
+      }
+      if (coins < sumMap(diceBets) + currentBet) {
+        gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return;
+      }
+      sfxClick(); diceBets[k] = (diceBets[k] || 0) + currentBet; renderDiceBets(); gameMsg.textContent = "";
     }));
+    document.getElementById("clearDiceBtn").addEventListener("click", () => { sfxClick(); diceBets = {}; renderDiceBets(); gameMsg.textContent = ""; });
     document.getElementById("rollDiceBtn").addEventListener("click", () => {
-      if (!canBet()) return; sfxClick();
+      const total = sumMap(diceBets);
+      if (!canBet(total)) return;
+      sfxClick();
       const d1El = document.getElementById("die1"), d2El = document.getElementById("die2");
       d1El.classList.add("rolling"); d2El.classList.add("rolling");
       gameMsg.style.color = "#d4d4d8"; gameMsg.textContent = "အံစာတုံး လှိမ့်နေသည်...";
@@ -679,9 +758,13 @@
         const d1 = Math.floor(Math.random() * 6) + 1, d2 = Math.floor(Math.random() * 6) + 1;
         d1El.textContent = faces[d1 - 1]; d2El.textContent = faces[d2 - 1];
         const sum = d1 + d2;
-        if (selectedDiceBet === "seven" && sum === 7) updatePoints(currentBet * 6, `စုစုပေါင်း 7 — WIN 1:6! +${currentBet * 6}`, true);
-        else if ((selectedDiceBet === "low" && sum <= 6) || (selectedDiceBet === "high" && sum >= 8)) updatePoints(currentBet, `စုစုပေါင်း ${sum} — WIN 1:1! +${currentBet}`, true);
-        else updatePoints(-currentBet, `စုစုပေါင်း ${sum} — LOSE! -${currentBet}`, false);
+        const winKey = sum === 7 ? "seven" : (sum <= 6 ? "low" : "high");
+        let delta = 0;
+        Object.entries(diceBets).forEach(([k, amt]) => {
+          if (k === winKey) delta += (k === "seven" ? amt * 6 : amt);
+          else delta -= amt;
+        });
+        updateCoins(delta, `စုစုပေါင်း ${sum} — ${delta >= 0 ? `WIN +🪙 ${delta}` : `LOSE 🪙 ${delta}`}`, delta >= 0);
       }, 850);
     });
 
@@ -700,15 +783,15 @@
       }
     }
     document.getElementById("spinBtn").addEventListener("click", () => {
-      if (!canBet()) return; sfxClick();
+      if (!canBet(currentBet)) return; sfxClick();
       const canvas = document.getElementById("wheelCanvas"), idx = Math.floor(Math.random() * 12), degPerSlice = 360 / 12;
       const targetAngle = 360 - (idx * degPerSlice + degPerSlice / 2);
       wheelRotation += 1440 + targetAngle - (wheelRotation % 360);
       canvas.style.transform = `rotate(${wheelRotation}deg)`;
       setTimeout(() => {
         const label = wheelLabels[idx], mult = Number(label.replace("x", "")) || 0;
-        if (mult > 0) { const win = currentBet * (mult - 1); updatePoints(win, `ကျရာအကွက် ${label} — ${win > 0 ? `+${win}` : "အရင်းပြန်ရ"}`, true); }
-        else updatePoints(-currentBet, `ကျရာအကွက် 0 — LOSE -${currentBet}`, false);
+        if (mult > 0) { const win = currentBet * (mult - 1); updateCoins(win, `ကျရာအကွက် ${label} — ${win > 0 ? `+🪙 ${win}` : "အရင်းပြန်ရ"}`, true); }
+        else updateCoins(-currentBet, `ကျရာအကွက် 0 — LOSE -🪙 ${currentBet}`, false);
       }, 3250);
     });
 
@@ -717,7 +800,7 @@
       sfxClick(); selectedPb = btn.dataset.pb; document.querySelectorAll("[data-pb]").forEach((b) => b.classList.toggle("active", b === btn));
     }));
     document.getElementById("playPbBtn").addEventListener("click", () => {
-      if (!canBet()) return; sfxClick();
+      if (!canBet(currentBet)) return; sfxClick();
       const pCards = [randomCard(), randomCard()], bCards = [randomCard(), randomCard()];
       document.getElementById("pbPlayerCards").innerHTML = pCards.map(renderCardHTML).join("");
       document.getElementById("pbBankerCards").innerHTML = bCards.map(renderCardHTML).join("");
@@ -725,28 +808,56 @@
       document.getElementById("pbPlayerScore").textContent = `(${pScore})`;
       document.getElementById("pbBankerScore").textContent = `(${bScore})`;
 
-      if (pScore === bScore) updatePoints(0, "TIE — အရင်းပြန်ရ", true);
+      if (pScore === bScore) updateCoins(0, "TIE — အရင်းပြန်ရ", true);
       else if ((pScore > bScore && selectedPb === "player") || (bScore > pScore && selectedPb === "banker")) {
         const win = selectedPb === "banker" ? Math.round(currentBet * 0.95) : currentBet;
-        updatePoints(win, `${selectedPb.toUpperCase()} WIN! +${win}`, true);
+        updateCoins(win, `${selectedPb.toUpperCase()} WIN! +🪙 ${win}`, true);
       } else {
-        updatePoints(-currentBet, `${selectedPb.toUpperCase()} LOSE! -${currentBet}`, false);
+        updateCoins(-currentBet, `${selectedPb.toUpperCase()} LOSE! -🪙 ${currentBet}`, false);
       }
     });
 
-    // 4. Lucky Number
+    // 4. Lucky Number (Multi-bet up to 3 spots)
     const numGrid = document.getElementById("numGrid");
+    function renderNumBets() {
+      const keys = Object.keys(numBets);
+      document.getElementById("numBetInfo").textContent = `${keys.length}/3 နေရာ • စုစုပေါင်း 🪙 ${sumMap(numBets)}`;
+      for (let i = 1; i <= 10; i++) {
+        const b = numGrid.querySelector(`[data-num="${i}"]`), badge = document.getElementById(`badge-num-${i}`);
+        const amt = numBets[i] || 0;
+        b.classList.toggle("active", amt > 0);
+        badge.classList.toggle("hidden", amt === 0);
+        badge.textContent = `🪙${amt}`;
+      }
+    }
     for (let i = 1; i <= 10; i++) {
-      const b = document.createElement("button"); b.type = "button"; b.className = "num-btn" + (i === 1 ? " active" : ""); b.textContent = i;
-      b.addEventListener("click", () => { sfxClick(); selectedNum = i; numGrid.querySelectorAll(".num-btn").forEach((x) => x.classList.toggle("active", x === b)); });
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "num-btn"; b.dataset.num = i;
+      b.innerHTML = `${i}<div class="coin-badge hidden" id="badge-num-${i}" style="font-size:9px;padding:1px 4px;margin-top:2px;"></div>`;
+      b.addEventListener("click", () => {
+        if (!numBets[i] && Object.keys(numBets).length >= 3) {
+          gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "Lucky Number မှာ အများဆုံး ၃ နေရာပဲ ရွေးနိုင်ပါတယ်။"; sfxLose(); return;
+        }
+        if (coins < sumMap(numBets) + currentBet) {
+          gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return;
+        }
+        sfxClick(); numBets[i] = (numBets[i] || 0) + currentBet; renderNumBets(); gameMsg.textContent = "";
+      });
       numGrid.appendChild(b);
     }
+    document.getElementById("clearNumBtn").addEventListener("click", () => { sfxClick(); numBets = {}; renderNumBets(); gameMsg.textContent = ""; });
     document.getElementById("playNumBtn").addEventListener("click", () => {
-      if (!canBet()) return; sfxClick();
+      const total = sumMap(numBets);
+      if (!canBet(total)) return;
+      sfxClick();
       const sq = document.getElementById("numSquare"); sq.classList.remove("pulse"); void sq.offsetWidth; sq.classList.add("pulse");
       const hit = Math.floor(Math.random() * 10) + 1; document.getElementById("numResultVal").textContent = hit;
-      if (hit === selectedNum) updatePoints(currentBet * 3, `WIN 3ဆ! +${currentBet * 3}`, true);
-      else updatePoints(-currentBet, `LOSE! -${currentBet}`, false);
+      let delta = 0;
+      Object.entries(numBets).forEach(([k, amt]) => {
+        if (Number(k) === hit) delta += amt * 3;
+        else delta -= amt;
+      });
+      updateCoins(delta, `ထွက်ဂဏန်း ${hit} — ${delta >= 0 ? `WIN +🪙 ${delta}` : `LOSE 🪙 ${delta}`}`, delta >= 0);
     });
 
     // 5. Odd / Even
@@ -754,35 +865,55 @@
       sfxClick(); selectedOe = btn.dataset.oe; document.querySelectorAll("[data-oe]").forEach((b) => b.classList.toggle("active", b === btn));
     }));
     document.getElementById("playOeBtn").addEventListener("click", () => {
-      if (!canBet()) return; sfxClick();
+      if (!canBet(currentBet)) return; sfxClick();
       const sq = document.getElementById("oeSquare"); sq.classList.remove("pulse"); void sq.offsetWidth; sq.classList.add("pulse");
       const n = Math.floor(Math.random() * 100), isEven = n % 2 === 0;
       document.getElementById("oeResultNum").textContent = n;
       document.getElementById("oeResultTag").textContent = isEven ? "EVEN (စုံ)" : "ODD (မ)";
-      if ((isEven ? "even" : "odd") === selectedOe) updatePoints(currentBet, `WIN! +${currentBet}`, true);
-      else updatePoints(-currentBet, `LOSE! -${currentBet}`, false);
+      if ((isEven ? "even" : "odd") === selectedOe) updateCoins(currentBet, `WIN! +🪙 ${currentBet}`, true);
+      else updateCoins(-currentBet, `LOSE! -🪙 ${currentBet}`, false);
     });
 
-    // 6. 2D / 3D
-    const dInput = document.getElementById("dNumberInput");
-    document.querySelectorAll("[data-dmode]").forEach((btn) => btn.addEventListener("click", () => {
-      sfxClick(); selected2d3d = btn.dataset.dmode; document.querySelectorAll("[data-dmode]").forEach((b) => b.classList.toggle("active", b === btn));
-      dInput.maxLength = selected2d3d === "2d" ? 2 : 3; dInput.placeholder = selected2d3d === "2d" ? "ဥပမာ- 45" : "ဥပမာ- 456"; dInput.value = "";
+    // 6. Colors Game
+    document.querySelectorAll("[data-color]").forEach((btn) => btn.addEventListener("click", () => {
+      sfxClick(); selectedColor = btn.dataset.color;
+      document.querySelectorAll("[data-color]").forEach((b) => b.classList.toggle("active", b === btn));
     }));
-    document.getElementById("play2d3dBtn").addEventListener("click", () => {
-      if (!canBet()) return;
-      const val = dInput.value.trim(), len = selected2d3d === "2d" ? 2 : 3;
-      if (!new RegExp(`^\\d{${len}}$`).test(val)) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = `${selected2d3d.toUpperCase()} ဂဏန်း ${len} လုံး ရိုက်ပါ။`; return; }
-      const draw = String(Math.floor(Math.random() * (len === 2 ? 100 : 1000))).padStart(len, "0");
-      if (val === draw) { const win = currentBet * (len === 2 ? 80 : 500); updatePoints(win, `${selected2d3d.toUpperCase()} ထွက် ${draw} — WIN! +${win}`, true); }
-      else updatePoints(-currentBet, `${selected2d3d.toUpperCase()} ထွက် ${draw} — -${currentBet}`, false);
+    document.getElementById("playColorBtn").addEventListener("click", () => {
+      if (!canBet(currentBet)) return; sfxClick();
+      const sq = document.getElementById("colorSquare"); sq.classList.remove("pulse"); void sq.offsetWidth; sq.classList.add("pulse");
+      const r = Math.random();
+      const res = r < 0.45 ? { key: "red", icon: "🔴", label: "အနီ", mult: 1 } : r < 0.90 ? { key: "green", icon: "🟢", label: "အစိမ်း", mult: 1 } : { key: "purple", icon: "🟣", label: "ခရမ်း", mult: 4.5 };
+      document.getElementById("colorResultIcon").textContent = res.icon;
+      document.getElementById("colorResultTag").textContent = res.label;
+      if (res.key === selectedColor) {
+        const win = Math.round(currentBet * res.mult);
+        updateCoins(win, `${res.label} ကျ! WIN +🪙 ${win}`, true);
+      } else {
+        updateCoins(-currentBet, `${res.label} ကျ! LOSE -🪙 ${currentBet}`, false);
+      }
     });
 
-    // 7. ABCD Game
+    // 7. ABCD Game (Multi-bet all 4 spots)
+    function renderAbcdBets() {
+      const keys = Object.keys(abcdBets);
+      document.getElementById("abcdBetInfo").textContent = `${keys.length}/4 နေရာ • စုစုပေါင်း 🪙 ${sumMap(abcdBets)}`;
+      ["A", "B", "C", "D"].forEach((k) => {
+        const slot = document.querySelector(`[data-abcd="${k}"]`), badge = document.getElementById(`badge-abcd-${k}`);
+        const amt = abcdBets[k] || 0;
+        slot.classList.toggle("active", amt > 0);
+        badge.classList.toggle("hidden", amt === 0);
+        badge.textContent = `🪙 ${amt}`;
+      });
+    }
     document.querySelectorAll("[data-abcd]").forEach((slot) => slot.addEventListener("click", () => {
-      sfxClick(); selectedAbcd = slot.dataset.abcd;
-      document.querySelectorAll("[data-abcd]").forEach((s) => s.classList.toggle("active", s === slot));
+      const k = slot.dataset.abcd;
+      if (coins < sumMap(abcdBets) + currentBet) {
+        gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return;
+      }
+      sfxClick(); abcdBets[k] = (abcdBets[k] || 0) + currentBet; renderAbcdBets(); gameMsg.textContent = "";
     }));
+    document.getElementById("clearAbcdBtn").addEventListener("click", () => { sfxClick(); abcdBets = {}; renderAbcdBets(); gameMsg.textContent = ""; });
     function dealAbcdHand() {
       const cards = [randomCard(), randomCard()];
       let drew = false;
@@ -790,7 +921,9 @@
       return { cards, score: handScore(cards), mult: suitMultiplier(cards), drew };
     }
     document.getElementById("playAbcdBtn").addEventListener("click", () => {
-      if (!canBet()) return; sfxClick();
+      const total = sumMap(abcdBets);
+      if (!canBet(total)) return;
+      sfxClick();
       const dealer = dealAbcdHand();
       document.getElementById("abcdDealerCards").innerHTML = dealer.cards.map(renderCardHTML).join("");
       document.getElementById("abcdDealerScore").textContent = `(${dealer.score})`;
@@ -804,25 +937,42 @@
         document.getElementById(`abcdBadge${k}`).textContent = h.mult > 1 ? `အပွင့်တူ x${h.mult}` : (h.drew ? "0–3 ဆွဲပြီး" : "");
       });
 
-      const pick = hands[selectedAbcd];
-      if (pick.score > dealer.score) {
-        const win = currentBet * pick.mult;
-        updatePoints(win, `${selectedAbcd} နိုင်! (ဒိုင် ${dealer.score} vs ${selectedAbcd} ${pick.score})${pick.mult > 1 ? ` • အပွင့်တူ x${pick.mult}` : ""} +${win}`, true);
-      } else if (pick.score === dealer.score) {
-        updatePoints(0, `သရေ (ဒိုင် ${dealer.score} = ${selectedAbcd} ${pick.score}) — အရင်းပြန်ရ`, true);
-      } else {
-        const loss = currentBet * dealer.mult;
-        updatePoints(-loss, `${selectedAbcd} ရှုံး (ဒိုင် ${dealer.score} vs ${selectedAbcd} ${pick.score})${dealer.mult > 1 ? ` • ဒိုင်အပွင့်တူ x${dealer.mult}` : ""} -${loss}`, false);
-      }
+      let delta = 0;
+      Object.entries(abcdBets).forEach(([k, amt]) => {
+        const pick = hands[k];
+        if (pick.score > dealer.score) delta += amt * pick.mult;
+        else if (pick.score < dealer.score) delta -= amt * dealer.mult;
+      });
+      updateCoins(delta, `ဒိုင် ${dealer.score} pt — ${delta >= 0 ? `စုစုပေါင်း +🪙 ${delta}` : `စုစုပေါင်း 🪙 ${delta}`}`, delta >= 0);
     });
 
-    // 8. ခြောက်ကောင်ဂျင် (2 Animal Dice)
+    // 8. ခြောက်ကောင်ဂျင် (Multi-bet up to 4 spots)
+    function renderAnimalBets() {
+      const keys = Object.keys(animalBets);
+      document.getElementById("animalBetInfo").textContent = `${keys.length}/4 နေရာ • စုစုပေါင်း 🪙 ${sumMap(animalBets)}`;
+      animals.forEach((a) => {
+        const btn = document.querySelector(`[data-animal="${a.key}"]`), badge = document.getElementById(`badge-animal-${a.key}`);
+        const amt = animalBets[a.key] || 0;
+        btn.classList.toggle("active", amt > 0);
+        badge.classList.toggle("hidden", amt === 0);
+        badge.textContent = `🪙 ${amt}`;
+      });
+    }
     document.querySelectorAll("[data-animal]").forEach((btn) => btn.addEventListener("click", () => {
-      sfxClick(); selectedAnimal = btn.dataset.animal;
-      document.querySelectorAll("[data-animal]").forEach((b) => b.classList.toggle("active", b === btn));
+      const k = btn.dataset.animal;
+      if (!animalBets[k] && Object.keys(animalBets).length >= 4) {
+        gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "ခြောက်ကောင်ဂျင်မှာ အများဆုံး ၄ နေရာပဲ ရွေးနိုင်ပါတယ်။"; sfxLose(); return;
+      }
+      if (coins < sumMap(animalBets) + currentBet) {
+        gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return;
+      }
+      sfxClick(); animalBets[k] = (animalBets[k] || 0) + currentBet; renderAnimalBets(); gameMsg.textContent = "";
     }));
+    document.getElementById("clearAnimalBtn").addEventListener("click", () => { sfxClick(); animalBets = {}; renderAnimalBets(); gameMsg.textContent = ""; });
     document.getElementById("rollAnimalsBtn").addEventListener("click", () => {
-      if (!canBet()) return; sfxClick();
+      const total = sumMap(animalBets);
+      if (!canBet(total)) return;
+      sfxClick();
       const d1El = document.getElementById("animalDie1"), d2El = document.getElementById("animalDie2");
       d1El.classList.add("rolling"); d2El.classList.add("rolling");
       gameMsg.style.color = "#d4d4d8"; gameMsg.textContent = "အကောင် ၆ မျိုး အံစာတုံး လှိမ့်နေသည်...";
@@ -831,11 +981,14 @@
         const a1 = animals[Math.floor(Math.random() * animals.length)];
         const a2 = animals[Math.floor(Math.random() * animals.length)];
         d1El.textContent = a1.icon; d2El.textContent = a2.icon;
-        const matchCount = (a1.key === selectedAnimal ? 1 : 0) + (a2.key === selectedAnimal ? 1 : 0);
-        const pickedObj = animals.find((a) => a.key === selectedAnimal);
-        if (matchCount === 2) updatePoints(currentBet * 2, `${a1.name} / ${a2.name} — ${pickedObj.name} ၂ တုံးလုံးကျ! WIN x2 +${currentBet * 2}`, true);
-        else if (matchCount === 1) updatePoints(currentBet, `${a1.name} / ${a2.name} — ${pickedObj.name} ၁ တုံးကျ! WIN +${currentBet}`, true);
-        else updatePoints(-currentBet, `${a1.name} / ${a2.name} — LOSE! -${currentBet}`, false);
+        let delta = 0;
+        Object.entries(animalBets).forEach(([k, amt]) => {
+          const matches = (a1.key === k ? 1 : 0) + (a2.key === k ? 1 : 0);
+          if (matches === 2) delta += amt * 2;
+          else if (matches === 1) delta += amt;
+          else delta -= amt;
+        });
+        updateCoins(delta, `${a1.name} / ${a2.name} — ${delta >= 0 ? `WIN +🪙 ${delta}` : `LOSE 🪙 ${delta}`}`, delta >= 0);
       }, 850);
     });
 
@@ -856,7 +1009,7 @@
     function saveRequests(list) { memoryHistory = list; writeJSON("ld_wallet_history", list); }
     function renderWalletHistory() {
       const list = getRequests();
-      walletHistory.innerHTML = list.length ? list.map((x) => `<div class="history-item"><span>${x.type} (${x.method}) • ${x.user || ""}</span><span>${x.amount} - ${x.status || "Pending"}</span></div>`).join("") : `<div style="color:#a1a1aa;padding:6px 0;">မှတ်တမ်း မရှိသေးပါ</div>`;
+      walletHistory.innerHTML = list.length ? list.map((x) => `<div class="history-item"><span>${x.type} (${x.method}) • ${x.user || ""}</span><span>🪙 ${x.amount} - ${x.status || "Pending"}</span></div>`).join("") : `<div style="color:#a1a1aa;padding:6px 0;">မှတ်တမ်း မရှိသေးပါ</div>`;
     }
     document.getElementById("walletForm").addEventListener("submit", (e) => {
       e.preventDefault(); sfxClick();
@@ -864,7 +1017,7 @@
       const list = getRequests();
       list.unshift({ id: Date.now(), user: currentUser, type: walletMode === "deposit" ? "ငွေသွင်း" : "ငွေထုတ်", method, amount, ref, status: "Pending" });
       saveRequests(list.slice(0, 30)); renderWalletHistory();
-      walletMsg.style.color = "#86efac"; walletMsg.textContent = `တင်ပြီးပါပြီ (${amount} • ${method})`; e.target.reset();
+      walletMsg.style.color = "#86efac"; walletMsg.textContent = `တင်ပြီးပါပြီ (🪙 ${amount} • ${method})`; e.target.reset();
     });
   </script>
 </body>
