@@ -33,10 +33,10 @@
 
     .card {
       width: 100%;
-      max-width: 450px;
+      max-width: 460px;
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 18px 16px 82px;
+      padding: 18px 14px 82px;
       border-radius: 16px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(220, 38, 38, 0.08);
       position: relative;
@@ -97,25 +97,20 @@
     .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
     .game-tile {
       background: var(--card-2); border: 1px solid #2e2e36; border-radius: 12px;
-      padding: 15px 10px; text-align: center; cursor: pointer; color: var(--text);
+      padding: 14px 10px; text-align: center; cursor: pointer; color: var(--text);
     }
     .game-tile:hover { border-color: var(--red); }
-    .game-tile .icon { font-size: 26px; margin-bottom: 6px; }
+    .game-tile .icon { font-size: 25px; margin-bottom: 5px; }
     .game-tile .name { font-size: 13px; font-weight: 700; }
     .game-tile .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .panel-box { background: var(--card-2); border: 1px solid #2e2e36; border-radius: 12px; padding: 14px; margin-top: 8px; }
+    .panel-box { background: var(--card-2); border: 1px solid #2e2e36; border-radius: 12px; padding: 12px; margin-top: 8px; }
     .page-header {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #2e2e36;
     }
 
-    .bet-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin: 6px 0 12px;
-    }
+    .bet-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 12px; }
     .chip-btn {
       padding: 8px 4px; border-radius: 8px; border: 1px solid #333;
       background: var(--input-bg); color: var(--text); font-size: 11px; cursor: pointer; font-weight: 700;
@@ -154,76 +149,66 @@
       transition: transform 3.2s cubic-bezier(0.15, 0.85, 0.25, 1); box-shadow: 0 0 22px var(--red-glow);
     }
 
-    /* Player & Banker Flip Cards */
-    .cards-stage {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin: 6px 0 14px;
+    /* Playing Cards */
+    .cards-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
+    .hand-box {
+      background: #101013; border: 1px solid #2e2e36; border-radius: 12px; padding: 8px 6px; text-align: center;
     }
-    .card-slot-label { text-align: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
-    .flip-card {
-      width: 100%;
-      height: 128px;
-      perspective: 700px;
+    .card-slot-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+    .card-pair { display: flex; justify-content: center; gap: 6px; flex-wrap: nowrap; }
+    .mini-card {
+      width: 52px; height: 74px; border-radius: 8px; border: 1.5px solid var(--red);
+      background: #fafafa; color: #111; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 4px; font-weight: 800; font-size: 12px;
+      transition: transform 0.35s ease;
     }
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    .mini-card.red-suit { color: #dc2626; }
+    .mini-card.back {
+      background: repeating-linear-gradient(45deg, #3b0b12, #3b0b12 6px, #16161a 6px, #16161a 12px);
+      color: #fff; justify-content: center; align-items: center; font-size: 20px;
     }
-    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-    .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 12px;
-      border: 2px solid var(--red);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 10px;
+    .mini-card .c-mid { text-align: center; font-size: 20px; line-height: 1; }
+    .mini-card .c-bot { align-self: flex-end; transform: rotate(180deg); line-height: 1; }
+    .mini-card .c-top { align-self: flex-start; line-height: 1; }
+    .flip-in { animation: cardPop 0.4s ease; }
+    @keyframes cardPop {
+      0% { transform: rotateY(90deg) scale(0.9); }
+      100% { transform: rotateY(0deg) scale(1); }
     }
-    .flip-back {
-      background: repeating-linear-gradient(45deg, #3b0b12, #3b0b12 8px, #16161a 8px, #16161a 16px);
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-    }
-    .flip-front {
-      background: #fafafa;
-      color: #111;
-      transform: rotateY(180deg);
-      font-weight: 800;
-    }
-    .flip-front.red-suit { color: #dc2626; }
-    .card-corner { font-size: 15px; line-height: 1; }
-    .card-center { text-align: center; font-size: 38px; line-height: 1; }
 
-    /* Top Square Boxes for Lucky Number & Odd/Even */
+    /* ABCD Game */
+    .abcd-dealer {
+      background: #101013; border: 2px solid var(--red); border-radius: 12px;
+      padding: 10px; text-align: center; margin-bottom: 10px;
+    }
+    .abcd-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+    }
+    .abcd-slot {
+      background: #101013; border: 1.5px solid #2e2e36; border-radius: 12px;
+      padding: 8px 6px; text-align: center; cursor: pointer;
+    }
+    .abcd-slot.active { border-color: var(--red); background: rgba(220,38,38,0.16); }
+    .abcd-slot .slot-head {
+      display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 6px; padding: 0 2px;
+    }
+    .abcd-card-row { display: flex; justify-content: center; gap: 4px; }
+    .abcd-card-row .mini-card { width: 42px; height: 60px; font-size: 10px; padding: 3px; }
+    .abcd-card-row .mini-card .c-mid { font-size: 16px; }
+    .abcd-badge { font-size: 10px; color: #facc15; margin-top: 4px; min-height: 13px; font-weight: 700; }
+
+    /* Top Square Boxes */
     .result-square-wrap { display: flex; justify-content: center; margin: 6px 0 14px; }
     .result-square {
-      width: 124px;
-      height: 124px;
-      border-radius: 16px;
-      background: #101013;
-      border: 2px solid var(--red);
-      box-shadow: 0 0 22px var(--red-glow);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      width: 124px; height: 124px; border-radius: 16px; background: #101013;
+      border: 2px solid var(--red); box-shadow: 0 0 22px var(--red-glow);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     }
     .result-square .big-val { font-size: 42px; font-weight: 900; color: #fff; line-height: 1; }
     .result-square .tag-val { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: #fca5a5; }
     .result-square.pulse { animation: sqPulse 0.45s ease; }
     @keyframes sqPulse {
-      0% { transform: scale(0.88); }
-      60% { transform: scale(1.07); }
-      100% { transform: scale(1); }
+      0% { transform: scale(0.88); } 60% { transform: scale(1.07); } 100% { transform: scale(1); }
     }
 
     .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
@@ -232,14 +217,16 @@
 
     .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
 
+    /* Wallet QR */
     .wallet-card {
       background: #101013; border: 1px solid #2e2e36; border-radius: 10px;
       padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 13px;
     }
-    .qr-placeholder {
-      margin: 8px auto 0; padding: 10px; border: 1px dashed #3f3f46;
-      border-radius: 10px; text-align: center; font-size: 12px; color: var(--muted);
+    .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .qr-box {
+      background: #101013; border: 1px dashed #3f3f46; border-radius: 10px; padding: 8px; text-align: center; font-size: 11px; color: var(--muted);
     }
+    .qr-box img { width: 100%; max-width: 140px; border-radius: 8px; margin-top: 6px; background: #fff; padding: 4px; }
 
     .bottom-nav {
       position: absolute; left: 0; right: 0; bottom: 0;
@@ -253,10 +240,7 @@
     .nav-btn.active { color: #fff; background: rgba(220, 38, 38, 0.2); }
 
     .history-list { margin-top: 8px; max-height: 170px; overflow-y: auto; font-size: 12px; color: #d4d4d8; }
-    .history-item {
-      padding: 8px; border-bottom: 1px solid #26262e;
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-    }
+    .history-item { padding: 8px; border-bottom: 1px solid #26262e; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 
     .hidden { display: none !important; }
   </style>
@@ -296,15 +280,16 @@
         <button type="button" class="mini-btn" id="soundToggleBtn" title="Sound On/Off">🔊</button>
       </div>
 
-      <!-- Home Lobby -->
+      <!-- Home Lobby (7 Games) -->
       <div id="viewGames">
         <div class="game-grid">
           <button class="game-tile" type="button" data-open="dice"><div class="icon">🎲</div><div class="name">1. Lucky Dice</div><div class="sub">2–6 / 7 / 8–12</div></button>
           <button class="game-tile" type="button" data-open="wheel"><div class="icon">🎡</div><div class="name">2. Spin Wheels</div><div class="sub">၁၂ ကွက် (Max x5)</div></button>
-          <button class="game-tile" type="button" data-open="pb"><div class="icon">🃏</div><div class="name">3. Player & Banker</div><div class="sub">P 1:1 / B 1:0.95</div></button>
+          <button class="game-tile" type="button" data-open="pb"><div class="icon">🃏</div><div class="name">3. Player & Banker</div><div class="sub">2 ကပ်စီ (P 1:1 / B 1:0.95)</div></button>
           <button class="game-tile" type="button" data-open="number"><div class="icon">🔢</div><div class="name">4. Lucky Number</div><div class="sub">1–10 (နိုင် 3ဆ)</div></button>
           <button class="game-tile" type="button" data-open="oddeven"><div class="icon">⚖️</div><div class="name">5. Odd / Even</div><div class="sub">မ / စုံ (နိုင် 1:1)</div></button>
           <button class="game-tile" type="button" data-open="2d3d"><div class="icon">🎯</div><div class="name">6. 2D / 3D</div><div class="sub">2D x80 / 3D x500</div></button>
+          <button class="game-tile" type="button" data-open="abcd" style="grid-column: span 2;"><div class="icon">🂡</div><div class="name">7. ABCD (ဒိုင်နှင့် ယှဉ်ပြိုင်)</div><div class="sub">A/B/C/D ၂ ကပ်စီ • 0–3 ဆွဲ • အပွင့်တူ ဆလျော်</div></button>
         </div>
         <button class="ghost-btn" id="logoutBtn" type="button">Logout</button>
       </div>
@@ -331,10 +316,7 @@
 
           <!-- 1. Lucky Dice -->
           <div id="game-dice" class="game-subview hidden">
-            <div class="dice-stage">
-              <div class="die" id="die1">🎲</div>
-              <div class="die" id="die2">🎲</div>
-            </div>
+            <div class="dice-stage"><div class="die" id="die1">🎲</div><div class="die" id="die2">🎲</div></div>
             <div class="dice-bets" id="diceBetRow">
               <button type="button" class="dice-bet-btn active" data-dice="low"><strong>2 to 6</strong><span>1:1 ဆ</span></button>
               <button type="button" class="dice-bet-btn" data-dice="seven"><strong>7</strong><span>1:6 ဆ</span></button>
@@ -349,45 +331,32 @@
             <button class="primary-btn" id="spinBtn" type="button">Spin Wheel (12 ကွက်)</button>
           </div>
 
-          <!-- 3. Player & Banker (Flip Cards) -->
+          <!-- 3. Player & Banker (2 Cards Each) -->
           <div id="game-pb" class="game-subview hidden">
             <div class="cards-stage">
-              <div>
-                <div class="card-slot-label">PLAYER</div>
-                <div class="flip-card" id="playerFlipCard">
-                  <div class="flip-inner">
-                    <div class="flip-face flip-back">🂠</div>
-                    <div class="flip-face flip-front" id="playerCardFront">
-                      <div class="card-corner" id="playerTop">A♠</div>
-                      <div class="card-center" id="playerSuit">♠</div>
-                      <div class="card-corner" id="playerBot" style="align-self:flex-end;transform:rotate(180deg);">A♠</div>
-                    </div>
-                  </div>
+              <div class="hand-box">
+                <div class="card-slot-label">PLAYER <span id="pbPlayerScore"></span></div>
+                <div class="card-pair" id="pbPlayerCards">
+                  <div class="mini-card back">🂠</div>
+                  <div class="mini-card back">🂠</div>
                 </div>
               </div>
-              <div>
-                <div class="card-slot-label">BANKER</div>
-                <div class="flip-card" id="bankerFlipCard">
-                  <div class="flip-inner">
-                    <div class="flip-face flip-back">🂠</div>
-                    <div class="flip-face flip-front" id="bankerCardFront">
-                      <div class="card-corner" id="bankerTop">K♥</div>
-                      <div class="card-center" id="bankerSuit">♥</div>
-                      <div class="card-corner" id="bankerBot" style="align-self:flex-end;transform:rotate(180deg);">K♥</div>
-                    </div>
-                  </div>
+              <div class="hand-box">
+                <div class="card-slot-label">BANKER <span id="pbBankerScore"></span></div>
+                <div class="card-pair" id="pbBankerCards">
+                  <div class="mini-card back">🂠</div>
+                  <div class="mini-card back">🂠</div>
                 </div>
               </div>
             </div>
-
             <div class="choice-row">
               <button class="tab-btn active" type="button" data-pb="player">Player (1:1)</button>
               <button class="tab-btn" type="button" data-pb="banker">Banker (1:0.95)</button>
             </div>
-            <button class="primary-btn" id="playPbBtn" type="button">Deal Cards</button>
+            <button class="primary-btn" id="playPbBtn" type="button">Deal 2 Cards Each</button>
           </div>
 
-          <!-- 4. Lucky Number (Top Square) -->
+          <!-- 4. Lucky Number -->
           <div id="game-number" class="game-subview hidden">
             <div class="result-square-wrap">
               <div class="result-square" id="numSquare">
@@ -399,7 +368,7 @@
             <button class="primary-btn" id="playNumBtn" type="button">Play Lucky Number (နိုင် 3ဆ)</button>
           </div>
 
-          <!-- 5. Odd / Even (Top Square) -->
+          <!-- 5. Odd / Even -->
           <div id="game-oddeven" class="game-subview hidden">
             <div class="result-square-wrap">
               <div class="result-square" id="oeSquare">
@@ -424,11 +393,47 @@
             <button class="primary-btn" id="play2d3dBtn" type="button">Submit 2D/3D Demo</button>
           </div>
 
+          <!-- 7. ABCD Game -->
+          <div id="game-abcd" class="game-subview hidden">
+            <div class="abcd-dealer">
+              <div class="card-slot-label" style="color:#fca5a5;">ဒိုင် (DEALER) <span id="abcdDealerScore"></span></div>
+              <div class="abcd-card-row" id="abcdDealerCards">
+                <div class="mini-card back">🂠</div>
+                <div class="mini-card back">🂠</div>
+              </div>
+              <div class="abcd-badge" id="abcdDealerBadge"></div>
+            </div>
+
+            <div class="abcd-grid" id="abcdGrid">
+              <div class="abcd-slot active" data-abcd="A">
+                <div class="slot-head"><span>A</span><span id="abcdScoreA"></span></div>
+                <div class="abcd-card-row" id="abcdCardsA"><div class="mini-card back">🂠</div><div class="mini-card back">🂠</div></div>
+                <div class="abcd-badge" id="abcdBadgeA"></div>
+              </div>
+              <div class="abcd-slot" data-abcd="B">
+                <div class="slot-head"><span>B</span><span id="abcdScoreB"></span></div>
+                <div class="abcd-card-row" id="abcdCardsB"><div class="mini-card back">🂠</div><div class="mini-card back">🂠</div></div>
+                <div class="abcd-badge" id="abcdBadgeB"></div>
+              </div>
+              <div class="abcd-slot" data-abcd="C">
+                <div class="slot-head"><span>C</span><span id="abcdScoreC"></span></div>
+                <div class="abcd-card-row" id="abcdCardsC"><div class="mini-card back">🂠</div><div class="mini-card back">🂠</div></div>
+                <div class="abcd-badge" id="abcdBadgeC"></div>
+              </div>
+              <div class="abcd-slot" data-abcd="D">
+                <div class="slot-head"><span>D</span><span id="abcdScoreD"></span></div>
+                <div class="abcd-card-row" id="abcdCardsD"><div class="mini-card back">🂠</div><div class="mini-card back">🂠</div></div>
+                <div class="abcd-badge" id="abcdBadgeD"></div>
+              </div>
+            </div>
+            <button class="primary-btn" id="playAbcdBtn" type="button">Deal ABCD (0–3 ဆွဲ • အပွင့်တူ ဆလျော်)</button>
+          </div>
+
           <div class="msg" id="gameMsg"></div>
         </div>
       </div>
 
-      <!-- Wallet View (Wave / KPay Only) -->
+      <!-- Wallet View (Wave / KPay + QR) -->
       <div id="viewWallet" class="hidden">
         <div class="panel-box" style="margin-top:0;">
           <strong style="font-size:13px;display:block;margin-bottom:8px;">ငွေလွှဲရမည့် Admin Wallet များ</strong>
@@ -440,7 +445,19 @@
             <div><strong style="color:#facc15;">Wave</strong> — 09458442142<br><small style="color:#a1a1aa;">NAY LIN AUNG</small></div>
             <button type="button" class="mini-btn" data-copy="09458442142">Copy</button>
           </div>
-          <div class="qr-placeholder">QR Code ပုံထည့်ရန်: Repo ထဲ `qr.png` တင်ပြီး `&lt;img src="qr.png"&gt;` ပြောင်းသုံးနိုင်သည်</div>
+
+          <div class="qr-grid">
+            <div class="qr-box">
+              <strong>KPay QR</strong>
+              <img src="kpay-qr.png" alt="KPay QR" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <div style="display:none;padding:12px 0;font-size:10px;">Repo ထဲ `kpay-qr.png` တင်ပါ</div>
+            </div>
+            <div class="qr-box">
+              <strong>Wave QR</strong>
+              <img src="wave-qr.png" alt="Wave QR" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <div style="display:none;padding:12px 0;font-size:10px;">Repo ထဲ `wave-qr.png` တင်ပါ</div>
+            </div>
+          </div>
         </div>
 
         <div class="tabs" style="margin-top:10px;">
@@ -449,10 +466,7 @@
         </div>
 
         <form id="walletForm" class="panel-box">
-          <div class="field">
-            <label for="walletMethod">ငွေပေးချေမှု အမျိုးအစား</label>
-            <select id="walletMethod"><option value="KPay">KPay</option><option value="Wave">Wave</option></select>
-          </div>
+          <div class="field"><label for="walletMethod">ငွေပေးချေမှု အမျိုးအစား</label><select id="walletMethod"><option value="KPay">KPay</option><option value="Wave">Wave</option></select></div>
           <div class="field"><label for="walletAmount">ပမာဏ (Units / ကျပ်)</label><input id="walletAmount" type="number" min="100" required placeholder="ဥပမာ- 10000" /></div>
           <div class="field"><label for="walletRef" id="walletRefLabel">လွှဲငွေ နောက်ဆုံး ၆ လုံး</label><input id="walletRef" required placeholder="ဥပမာ- 123456" /></div>
           <button class="primary-btn" type="submit" id="walletSubmitBtn">ငွေသွင်း တောင်းဆိုမည်</button>
@@ -550,8 +564,31 @@
     const registerForm = document.getElementById("registerForm"), loginForm = document.getElementById("loginForm"), authMsg = document.getElementById("authMsg");
     const userLabel = document.getElementById("userLabel"), pointsValue = document.getElementById("pointsValue"), gameMsg = document.getElementById("gameMsg");
 
-    let currentUser = "", points = 100000, currentBet = 100, selectedDiceBet = "low", selectedPb = "player", selectedNum = 1, selectedOe = "odd", selected2d3d = "2d", walletMode = "deposit", wheelRotation = 0;
+    let currentUser = "", points = 100000, currentBet = 100, selectedDiceBet = "low", selectedPb = "player", selectedNum = 1, selectedOe = "odd", selected2d3d = "2d", selectedAbcd = "A", walletMode = "deposit", wheelRotation = 0;
     const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+    const ranks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+    const suits = [
+      { s: "♠", red: false },
+      { s: "♣", red: false },
+      { s: "♥", red: true },
+      { s: "♦", red: true }
+    ];
+    function randomCard() {
+      const rIdx = Math.floor(Math.random() * ranks.length);
+      const sObj = suits[Math.floor(Math.random() * suits.length)];
+      return { rank: ranks[rIdx], suit: sObj.s, red: sObj.red, val: rIdx >= 9 ? 0 : rIdx + 1 };
+    }
+    function renderCardHTML(c) {
+      return `<div class="mini-card flip-in ${c.red ? "red-suit" : ""}"><div class="c-top">${c.rank}${c.suit}</div><div class="c-mid">${c.suit}</div><div class="c-bot">${c.rank}${c.suit}</div></div>`;
+    }
+    function handScore(cards) { return cards.reduce((sum, c) => sum + c.val, 0) % 10; }
+    function suitMultiplier(cards) {
+      if (cards.length < 2) return 1;
+      const allSame = cards.every((c) => c.suit === cards[0].suit);
+      if (allSame) return cards.length === 3 ? 3 : 2;
+      return 1;
+    }
 
     function updatePoints(delta, text, isWin) {
       setUserBalance(currentUser, points + delta);
@@ -564,6 +601,7 @@
       return true;
     }
 
+    // Auth
     function switchTab(mode) {
       sfxClick(); authMsg.textContent = ""; const isReg = mode === "register";
       tabRegister.classList.toggle("active", isReg); tabLogin.classList.toggle("active", !isReg);
@@ -579,7 +617,6 @@
       document.getElementById("admUser").value = username;
       showNav("games"); renderWalletHistory(); renderAdminRequests();
     }
-
     registerForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const phone = document.getElementById("regPhone").value.trim(), pass = document.getElementById("regPass").value, confirm = document.getElementById("regConfirm").value;
@@ -587,7 +624,6 @@
       const users = readJSON("ld_demo_users", memoryUsers); users[phone] = pass; memoryUsers[phone] = pass; writeJSON("ld_demo_users", users);
       enterApp(phone);
     });
-
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const phone = document.getElementById("loginPhone").value.trim(), pass = document.getElementById("loginPass").value;
@@ -596,9 +632,9 @@
       if (savedPass !== pass) { authMsg.textContent = "စကားဝှက် မှားနေပါသည်။"; return; }
       enterApp(phone);
     });
-
     document.getElementById("logoutBtn").addEventListener("click", () => { sfxClick(); mainSection.classList.add("hidden"); authSection.classList.remove("hidden"); appCard.classList.add("auth-mode"); authMsg.textContent = ""; });
 
+    // Navigation
     const viewMap = { games: document.getElementById("viewGames"), gamePage: document.getElementById("viewGamePage"), wallet: document.getElementById("viewWallet"), contact: document.getElementById("viewContact"), admin: document.getElementById("viewAdmin") };
     function showNav(target) {
       Object.entries(viewMap).forEach(([k, el]) => el.classList.toggle("hidden", k !== target));
@@ -607,16 +643,14 @@
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => { sfxClick(); showNav(btn.dataset.nav); }));
 
     const activeTitle = document.getElementById("activeGameTitle");
-    const gameTitles = { dice: "1. Lucky Dice", wheel: "2. Spin Wheels (12 ကွက်)", pb: "3. Player & Banker", number: "4. Lucky Number (1–10)", oddeven: "5. Odd / Even", "2d3d": "6. 2D / 3D" };
-    document.querySelectorAll(".game-tile").forEach((tile) => {
-      tile.addEventListener("click", () => {
-        sfxClick(); const g = tile.dataset.open; activeTitle.textContent = gameTitles[g]; gameMsg.textContent = "";
-        document.querySelectorAll(".game-subview").forEach((v) => v.classList.add("hidden"));
-        document.getElementById(`game-${g}`).classList.remove("hidden");
-        showNav("gamePage");
-        if (g === "wheel") drawWheel();
-      });
-    });
+    const gameTitles = { dice: "1. Lucky Dice", wheel: "2. Spin Wheels (12 ကွက်)", pb: "3. Player & Banker (2 Cards)", number: "4. Lucky Number (1–10)", oddeven: "5. Odd / Even", "2d3d": "6. 2D / 3D", abcd: "7. ABCD Game" };
+    document.querySelectorAll(".game-tile").forEach((tile) => tile.addEventListener("click", () => {
+      sfxClick(); const g = tile.dataset.open; activeTitle.textContent = gameTitles[g]; gameMsg.textContent = "";
+      document.querySelectorAll(".game-subview").forEach((v) => v.classList.add("hidden"));
+      document.getElementById(`game-${g}`).classList.remove("hidden");
+      showNav("gamePage");
+      if (g === "wheel") drawWheel();
+    }));
     document.getElementById("backToHomeBtn").addEventListener("click", () => { sfxClick(); showNav("games"); });
 
     document.querySelectorAll(".chip-btn").forEach((chip) => chip.addEventListener("click", () => {
@@ -624,14 +658,12 @@
       document.querySelectorAll(".chip-btn").forEach((c) => c.classList.toggle("active", c === chip));
     }));
 
-    // 1. Lucky Dice (2 to 6 / 7 / 8 to 12)
+    // 1. Lucky Dice
     document.querySelectorAll("[data-dice]").forEach((btn) => btn.addEventListener("click", () => {
-      sfxClick(); selectedDiceBet = btn.dataset.dice;
-      document.querySelectorAll("[data-dice]").forEach((b) => b.classList.toggle("active", b === btn));
+      sfxClick(); selectedDiceBet = btn.dataset.dice; document.querySelectorAll("[data-dice]").forEach((b) => b.classList.toggle("active", b === btn));
     }));
     document.getElementById("rollDiceBtn").addEventListener("click", () => {
-      if (!canBet()) return;
-      sfxClick();
+      if (!canBet()) return; sfxClick();
       const d1El = document.getElementById("die1"), d2El = document.getElementById("die2");
       d1El.classList.add("rolling"); d2El.classList.add("rolling");
       gameMsg.style.color = "#d4d4d8"; gameMsg.textContent = "အံစာတုံး လှိမ့်နေသည်...";
@@ -640,11 +672,8 @@
         const d1 = Math.floor(Math.random() * 6) + 1, d2 = Math.floor(Math.random() * 6) + 1;
         d1El.textContent = faces[d1 - 1]; d2El.textContent = faces[d2 - 1];
         const sum = d1 + d2;
-        const hitLow = selectedDiceBet === "low" && sum >= 2 && sum <= 6;
-        const hitSeven = selectedDiceBet === "seven" && sum === 7;
-        const hitHigh = selectedDiceBet === "high" && sum >= 8 && sum <= 12;
-        if (hitSeven) updatePoints(currentBet * 6, `စုစုပေါင်း 7 — WIN 1:6! +${currentBet * 6}`, true);
-        else if (hitLow || hitHigh) updatePoints(currentBet, `စုစုပေါင်း ${sum} — WIN 1:1! +${currentBet}`, true);
+        if (selectedDiceBet === "seven" && sum === 7) updatePoints(currentBet * 6, `စုစုပေါင်း 7 — WIN 1:6! +${currentBet * 6}`, true);
+        else if ((selectedDiceBet === "low" && sum <= 6) || (selectedDiceBet === "high" && sum >= 8)) updatePoints(currentBet, `စုစုပေါင်း ${sum} — WIN 1:1! +${currentBet}`, true);
         else updatePoints(-currentBet, `စုစုပေါင်း ${sum} — LOSE! -${currentBet}`, false);
       }, 850);
     });
@@ -676,54 +705,29 @@
       }, 3250);
     });
 
-    // 3. Player & Banker (Flip Cards, no small bottom score text)
-    const ranks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
-    const suits = [
-      { s: "♠", red: false },
-      { s: "♣", red: false },
-      { s: "♥", red: true },
-      { s: "♦", red: true }
-    ];
-    function drawCard(prefix) {
-      const rIdx = Math.floor(Math.random() * ranks.length);
-      const sObj = suits[Math.floor(Math.random() * suits.length)];
-      const rank = ranks[rIdx];
-      const front = document.getElementById(`${prefix}CardFront`);
-      front.classList.toggle("red-suit", sObj.red);
-      document.getElementById(`${prefix}Top`).textContent = `${rank}${sObj.s}`;
-      document.getElementById(`${prefix}Suit`).textContent = sObj.s;
-      document.getElementById(`${prefix}Bot`).textContent = `${rank}${sObj.s}`;
-      return Math.min(rIdx + 1, 10);
-    }
-
+    // 3. Player & Banker (2 Cards Each)
     document.querySelectorAll("[data-pb]").forEach((btn) => btn.addEventListener("click", () => {
       sfxClick(); selectedPb = btn.dataset.pb; document.querySelectorAll("[data-pb]").forEach((b) => b.classList.toggle("active", b === btn));
     }));
     document.getElementById("playPbBtn").addEventListener("click", () => {
       if (!canBet()) return; sfxClick();
-      const pCard = document.getElementById("playerFlipCard"), bCard = document.getElementById("bankerFlipCard");
-      pCard.classList.remove("flipped"); bCard.classList.remove("flipped");
-      gameMsg.style.color = "#d4d4d8"; gameMsg.textContent = "ဖဲချပ်များ လှန်နေသည်...";
+      const pCards = [randomCard(), randomCard()], bCards = [randomCard(), randomCard()];
+      document.getElementById("pbPlayerCards").innerHTML = pCards.map(renderCardHTML).join("");
+      document.getElementById("pbBankerCards").innerHTML = bCards.map(renderCardHTML).join("");
+      const pScore = handScore(pCards), bScore = handScore(bCards);
+      document.getElementById("pbPlayerScore").textContent = `(${pScore})`;
+      document.getElementById("pbBankerScore").textContent = `(${bScore})`;
 
-      setTimeout(() => {
-        const pVal = drawCard("player"), bVal = drawCard("banker");
-        pCard.classList.add("flipped");
-        setTimeout(() => bCard.classList.add("flipped"), 240);
-
-        setTimeout(() => {
-          const pScore = pVal % 10, bScore = bVal % 10;
-          if (pScore === bScore) updatePoints(0, "TIE — အရင်းပြန်ရ", true);
-          else if ((pScore > bScore && selectedPb === "player") || (bScore > pScore && selectedPb === "banker")) {
-            const win = selectedPb === "banker" ? Math.round(currentBet * 0.95) : currentBet;
-            updatePoints(win, `${selectedPb.toUpperCase()} WIN! +${win}`, true);
-          } else {
-            updatePoints(-currentBet, `${selectedPb.toUpperCase()} LOSE! -${currentBet}`, false);
-          }
-        }, 780);
-      }, 160);
+      if (pScore === bScore) updatePoints(0, "TIE — အရင်းပြန်ရ", true);
+      else if ((pScore > bScore && selectedPb === "player") || (bScore > pScore && selectedPb === "banker")) {
+        const win = selectedPb === "banker" ? Math.round(currentBet * 0.95) : currentBet;
+        updatePoints(win, `${selectedPb.toUpperCase()} WIN! +${win}`, true);
+      } else {
+        updatePoints(-currentBet, `${selectedPb.toUpperCase()} LOSE! -${currentBet}`, false);
+      }
     });
 
-    // 4. Lucky Number (1-10 Top Square)
+    // 4. Lucky Number
     const numGrid = document.getElementById("numGrid");
     for (let i = 1; i <= 10; i++) {
       const b = document.createElement("button"); b.type = "button"; b.className = "num-btn" + (i === 1 ? " active" : ""); b.textContent = i;
@@ -732,25 +736,23 @@
     }
     document.getElementById("playNumBtn").addEventListener("click", () => {
       if (!canBet()) return; sfxClick();
-      const sq = document.getElementById("numSquare"), valEl = document.getElementById("numResultVal");
-      sq.classList.remove("pulse"); void sq.offsetWidth; sq.classList.add("pulse");
-      const hit = Math.floor(Math.random() * 10) + 1;
-      valEl.textContent = hit;
+      const sq = document.getElementById("numSquare"); sq.classList.remove("pulse"); void sq.offsetWidth; sq.classList.add("pulse");
+      const hit = Math.floor(Math.random() * 10) + 1; document.getElementById("numResultVal").textContent = hit;
       if (hit === selectedNum) updatePoints(currentBet * 3, `WIN 3ဆ! +${currentBet * 3}`, true);
       else updatePoints(-currentBet, `LOSE! -${currentBet}`, false);
     });
 
-    // 5. Odd / Even (Top Square)
+    // 5. Odd / Even
     document.querySelectorAll("[data-oe]").forEach((btn) => btn.addEventListener("click", () => {
       sfxClick(); selectedOe = btn.dataset.oe; document.querySelectorAll("[data-oe]").forEach((b) => b.classList.toggle("active", b === btn));
     }));
     document.getElementById("playOeBtn").addEventListener("click", () => {
       if (!canBet()) return; sfxClick();
-      const sq = document.getElementById("oeSquare"), numEl = document.getElementById("oeResultNum"), tagEl = document.getElementById("oeResultTag");
-      sq.classList.remove("pulse"); void sq.offsetWidth; sq.classList.add("pulse");
-      const n = Math.floor(Math.random() * 100), isEven = n % 2 === 0, res = isEven ? "even" : "odd";
-      numEl.textContent = n; tagEl.textContent = isEven ? "EVEN (စုံ)" : "ODD (မ)";
-      if (res === selectedOe) updatePoints(currentBet, `WIN! +${currentBet}`, true);
+      const sq = document.getElementById("oeSquare"); sq.classList.remove("pulse"); void sq.offsetWidth; sq.classList.add("pulse");
+      const n = Math.floor(Math.random() * 100), isEven = n % 2 === 0;
+      document.getElementById("oeResultNum").textContent = n;
+      document.getElementById("oeResultTag").textContent = isEven ? "EVEN (စုံ)" : "ODD (မ)";
+      if ((isEven ? "even" : "odd") === selectedOe) updatePoints(currentBet, `WIN! +${currentBet}`, true);
       else updatePoints(-currentBet, `LOSE! -${currentBet}`, false);
     });
 
@@ -769,11 +771,48 @@
       else updatePoints(-currentBet, `${selected2d3d.toUpperCase()} ထွက် ${draw} — -${currentBet}`, false);
     });
 
+    // 7. ABCD Game (Dealer vs A/B/C/D, 2 cards each, auto draw 3rd if 0-3, suit multiplier)
+    document.querySelectorAll("[data-abcd]").forEach((slot) => slot.addEventListener("click", () => {
+      sfxClick(); selectedAbcd = slot.dataset.abcd;
+      document.querySelectorAll("[data-abcd]").forEach((s) => s.classList.toggle("active", s === slot));
+    }));
+    function dealAbcdHand() {
+      const cards = [randomCard(), randomCard()];
+      let drew = false;
+      if (handScore(cards) <= 3) { cards.push(randomCard()); drew = true; }
+      return { cards, score: handScore(cards), mult: suitMultiplier(cards), drew };
+    }
+    document.getElementById("playAbcdBtn").addEventListener("click", () => {
+      if (!canBet()) return; sfxClick();
+      const dealer = dealAbcdHand();
+      document.getElementById("abcdDealerCards").innerHTML = dealer.cards.map(renderCardHTML).join("");
+      document.getElementById("abcdDealerScore").textContent = `(${dealer.score})`;
+      document.getElementById("abcdDealerBadge").textContent = dealer.mult > 1 ? `အပွင့်တူ x${dealer.mult}` : (dealer.drew ? "0–3 ဆွဲပြီး" : "");
+
+      const hands = {};
+      ["A", "B", "C", "D"].forEach((k) => {
+        const h = dealAbcdHand(); hands[k] = h;
+        document.getElementById(`abcdCards${k}`).innerHTML = h.cards.map(renderCardHTML).join("");
+        document.getElementById(`abcdScore${k}`).textContent = `${h.score} pt`;
+        document.getElementById(`abcdBadge${k}`).textContent = h.mult > 1 ? `အပွင့်တူ x${h.mult}` : (h.drew ? "0–3 ဆွဲပြီး" : "");
+      });
+
+      const pick = hands[selectedAbcd];
+      if (pick.score > dealer.score) {
+        const win = currentBet * pick.mult;
+        updatePoints(win, `${selectedAbcd} နိုင်! (ဒိုင် ${dealer.score} vs ${selectedAbcd} ${pick.score})${pick.mult > 1 ? ` • အပွင့်တူ x${pick.mult}` : ""} +${win}`, true);
+      } else if (pick.score === dealer.score) {
+        updatePoints(0, `သရေ (ဒိုင် ${dealer.score} = ${selectedAbcd} ${pick.score}) — အရင်းပြန်ရ`, true);
+      } else {
+        const loss = currentBet * dealer.mult;
+        updatePoints(-loss, `${selectedAbcd} ရှုံး (ဒိုင် ${dealer.score} vs ${selectedAbcd} ${pick.score})${dealer.mult > 1 ? ` • ဒိုင်အပွင့်တူ x${dealer.mult}` : ""} -${loss}`, false);
+      }
+    });
+
     // Copy & Wallet
     document.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", () => {
       sfxClick(); navigator.clipboard?.writeText(btn.dataset.copy).catch(() => {}); btn.textContent = "Copied!"; setTimeout(() => (btn.textContent = "Copy"), 1200);
     }));
-
     const tabDeposit = document.getElementById("tabDeposit"), tabWithdraw = document.getElementById("tabWithdraw"), walletSubmitBtn = document.getElementById("walletSubmitBtn"), walletRefLabel = document.getElementById("walletRefLabel"), walletMsg = document.getElementById("walletMsg"), walletHistory = document.getElementById("walletHistory");
     function setWalletMode(mode) {
       sfxClick(); walletMode = mode; const isDep = mode === "deposit";
@@ -783,7 +822,6 @@
     }
     tabDeposit.addEventListener("click", () => setWalletMode("deposit"));
     tabWithdraw.addEventListener("click", () => setWalletMode("withdraw"));
-
     function getRequests() { return readJSON("ld_wallet_history", memoryHistory); }
     function saveRequests(list) { memoryHistory = list; writeJSON("ld_wallet_history", list); }
     function renderWalletHistory() {
@@ -814,7 +852,6 @@
     }
     document.getElementById("admAddBtn").addEventListener("click", () => adjustUnit(1));
     document.getElementById("admSubBtn").addEventListener("click", () => adjustUnit(-1));
-
     function renderAdminRequests() {
       const el = document.getElementById("adminRequestsList"), list = getRequests();
       if (!list.length) { el.innerHTML = `<div style="color:#a1a1aa;padding:6px 0;">တောင်းဆိုမှု မရှိသေးပါ</div>`; return; }
