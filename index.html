@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUCKY DICE - Register</title>
+  <title>LUCKY DICE</title>
   <style>
     :root {
       --bg: #0b0b0d;
@@ -32,57 +32,65 @@
 
     .card {
       width: 100%;
-      max-width: 390px;
+      max-width: 410px;
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 28px 24px;
+      padding: 26px 22px;
       border-radius: 16px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(220, 38, 38, 0.08);
     }
 
     .brand {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .logo-badge {
       display: inline-grid;
       place-items: center;
-      width: 52px;
-      height: 52px;
-      margin-bottom: 10px;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 8px;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--red), var(--red-dark));
       box-shadow: 0 6px 18px var(--red-glow);
-      font-size: 26px;
+      font-size: 24px;
     }
 
     .brand h1 {
-      margin: 0 0 4px;
-      font-size: 26px;
+      margin: 0;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: 1.5px;
+    }
+
+    .brand h1 span { color: var(--red); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #2e2e36;
+      background: var(--input-bg);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      border-color: var(--red);
+      background: rgba(220, 38, 38, 0.16);
       color: #fff;
     }
 
-    .brand h1 span {
-      color: var(--red);
-    }
-
-    .brand p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .field { margin-bottom: 15px; }
-
-    label {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 6px;
-      color: #d4d4d8;
-    }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 13px; margin-bottom: 6px; color: #d4d4d8; }
 
     input {
       width: 100%;
@@ -93,7 +101,6 @@
       color: var(--text);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus {
@@ -101,7 +108,7 @@
       box-shadow: 0 0 0 3px var(--red-glow);
     }
 
-    button {
+    .primary-btn {
       width: 100%;
       padding: 12px;
       margin-top: 6px;
@@ -113,81 +120,218 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 6px 18px var(--red-glow);
-      transition: transform 0.1s, filter 0.2s;
     }
 
-    button:hover { filter: brightness(1.08); }
-    button:active { transform: scale(0.98); }
-
     .msg {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 13px;
       color: #fca5a5;
       text-align: center;
       min-height: 18px;
     }
 
-    .footer-link {
-      margin-top: 14px;
+    .game-box {
+      display: none;
       text-align: center;
-      font-size: 13px;
-      color: var(--muted);
     }
 
-    .footer-link a {
-      color: var(--red);
-      text-decoration: none;
-      font-weight: 600;
+    .game-box.active { display: block; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
+
+    .points {
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .dice-stage {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .die {
+      width: 78px;
+      height: 78px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: #101013;
+      border: 2px solid var(--red);
+      font-size: 36px;
+      font-weight: 800;
+      box-shadow: 0 0 20px var(--red-glow);
+    }
+
+    .ghost-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #333;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <form class="card" id="registerForm">
+  <div class="card">
     <div class="brand">
       <div class="logo-badge" aria-hidden="true">🎲</div>
       <h1>LUCKY <span>DICE</span></h1>
-      <p>အကောင့်သစ် ဖွင့်ရန် အချက်အလက်များ ဖြည့်သွင်းပါ</p>
     </div>
 
-    <div class="field">
-      <label for="phone">ဖုန်းနံပါတ် သို့မဟုတ် Username</label>
-      <input id="phone" name="phone" placeholder="09xxxxxxxxx" required />
+    <div id="authSection">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabRegister" type="button">Register</button>
+        <button class="tab-btn" id="tabLogin" type="button">Login</button>
+      </div>
+
+      <form id="registerForm">
+        <div class="field">
+          <label for="regPhone">ဖုန်းနံပါတ် သို့မဟုတ် Username</label>
+          <input id="regPhone" required placeholder="09xxxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="regPass">စကားဝှက်</label>
+          <input id="regPass" type="password" minlength="6" required placeholder="အနည်းဆုံး ၆ လုံး" />
+        </div>
+        <div class="field">
+          <label for="regConfirm">စကားဝှက် အတည်ပြုရန်</label>
+          <input id="regConfirm" type="password" minlength="6" required placeholder="စကားဝှက် ပြန်ရိုက်ပါ" />
+        </div>
+        <button class="primary-btn" type="submit">Register & Enter Game</button>
+      </form>
+
+      <form id="loginForm" class="hidden">
+        <div class="field">
+          <label for="loginPhone">ဖုန်းနံပါတ် သို့မဟုတ် Username</label>
+          <input id="loginPhone" required placeholder="09xxxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="loginPass">စကားဝှက်</label>
+          <input id="loginPass" type="password" required placeholder="စကားဝှက် ရိုက်ပါ" />
+        </div>
+        <button class="primary-btn" type="submit">Login</button>
+      </form>
+
+      <div class="msg" id="authMsg"></div>
     </div>
 
-    <div class="field">
-      <label for="password">စကားဝှက်</label>
-      <input id="password" name="password" type="password" minlength="6" placeholder="အနည်းဆုံး ၆ လုံး" required />
-    </div>
+    <div class="game-box" id="gameSection">
+      <div class="topbar">
+        <span id="userLabel">Player</span>
+        <span class="points">Points: <span id="pointsValue">100</span></span>
+      </div>
 
-    <div class="field">
-      <label for="confirmPassword">စကားဝှက် အတည်ပြုရန်</label>
-      <input id="confirmPassword" name="confirmPassword" type="password" minlength="6" placeholder="စကားဝှက် ပြန်ရိုက်ပါ" required />
-    </div>
+      <div class="dice-stage">
+        <div class="die" id="die1">🎲</div>
+        <div class="die" id="die2">🎲</div>
+      </div>
 
-    <button type="submit">Register</button>
-    <div class="msg" id="msg"></div>
-
-    <div class="footer-link">
-      အကောင့်ရှိပြီးသားလား? <a href="#">Login ဝင်ရန်</a>
+      <button class="primary-btn" id="rollBtn" type="button">Roll Dice (Demo)</button>
+      <div class="msg" id="gameMsg">အံစာတုံး ၂ လုံး ပေါင်းရလဒ် 7 ကျော်ရင် +20 Points</div>
+      <button class="ghost-btn" id="logoutBtn" type="button">Logout</button>
     </div>
-  </form>
+  </div>
 
   <script>
-    const form = document.getElementById("registerForm");
-    const msg = document.getElementById("msg");
+    const tabRegister = document.getElementById("tabRegister");
+    const tabLogin = document.getElementById("tabLogin");
+    const registerForm = document.getElementById("registerForm");
+    const loginForm = document.getElementById("loginForm");
+    const authMsg = document.getElementById("authMsg");
+    const authSection = document.getElementById("authSection");
+    const gameSection = document.getElementById("gameSection");
+    const userLabel = document.getElementById("userLabel");
+    const pointsValue = document.getElementById("pointsValue");
+    const gameMsg = document.getElementById("gameMsg");
 
-    form.addEventListener("submit", (e) => {
+    const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+    let points = 100;
+
+    function switchTab(mode) {
+      authMsg.textContent = "";
+      const isReg = mode === "register";
+      tabRegister.classList.toggle("active", isReg);
+      tabLogin.classList.toggle("active", !isReg);
+      registerForm.classList.toggle("hidden", !isReg);
+      loginForm.classList.toggle("hidden", isReg);
+    }
+
+    tabRegister.addEventListener("click", () => switchTab("register"));
+    tabLogin.addEventListener("click", () => switchTab("login"));
+
+    function enterGame(username) {
+      points = 100;
+      userLabel.textContent = `User: ${username}`;
+      pointsValue.textContent = points;
+      authSection.classList.add("hidden");
+      gameSection.classList.add("active");
+    }
+
+    registerForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const data = Object.fromEntries(new FormData(form));
+      const phone = document.getElementById("regPhone").value.trim();
+      const pass = document.getElementById("regPass").value;
+      const confirm = document.getElementById("regConfirm").value;
 
-      if (data.password !== data.confirmPassword) {
-        msg.style.color = "#fca5a5";
-        msg.textContent = "စကားဝှက်နှစ်ခု မတူညီပါ။";
+      if (pass !== confirm) {
+        authMsg.textContent = "စကားဝှက်နှစ်ခု မတူညီပါ။";
         return;
       }
 
-      msg.style.color = "#86efac";
-      msg.textContent = `Demo submit: ${data.phone} (backend API ချိတ်ရန် လိုသည်)`;
+      // Demo local session (no server database yet)
+      localStorage.setItem("ld_demo_user", phone);
+      enterGame(phone);
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const phone = document.getElementById("loginPhone").value.trim();
+      const saved = localStorage.getItem("ld_demo_user");
+
+      if (!saved || saved !== phone) {
+        authMsg.textContent = "Demo အကောင့် မတွေ့ပါ — Register အရင်လုပ်ပါ။";
+        return;
+      }
+      enterGame(phone);
+    });
+
+    document.getElementById("rollBtn").addEventListener("click", () => {
+      const d1 = Math.floor(Math.random() * 6) + 1;
+      const d2 = Math.floor(Math.random() * 6) + 1;
+      document.getElementById("die1").textContent = faces[d1 - 1];
+      document.getElementById("die2").textContent = faces[d2 - 1];
+
+      const sum = d1 + d2;
+      if (sum > 7) {
+        points += 20;
+        gameMsg.style.color = "#86efac";
+        gameMsg.textContent = `စုစုပေါင်း ${sum} — WIN! +20 Points`;
+      } else {
+        points = Math.max(0, points - 10);
+        gameMsg.style.color = "#fca5a5";
+        gameMsg.textContent = `စုစုပေါင်း ${sum} — -10 Points`;
+      }
+      pointsValue.textContent = points;
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      gameSection.classList.remove("active");
+      authSection.classList.remove("hidden");
+      authMsg.textContent = "";
     });
   </script>
 </body>
