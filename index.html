@@ -711,6 +711,21 @@
       return digits || String(raw || "").trim().toLowerCase();
     }
 
+    function samePhoneLoose(a, b) {
+      const na = normalizePhone(a);
+      const nb = normalizePhone(b);
+      if (!na || !nb) return false;
+      if (na === nb) return true;
+      return na.slice(-9) === nb.slice(-9);
+    }
+
+    function normalizeStatus(raw) {
+      const s = String(raw || "Pending").trim().toLowerCase();
+      if (s === "approved" || s === "success" || s === "done") return "Success";
+      if (s === "rejected" || s === "declined" || s === "failed") return "Rejected";
+      return "Pending";
+    }
+
     function getUserBalance(user) {
       const key = normalizePhone(user);
       const b = readJSON("ld_balances", memoryBalances);
@@ -1163,11 +1178,10 @@
         const reqData = await reqRes.json();
         if (reqData && typeof reqData === "object") {
           const mine = Object.values(reqData)
-            .filter((x) => normalizePhone(x.user || x.ownerPhone || "") === ownerKey)
+            .filter((x) => samePhoneLoose(x.user || x.ownerPhone || "", ownerKey))
+            .map((x) => ({ ...x, status: normalizeStatus(x.status) }))
             .sort((a, b) => (b.id || 0) - (a.id || 0));
-          if (mine.length) {
-            saveRequests(mine.slice(0, 30), ownerKey);
-          }
+          saveRequests(mine.slice(0, 30), ownerKey);
         }
       } catch (err) {
         console.warn("Firebase pull failed:", err);
@@ -1178,11 +1192,15 @@
       const ownerKey = normalizePhone(currentUser) || "-";
       historyOwnerLabel.textContent = ownerKey;
       const list = getRequests(ownerKey).filter((x) => {
-        const recordOwner = normalizePhone(x.ownerPhone || x.user || "");
-        return !recordOwner || recordOwner === ownerKey;
+        const recordOwner = x.ownerPhone || x.user || "";
+        return !recordOwner || samePhoneLoose(recordOwner, ownerKey);
       });
       walletHistory.innerHTML = list.length
-        ? list.map((x) => `<div class="history-item"><span>${x.type} (${x.method}) • ${x.ownerPhone || x.user}</span><span>🪙 ${x.amount} - ${x.status || "Pending"}</span></div>`).join("")
+        ? list.map((x) => {
+            const st = normalizeStatus(x.status);
+            const color = st === "Success" ? "#86efac" : (st === "Rejected" ? "#fca5a5" : "#fde047");
+            return `<div class="history-item"><span>${x.type} (${x.method}) • ${x.ownerPhone || x.user}</span><span style="color:${color};font-weight:700;">🪙 ${x.amount} - ${st}</span></div>`;
+          }).join("")
         : `<div style="color:#a1a1aa;padding:6px 0;">ဤဖုန်းနံပါတ်/အကောင့်အတွက် မှတ်တမ်း မရှိသေးပါ</div>`;
     }
 
