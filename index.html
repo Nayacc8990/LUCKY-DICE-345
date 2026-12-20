@@ -14,6 +14,7 @@
       --red: #dc2626;
       --red-dark: #991b1b;
       --red-glow: rgba(220, 38, 38, 0.35);
+      --gold: #facc15;
       --text: #f5f5f5;
       --muted: #a1a1aa;
     }
@@ -92,15 +93,75 @@
     }
     .coins { color: #fde047; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
 
-    .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
-    .game-tile {
-      background: var(--card-2); border: 1px solid #2e2e36; border-radius: 12px;
-      padding: 14px 10px; text-align: center; cursor: pointer; color: var(--text);
+    /* Upgraded Game Lobby Cards */
+    .lobby-banner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(220,38,38,0.22), rgba(250,204,21,0.08));
+      border: 1px solid rgba(250,204,21,0.28); font-size: 12px;
     }
-    .game-tile:hover { border-color: var(--red); }
-    .game-tile .icon { font-size: 25px; margin-bottom: 5px; }
-    .game-tile .name { font-size: 13px; font-weight: 700; }
-    .game-tile .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .lobby-banner strong { color: #fef08a; letter-spacing: 0.4px; }
+    .lobby-pill {
+      padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      background: rgba(220,38,38,0.35); border: 1px solid rgba(248,113,113,0.5); color: #fff;
+    }
+
+    .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 6px; }
+    .game-tile {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #22161b 0%, #141419 58%, #0f1014 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 15px;
+      padding: 15px 10px 13px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 18px rgba(0,0,0,0.35);
+    }
+    .game-tile::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.09) 50%, transparent 65%);
+      transform: translateX(-130%);
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+    .game-tile:hover::before { transform: translateX(130%); }
+    .game-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(248,113,113,0.65);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.5), 0 0 16px rgba(220,38,38,0.25);
+    }
+    .game-tile:active { transform: scale(0.97); }
+
+    .game-tile[data-theme="dice"] { background: radial-gradient(circle at top right, rgba(239,68,68,0.26), transparent 60%), linear-gradient(165deg, #241317, #131318); }
+    .game-tile[data-theme="wheel"] { background: radial-gradient(circle at top right, rgba(250,204,21,0.2), transparent 60%), linear-gradient(165deg, #241c12, #131318); }
+    .game-tile[data-theme="pb"] { background: radial-gradient(circle at top right, rgba(59,130,246,0.22), transparent 60%), linear-gradient(165deg, #131b29, #131318); }
+    .game-tile[data-theme="number"] { background: radial-gradient(circle at top right, rgba(168,85,247,0.22), transparent 60%), linear-gradient(165deg, #1e1329, #131318); }
+    .game-tile[data-theme="oddeven"] { background: radial-gradient(circle at top right, rgba(20,184,166,0.2), transparent 60%), linear-gradient(165deg, #112222, #131318); }
+    .game-tile[data-theme="colors"] { background: radial-gradient(circle at top right, rgba(236,72,153,0.24), transparent 60%), linear-gradient(165deg, #261220, #131318); }
+    .game-tile[data-theme="abcd"] { background: radial-gradient(circle at top right, rgba(249,115,22,0.22), transparent 60%), linear-gradient(165deg, #251711, #131318); }
+    .game-tile[data-theme="animals"] { background: radial-gradient(circle at top right, rgba(34,197,94,0.2), transparent 60%), linear-gradient(165deg, #122218, #131318); }
+
+    .tile-badge {
+      position: absolute; top: 8px; right: 8px;
+      font-size: 9px; font-weight: 900; letter-spacing: 0.4px;
+      padding: 2px 6px; border-radius: 999px;
+      background: rgba(0,0,0,0.55); border: 1px solid rgba(250,204,21,0.55); color: #fde047;
+    }
+    .tile-badge.hot { border-color: rgba(248,113,113,0.75); color: #fca5a5; }
+    .tile-badge.live { border-color: rgba(74,222,128,0.7); color: #86efac; }
+
+    .game-tile .icon-frame {
+      width: 48px; height: 48px; margin: 0 auto 7px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 26px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+    .game-tile .name { font-size: 13px; font-weight: 800; letter-spacing: 0.2px; }
+    .game-tile .sub { font-size: 10.5px; color: #cbd5e1; margin-top: 3px; opacity: 0.88; }
 
     .panel-box { background: var(--card-2); border: 1px solid #2e2e36; border-radius: 12px; padding: 12px; margin-top: 8px; }
     .page-header {
@@ -311,15 +372,59 @@
 
       <!-- Home Lobby (8 Games) -->
       <div id="viewGames">
+        <div class="lobby-banner">
+          <strong>🔥 FEATURED GAME LOBBY</strong>
+          <span class="lobby-pill">8 GAMES</span>
+        </div>
         <div class="game-grid">
-          <button class="game-tile" type="button" data-open="dice"><div class="icon">🎲</div><div class="name">1. Lucky Dice</div><div class="sub">အများဆုံး 2 နေရာ</div></button>
-          <button class="game-tile" type="button" data-open="wheel"><div class="icon">🎡</div><div class="name">2. Spin Wheels</div><div class="sub">၁၂ ကွက် (Max x5)</div></button>
-          <button class="game-tile" type="button" data-open="pb"><div class="icon">🃏</div><div class="name">3. Player & Banker</div><div class="sub">2 ကပ်စီ (P 1:1 / B 1:0.95)</div></button>
-          <button class="game-tile" type="button" data-open="number"><div class="icon">🔢</div><div class="name">4. Lucky Number</div><div class="sub">1–10 • အများဆုံး 3 နေရာ</div></button>
-          <button class="game-tile" type="button" data-open="oddeven"><div class="icon">⚖️</div><div class="name">5. Odd / Even</div><div class="sub">မ / စုံ (နိုင် 1:1)</div></button>
-          <button class="game-tile" type="button" data-open="colors"><div class="icon">🎨</div><div class="name">6. Colors Game</div><div class="sub">အနီ / အစိမ်း / ခရမ်း</div></button>
-          <button class="game-tile" type="button" data-open="abcd"><div class="icon">🂡</div><div class="name">7. ABCD</div><div class="sub">4 ကွက်လုံး လောင်းနိုင်</div></button>
-          <button class="game-tile" type="button" data-open="animals"><div class="icon">🐅</div><div class="name">8. ခြောက်ကောင်ဂျင်</div><div class="sub">အများဆုံး 4 နေရာ • 2 တုံး</div></button>
+          <button class="game-tile" type="button" data-open="dice" data-theme="dice">
+            <span class="tile-badge hot">HOT</span>
+            <div class="icon-frame">🎲</div>
+            <div class="name">1. Lucky Dice</div>
+            <div class="sub">အများဆုံး 2 နေရာ</div>
+          </button>
+          <button class="game-tile" type="button" data-open="wheel" data-theme="wheel">
+            <span class="tile-badge">x5 MAX</span>
+            <div class="icon-frame">🎡</div>
+            <div class="name">2. Spin Wheels</div>
+            <div class="sub">၁၂ ကွက် • ချက်ချင်းလှည့်</div>
+          </button>
+          <button class="game-tile" type="button" data-open="pb" data-theme="pb">
+            <span class="tile-badge live">LIVE</span>
+            <div class="icon-frame">🃏</div>
+            <div class="name">3. Player & Banker</div>
+            <div class="sub">2 ကပ်စီ (P 1:1 / B 1:0.95)</div>
+          </button>
+          <button class="game-tile" type="button" data-open="number" data-theme="number">
+            <span class="tile-badge">x3 WIN</span>
+            <div class="icon-frame">🔢</div>
+            <div class="name">4. Lucky Number</div>
+            <div class="sub">1–10 • အများဆုံး 3 နေရာ</div>
+          </button>
+          <button class="game-tile" type="button" data-open="oddeven" data-theme="oddeven">
+            <span class="tile-badge">1:1</span>
+            <div class="icon-frame">⚖️</div>
+            <div class="name">5. Odd / Even</div>
+            <div class="sub">မ / စုံ (နိုင် 1:1)</div>
+          </button>
+          <button class="game-tile" type="button" data-open="colors" data-theme="colors">
+            <span class="tile-badge hot">x4.5</span>
+            <div class="icon-frame">🎨</div>
+            <div class="name">6. Colors Game</div>
+            <div class="sub">အနီ / အစိမ်း / ခရမ်း</div>
+          </button>
+          <button class="game-tile" type="button" data-open="abcd" data-theme="abcd">
+            <span class="tile-badge live">4 SPOTS</span>
+            <div class="icon-frame">🂡</div>
+            <div class="name">7. ABCD</div>
+            <div class="sub">4 ကွက်လုံး လောင်းနိုင်</div>
+          </button>
+          <button class="game-tile" type="button" data-open="animals" data-theme="animals">
+            <span class="tile-badge">x2 DICE</span>
+            <div class="icon-frame">🐅</div>
+            <div class="name">8. ခြောက်ကောင်ဂျင်</div>
+            <div class="sub">အများဆုံး 4 နေရာ • 2 တုံး</div>
+          </button>
         </div>
         <button class="ghost-btn" id="logoutBtn" type="button">Logout</button>
       </div>
@@ -547,7 +652,10 @@
           <div class="msg" id="walletMsg"></div>
         </form>
 
-        <div class="panel-box"><strong style="font-size:13px;">တင်ထားသည့် မှတ်တမ်း</strong><div class="history-list" id="walletHistory"></div></div>
+        <div class="panel-box">
+          <strong style="font-size:13px;">တင်ထားသည့် မှတ်တမ်း (<span id="historyOwnerLabel">-</span>)</strong>
+          <div class="history-list" id="walletHistory"></div>
+        </div>
       </div>
 
       <!-- Contact Admin -->
@@ -589,21 +697,30 @@
       soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "🔊" : "🔇";
     });
 
-    const memoryUsers = {}, memoryBalances = {};
-    let memoryHistory = [];
+    const memoryUsers = {}, memoryBalances = {}, memoryHistoryByUser = {};
     function readJSON(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } }
     function writeJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
 
+    function normalizePhone(raw) {
+      const digits = String(raw || "").replace(/[^\d]/g, "");
+      if (digits.startsWith("959") && digits.length >= 10) return "0" + digits.slice(2);
+      if (digits.startsWith("9") && digits.length === 9) return "0" + digits;
+      return digits || String(raw || "").trim().toLowerCase();
+    }
+
     function getUserBalance(user) {
+      const key = normalizePhone(user);
       const b = readJSON("ld_balances", memoryBalances);
-      if (typeof b[user] !== "number") { b[user] = 0; memoryBalances[user] = 0; writeJSON("ld_balances", b); }
-      return b[user];
+      const val = typeof b[key] === "number" ? b[key] : (typeof b[user] === "number" ? b[user] : 0);
+      b[key] = val; memoryBalances[key] = val; writeJSON("ld_balances", b);
+      return val;
     }
     function setUserBalance(user, val) {
+      const key = normalizePhone(user);
       const rounded = Math.max(0, Math.round(val * 100) / 100);
       const b = readJSON("ld_balances", memoryBalances);
-      b[user] = rounded; memoryBalances[user] = rounded; writeJSON("ld_balances", b);
-      if (user === currentUser) { coins = rounded; coinsValue.textContent = coins; }
+      b[key] = rounded; memoryBalances[key] = rounded; writeJSON("ld_balances", b);
+      if (normalizePhone(currentUser) === key) { coins = rounded; coinsValue.textContent = coins; }
       return rounded;
     }
 
@@ -615,12 +732,7 @@
     let currentUser = "", coins = 0, currentBet = 100, selectedPb = "player", selectedOe = "odd", selectedColor = "red", walletMode = "deposit", wheelRotation = 0;
     const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 
-    // Multi-bet maps: { key: amount }
-    let diceBets = {};
-    let numBets = {};
-    let abcdBets = {};
-    let animalBets = {};
-
+    let diceBets = {}, numBets = {}, abcdBets = {}, animalBets = {};
     const sumMap = (m) => Object.values(m).reduce((a, b) => a + b, 0);
 
     const animals = [
@@ -677,33 +789,42 @@
     tabLogin.addEventListener("click", () => switchTab("login"));
 
     function enterApp(username) {
-      currentUser = username; coins = getUserBalance(username);
-      userLabel.textContent = username; coinsValue.textContent = coins;
+      currentUser = normalizePhone(username) || username.trim();
+      coins = getUserBalance(currentUser);
+      userLabel.textContent = currentUser; coinsValue.textContent = coins;
       authSection.classList.add("hidden"); mainSection.classList.remove("hidden"); appCard.classList.remove("auth-mode");
       showNav("games"); renderWalletHistory();
     }
     registerForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const phone = document.getElementById("regPhone").value.trim(), pass = document.getElementById("regPass").value, confirm = document.getElementById("regConfirm").value;
+      const phone = normalizePhone(document.getElementById("regPhone").value) || document.getElementById("regPhone").value.trim();
+      const pass = document.getElementById("regPass").value, confirm = document.getElementById("regConfirm").value;
       if (pass !== confirm) { authMsg.textContent = "စကားဝှက်နှစ်ခု မတူညီပါ။"; return; }
       const users = readJSON("ld_demo_users", memoryUsers); users[phone] = pass; memoryUsers[phone] = pass; writeJSON("ld_demo_users", users);
       enterApp(phone);
     });
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const phone = document.getElementById("loginPhone").value.trim(), pass = document.getElementById("loginPass").value;
-      const users = readJSON("ld_demo_users", memoryUsers), savedPass = users[phone] || memoryUsers[phone];
+      const raw = document.getElementById("loginPhone").value.trim();
+      const phone = normalizePhone(raw) || raw;
+      const pass = document.getElementById("loginPass").value;
+      const users = readJSON("ld_demo_users", memoryUsers);
+      const savedPass = users[phone] || users[raw] || memoryUsers[phone];
       if (!savedPass) { authMsg.textContent = "အကောင့်မတွေ့ပါ — Register အရင်လုပ်ပါ။"; return; }
       if (savedPass !== pass) { authMsg.textContent = "စကားဝှက် မှားနေပါသည်။"; return; }
       enterApp(phone);
     });
-    document.getElementById("logoutBtn").addEventListener("click", () => { sfxClick(); mainSection.classList.add("hidden"); authSection.classList.remove("hidden"); appCard.classList.add("auth-mode"); authMsg.textContent = ""; });
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sfxClick(); currentUser = "";
+      mainSection.classList.add("hidden"); authSection.classList.remove("hidden"); appCard.classList.add("auth-mode"); authMsg.textContent = "";
+    });
 
     // Navigation
     const viewMap = { games: document.getElementById("viewGames"), gamePage: document.getElementById("viewGamePage"), wallet: document.getElementById("viewWallet"), contact: document.getElementById("viewContact") };
     function showNav(target) {
       Object.entries(viewMap).forEach(([k, el]) => el.classList.toggle("hidden", k !== target));
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.nav === (target === "gamePage" ? "games" : target)));
+      if (target === "wallet") renderWalletHistory();
     }
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => { sfxClick(); showNav(btn.dataset.nav); }));
 
@@ -723,7 +844,7 @@
       document.querySelectorAll(".chip-btn").forEach((c) => c.classList.toggle("active", c === chip));
     }));
 
-    // 1. Lucky Dice (Multi-bet up to 2 spots)
+    // 1. Lucky Dice
     function renderDiceBets() {
       const keys = Object.keys(diceBets);
       document.getElementById("diceBetInfo").textContent = `${keys.length}/2 နေရာ • စုစုပေါင်း 🪙 ${sumMap(diceBets)}`;
@@ -737,12 +858,8 @@
     }
     document.querySelectorAll("[data-dice]").forEach((btn) => btn.addEventListener("click", () => {
       const k = btn.dataset.dice;
-      if (!diceBets[k] && Object.keys(diceBets).length >= 2) {
-        gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "Lucky Dice မှာ အများဆုံး ၂ နေရာပဲ ရွေးနိုင်ပါတယ်။"; sfxLose(); return;
-      }
-      if (coins < sumMap(diceBets) + currentBet) {
-        gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return;
-      }
+      if (!diceBets[k] && Object.keys(diceBets).length >= 2) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "Lucky Dice မှာ အများဆုံး ၂ နေရာပဲ ရွေးနိုင်ပါတယ်။"; sfxLose(); return; }
+      if (coins < sumMap(diceBets) + currentBet) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return; }
       sfxClick(); diceBets[k] = (diceBets[k] || 0) + currentBet; renderDiceBets(); gameMsg.textContent = "";
     }));
     document.getElementById("clearDiceBtn").addEventListener("click", () => { sfxClick(); diceBets = {}; renderDiceBets(); gameMsg.textContent = ""; });
@@ -760,10 +877,7 @@
         const sum = d1 + d2;
         const winKey = sum === 7 ? "seven" : (sum <= 6 ? "low" : "high");
         let delta = 0;
-        Object.entries(diceBets).forEach(([k, amt]) => {
-          if (k === winKey) delta += (k === "seven" ? amt * 6 : amt);
-          else delta -= amt;
-        });
+        Object.entries(diceBets).forEach(([k, amt]) => { delta += (k === winKey ? (k === "seven" ? amt * 6 : amt) : -amt); });
         updateCoins(delta, `စုစုပေါင်း ${sum} — ${delta >= 0 ? `WIN +🪙 ${delta}` : `LOSE 🪙 ${delta}`}`, delta >= 0);
       }, 850);
     });
@@ -795,7 +909,7 @@
       }, 3250);
     });
 
-    // 3. Player & Banker (2 Cards Each)
+    // 3. Player & Banker
     document.querySelectorAll("[data-pb]").forEach((btn) => btn.addEventListener("click", () => {
       sfxClick(); selectedPb = btn.dataset.pb; document.querySelectorAll("[data-pb]").forEach((b) => b.classList.toggle("active", b === btn));
     }));
@@ -817,7 +931,7 @@
       }
     });
 
-    // 4. Lucky Number (Multi-bet up to 3 spots)
+    // 4. Lucky Number
     const numGrid = document.getElementById("numGrid");
     function renderNumBets() {
       const keys = Object.keys(numBets);
@@ -835,12 +949,8 @@
       b.type = "button"; b.className = "num-btn"; b.dataset.num = i;
       b.innerHTML = `${i}<div class="coin-badge hidden" id="badge-num-${i}" style="font-size:9px;padding:1px 4px;margin-top:2px;"></div>`;
       b.addEventListener("click", () => {
-        if (!numBets[i] && Object.keys(numBets).length >= 3) {
-          gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "Lucky Number မှာ အများဆုံး ၃ နေရာပဲ ရွေးနိုင်ပါတယ်။"; sfxLose(); return;
-        }
-        if (coins < sumMap(numBets) + currentBet) {
-          gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return;
-        }
+        if (!numBets[i] && Object.keys(numBets).length >= 3) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "Lucky Number မှာ အများဆုံး ၃ နေရာပဲ ရွေးနိုင်ပါတယ်။"; sfxLose(); return; }
+        if (coins < sumMap(numBets) + currentBet) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return; }
         sfxClick(); numBets[i] = (numBets[i] || 0) + currentBet; renderNumBets(); gameMsg.textContent = "";
       });
       numGrid.appendChild(b);
@@ -853,10 +963,7 @@
       const sq = document.getElementById("numSquare"); sq.classList.remove("pulse"); void sq.offsetWidth; sq.classList.add("pulse");
       const hit = Math.floor(Math.random() * 10) + 1; document.getElementById("numResultVal").textContent = hit;
       let delta = 0;
-      Object.entries(numBets).forEach(([k, amt]) => {
-        if (Number(k) === hit) delta += amt * 3;
-        else delta -= amt;
-      });
+      Object.entries(numBets).forEach(([k, amt]) => { delta += (Number(k) === hit ? amt * 3 : -amt); });
       updateCoins(delta, `ထွက်ဂဏန်း ${hit} — ${delta >= 0 ? `WIN +🪙 ${delta}` : `LOSE 🪙 ${delta}`}`, delta >= 0);
     });
 
@@ -894,7 +1001,7 @@
       }
     });
 
-    // 7. ABCD Game (Multi-bet all 4 spots)
+    // 7. ABCD Game
     function renderAbcdBets() {
       const keys = Object.keys(abcdBets);
       document.getElementById("abcdBetInfo").textContent = `${keys.length}/4 နေရာ • စုစုပေါင်း 🪙 ${sumMap(abcdBets)}`;
@@ -908,9 +1015,7 @@
     }
     document.querySelectorAll("[data-abcd]").forEach((slot) => slot.addEventListener("click", () => {
       const k = slot.dataset.abcd;
-      if (coins < sumMap(abcdBets) + currentBet) {
-        gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return;
-      }
+      if (coins < sumMap(abcdBets) + currentBet) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return; }
       sfxClick(); abcdBets[k] = (abcdBets[k] || 0) + currentBet; renderAbcdBets(); gameMsg.textContent = "";
     }));
     document.getElementById("clearAbcdBtn").addEventListener("click", () => { sfxClick(); abcdBets = {}; renderAbcdBets(); gameMsg.textContent = ""; });
@@ -946,7 +1051,7 @@
       updateCoins(delta, `ဒိုင် ${dealer.score} pt — ${delta >= 0 ? `စုစုပေါင်း +🪙 ${delta}` : `စုစုပေါင်း 🪙 ${delta}`}`, delta >= 0);
     });
 
-    // 8. ခြောက်ကောင်ဂျင် (Multi-bet up to 4 spots)
+    // 8. ခြောက်ကောင်ဂျင်
     function renderAnimalBets() {
       const keys = Object.keys(animalBets);
       document.getElementById("animalBetInfo").textContent = `${keys.length}/4 နေရာ • စုစုပေါင်း 🪙 ${sumMap(animalBets)}`;
@@ -960,12 +1065,8 @@
     }
     document.querySelectorAll("[data-animal]").forEach((btn) => btn.addEventListener("click", () => {
       const k = btn.dataset.animal;
-      if (!animalBets[k] && Object.keys(animalBets).length >= 4) {
-        gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "ခြောက်ကောင်ဂျင်မှာ အများဆုံး ၄ နေရာပဲ ရွေးနိုင်ပါတယ်။"; sfxLose(); return;
-      }
-      if (coins < sumMap(animalBets) + currentBet) {
-        gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return;
-      }
+      if (!animalBets[k] && Object.keys(animalBets).length >= 4) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "ခြောက်ကောင်ဂျင်မှာ အများဆုံး ၄ နေရာပဲ ရွေးနိုင်ပါတယ်။"; sfxLose(); return; }
+      if (coins < sumMap(animalBets) + currentBet) { gameMsg.style.color = "#fca5a5"; gameMsg.textContent = "🪙 Coins မလုံလောက်ပါ။"; sfxLose(); return; }
       sfxClick(); animalBets[k] = (animalBets[k] || 0) + currentBet; renderAnimalBets(); gameMsg.textContent = "";
     }));
     document.getElementById("clearAnimalBtn").addEventListener("click", () => { sfxClick(); animalBets = {}; renderAnimalBets(); gameMsg.textContent = ""; });
@@ -992,11 +1093,12 @@
       }, 850);
     });
 
-    // Copy & Wallet
+    // Copy & Wallet (Per-Account / Per-Phone Isolated History)
     document.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", () => {
       sfxClick(); navigator.clipboard?.writeText(btn.dataset.copy).catch(() => {}); btn.textContent = "Copied!"; setTimeout(() => (btn.textContent = "Copy"), 1200);
     }));
-    const tabDeposit = document.getElementById("tabDeposit"), tabWithdraw = document.getElementById("tabWithdraw"), walletSubmitBtn = document.getElementById("walletSubmitBtn"), walletRefLabel = document.getElementById("walletRefLabel"), walletMsg = document.getElementById("walletMsg"), walletHistory = document.getElementById("walletHistory");
+    const tabDeposit = document.getElementById("tabDeposit"), tabWithdraw = document.getElementById("tabWithdraw"), walletSubmitBtn = document.getElementById("walletSubmitBtn"), walletRefLabel = document.getElementById("walletRefLabel"), walletMsg = document.getElementById("walletMsg"), walletHistory = document.getElementById("walletHistory"), historyOwnerLabel = document.getElementById("historyOwnerLabel");
+
     function setWalletMode(mode) {
       sfxClick(); walletMode = mode; const isDep = mode === "deposit";
       tabDeposit.classList.toggle("active", isDep); tabWithdraw.classList.toggle("active", !isDep);
@@ -1005,19 +1107,54 @@
     }
     tabDeposit.addEventListener("click", () => setWalletMode("deposit"));
     tabWithdraw.addEventListener("click", () => setWalletMode("withdraw"));
-    function getRequests() { return readJSON("ld_wallet_history", memoryHistory); }
-    function saveRequests(list) { memoryHistory = list; writeJSON("ld_wallet_history", list); }
+
+    function getHistoryStorageKey(user) {
+      return `ld_wallet_history_${normalizePhone(user) || "guest"}`;
+    }
+    function getRequests(user = currentUser) {
+      const key = getHistoryStorageKey(user);
+      return readJSON(key, memoryHistoryByUser[key] || []);
+    }
+    function saveRequests(list, user = currentUser) {
+      const key = getHistoryStorageKey(user);
+      memoryHistoryByUser[key] = list;
+      writeJSON(key, list);
+    }
     function renderWalletHistory() {
-      const list = getRequests();
-      walletHistory.innerHTML = list.length ? list.map((x) => `<div class="history-item"><span>${x.type} (${x.method}) • ${x.user || ""}</span><span>🪙 ${x.amount} - ${x.status || "Pending"}</span></div>`).join("") : `<div style="color:#a1a1aa;padding:6px 0;">မှတ်တမ်း မရှိသေးပါ</div>`;
+      const ownerKey = normalizePhone(currentUser) || "-";
+      historyOwnerLabel.textContent = ownerKey;
+      const list = getRequests(ownerKey).filter((x) => {
+        const recordOwner = normalizePhone(x.ownerPhone || x.user || "");
+        return !recordOwner || recordOwner === ownerKey;
+      });
+      walletHistory.innerHTML = list.length
+        ? list.map((x) => `<div class="history-item"><span>${x.type} (${x.method}) • ${x.ownerPhone || x.user}</span><span>🪙 ${x.amount} - ${x.status || "Pending"}</span></div>`).join("")
+        : `<div style="color:#a1a1aa;padding:6px 0;">ဤဖုန်းနံပါတ်/အကောင့်အတွက် မှတ်တမ်း မရှိသေးပါ</div>`;
     }
     document.getElementById("walletForm").addEventListener("submit", (e) => {
       e.preventDefault(); sfxClick();
-      const method = document.getElementById("walletMethod").value, amount = Number(document.getElementById("walletAmount").value), ref = document.getElementById("walletRef").value.trim();
-      const list = getRequests();
-      list.unshift({ id: Date.now(), user: currentUser, type: walletMode === "deposit" ? "ငွေသွင်း" : "ငွေထုတ်", method, amount, ref, status: "Pending" });
-      saveRequests(list.slice(0, 30)); renderWalletHistory();
-      walletMsg.style.color = "#86efac"; walletMsg.textContent = `တင်ပြီးပါပြီ (🪙 ${amount} • ${method})`; e.target.reset();
+      const method = document.getElementById("walletMethod").value;
+      const amount = Number(document.getElementById("walletAmount").value);
+      const ref = document.getElementById("walletRef").value.trim();
+      const ownerPhone = walletMode === "withdraw"
+        ? (normalizePhone(ref) || normalizePhone(currentUser))
+        : normalizePhone(currentUser);
+      const list = getRequests(ownerPhone);
+      list.unshift({
+        id: Date.now(),
+        user: normalizePhone(currentUser),
+        ownerPhone,
+        type: walletMode === "deposit" ? "ငွေသွင်း" : "ငွေထုတ်",
+        method,
+        amount,
+        ref,
+        status: "Pending"
+      });
+      saveRequests(list.slice(0, 30), ownerPhone);
+      renderWalletHistory();
+      walletMsg.style.color = "#86efac";
+      walletMsg.textContent = `တင်ပြီးပါပြီ (🪙 ${amount} • ${method})`;
+      e.target.reset();
     });
   </script>
 </body>
