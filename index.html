@@ -84,14 +84,6 @@
       padding: 6px 10px; border-radius: 8px; border: 1px solid #3f3f46;
       background: #27272a; color: #fff; font-size: 12px; cursor: pointer; font-weight: 600;
     }
-    .approve-btn {
-      padding: 4px 8px; border-radius: 6px; border: 0; background: #16a34a; color: #fff;
-      font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .reject-btn {
-      padding: 4px 8px; border-radius: 6px; border: 0; background: #dc2626; color: #fff;
-      font-size: 11px; font-weight: 700; cursor: pointer;
-    }
 
     .msg { margin-top: 10px; font-size: 13px; color: #fca5a5; text-align: center; min-height: 18px; line-height: 1.4; }
 
@@ -339,14 +331,6 @@
 
     .history-list { margin-top: 8px; max-height: 170px; overflow-y: auto; font-size: 12px; color: #d4d4d8; }
     .history-item { padding: 8px; border-bottom: 1px solid #26262e; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .unit-item {
-      padding: 8px; border-bottom: 1px solid #26262e; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px;
-    }
-    .unit-actions { display: flex; gap: 4px; flex-shrink: 0; }
-    .status-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; }
-    .status-pending { background: rgba(250,204,21,0.18); color: #fde047; }
-    .status-approved { background: rgba(34,197,94,0.2); color: #86efac; }
-    .status-rejected { background: rgba(239,68,68,0.22); color: #fca5a5; }
 
     .hidden { display: none !important; }
   </style>
@@ -465,7 +449,7 @@
             <button type="button" class="chip-btn" data-bet="50000">🪙 50000</button>
           </div>
 
-          <!-- 1. Lucky Dice -->
+          <!-- 1. Lucky Dice (Max 2 spots) -->
           <div id="game-dice" class="game-subview hidden">
             <div class="dice-stage"><div class="die" id="die1">🎲</div><div class="die" id="die2">🎲</div></div>
             <div class="bet-status">
@@ -486,7 +470,7 @@
             <button class="primary-btn" id="spinBtn" type="button">Spin Wheel (12 ကွက်)</button>
           </div>
 
-          <!-- 3. Player & Banker -->
+          <!-- 3. Player & Banker (2 Cards Each) -->
           <div id="game-pb" class="game-subview hidden">
             <div class="cards-stage">
               <div class="hand-box">
@@ -511,7 +495,7 @@
             <button class="primary-btn" id="playPbBtn" type="button">Deal 2 Cards Each</button>
           </div>
 
-          <!-- 4. Lucky Number -->
+          <!-- 4. Lucky Number (Max 3 spots) -->
           <div id="game-number" class="game-subview hidden">
             <div class="result-square-wrap">
               <div class="result-square" id="numSquare">
@@ -558,7 +542,7 @@
             <button class="primary-btn" id="playColorBtn" type="button">Spin Color</button>
           </div>
 
-          <!-- 7. ABCD Game -->
+          <!-- 7. ABCD Game (All 4 spots) -->
           <div id="game-abcd" class="game-subview hidden">
             <div class="abcd-dealer">
               <div class="card-slot-label" style="color:#fca5a5;">ဒိုင် (DEALER) <span id="abcdDealerScore"></span></div>
@@ -568,10 +552,12 @@
               </div>
               <div class="abcd-badge" id="abcdDealerBadge"></div>
             </div>
+
             <div class="bet-status">
               <span id="abcdBetInfo">0/4 နေရာ • စုစုပေါင်း 🪙 0</span>
               <button type="button" class="mini-btn" id="clearAbcdBtn">Clear Bets</button>
             </div>
+
             <div class="abcd-grid" id="abcdGrid">
               <div class="abcd-slot" data-abcd="A">
                 <div class="slot-head"><span>A</span><span id="abcdScoreA"></span></div>
@@ -601,7 +587,7 @@
             <button class="primary-btn" id="playAbcdBtn" type="button">Deal ABCD (0–3 ဆွဲ • အပွင့်တူ ဆလျော်)</button>
           </div>
 
-          <!-- 8. ခြောက်ကောင်ဂျင် -->
+          <!-- 8. ခြောက်ကောင်ဂျင် (Max 4 spots) -->
           <div id="game-animals" class="game-subview hidden">
             <div class="dice-stage">
               <div class="die" id="animalDie1">🐅</div>
@@ -672,7 +658,7 @@
         </div>
       </div>
 
-      <!-- Contact Admin + Unit Control -->
+      <!-- Contact Admin -->
       <div id="viewContact" class="hidden">
         <div class="panel-box" style="text-align:center;">
           <div style="font-size:32px;margin-bottom:6px;">☎️</div>
@@ -680,16 +666,6 @@
           <p style="font-size:13px;color:#a1a1aa;margin:0 0 14px;">ငွေသွင်း/ငွေထုတ်နှင့် အကောင့်အခက်အခဲများအတွက် ဆက်သွယ်နိုင်ပါသည်။</p>
           <a href="https://t.me/LuckyDiceMM_Bot" target="_blank" rel="noopener" style="text-decoration:none;"><button class="primary-btn" type="button">Telegram Admin (@LuckyDiceMM_Bot)</button></a>
           <a href="viber://chat?number=+959660825468" style="text-decoration:none;"><button class="ghost-btn" type="button">Viber Admin: 09660825468</button></a>
-          <button class="ghost-btn" id="openUnitControlBtn" type="button" style="border-color:#eab308;color:#fde047;">🛡️ Unit Control (Admin Queue)</button>
-        </div>
-
-        <div class="panel-box hidden" id="unitControlPanel">
-          <div class="page-header" style="margin-bottom:6px;">
-            <strong style="font-size:13px;color:#fde047;">Unit Control — All Requests</strong>
-            <button type="button" class="mini-btn" id="lockUnitControlBtn">Lock</button>
-          </div>
-          <div class="msg" id="unitMsg" style="margin:4px 0 6px;"></div>
-          <div class="history-list" id="unitQueueList" style="max-height:240px;"></div>
         </div>
       </div>
 
@@ -702,9 +678,6 @@
   </div>
 
   <script>
-    const ADMIN_PIN = "8990";
-    const ALL_REQUESTS_KEY = "ld_wallet_history_all";
-
     let soundOn = true;
     const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
     function playTone(freq, dur = 0.09, type = "sine") {
@@ -725,7 +698,6 @@
     });
 
     const memoryUsers = {}, memoryBalances = {}, memoryHistoryByUser = {};
-    let memoryAllRequests = [];
     function readJSON(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } }
     function writeJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
 
@@ -757,7 +729,7 @@
     const registerForm = document.getElementById("registerForm"), loginForm = document.getElementById("loginForm"), authMsg = document.getElementById("authMsg");
     const userLabel = document.getElementById("userLabel"), coinsValue = document.getElementById("coinsValue"), gameMsg = document.getElementById("gameMsg");
 
-    let currentUser = "", coins = 0, currentBet = 100, selectedPb = "player", selectedOe = "odd", selectedColor = "red", walletMode = "deposit", wheelRotation = 0, unitUnlocked = false;
+    let currentUser = "", coins = 0, currentBet = 100, selectedPb = "player", selectedOe = "odd", selectedColor = "red", walletMode = "deposit", wheelRotation = 0;
     const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 
     let diceBets = {}, numBets = {}, abcdBets = {}, animalBets = {};
@@ -843,8 +815,7 @@
       enterApp(phone);
     });
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      sfxClick(); currentUser = ""; unitUnlocked = false;
-      document.getElementById("unitControlPanel").classList.add("hidden");
+      sfxClick(); currentUser = "";
       mainSection.classList.add("hidden"); authSection.classList.remove("hidden"); appCard.classList.add("auth-mode"); authMsg.textContent = "";
     });
 
@@ -854,7 +825,6 @@
       Object.entries(viewMap).forEach(([k, el]) => el.classList.toggle("hidden", k !== target));
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.nav === (target === "gamePage" ? "games" : target)));
       if (target === "wallet") renderWalletHistory();
-      if (target === "contact" && unitUnlocked) renderUnitControl();
     }
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => { sfxClick(); showNav(btn.dataset.nav); }));
 
@@ -1123,7 +1093,7 @@
       }, 850);
     });
 
-    // Copy & Wallet (Per-Account History + Global Unit Control Queue)
+    // Copy & Wallet (Per-Account / Per-Phone Isolated History)
     document.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", () => {
       sfxClick(); navigator.clipboard?.writeText(btn.dataset.copy).catch(() => {}); btn.textContent = "Copied!"; setTimeout(() => (btn.textContent = "Copy"), 1200);
     }));
@@ -1150,20 +1120,6 @@
       memoryHistoryByUser[key] = list;
       writeJSON(key, list);
     }
-    function getAllRequests() {
-      return readJSON(ALL_REQUESTS_KEY, memoryAllRequests);
-    }
-    function saveAllRequests(list) {
-      memoryAllRequests = list;
-      writeJSON(ALL_REQUESTS_KEY, list);
-    }
-    function syncRequestStatus(id, status, userKey) {
-      const all = getAllRequests().map((item) => item.id === id ? { ...item, status } : item);
-      saveAllRequests(all);
-      const userList = getRequests(userKey).map((item) => item.id === id ? { ...item, status } : item);
-      saveRequests(userList, userKey);
-    }
-
     function renderWalletHistory() {
       const ownerKey = normalizePhone(currentUser) || "-";
       historyOwnerLabel.textContent = ownerKey;
@@ -1175,117 +1131,30 @@
         ? list.map((x) => `<div class="history-item"><span>${x.type} (${x.method}) • ${x.ownerPhone || x.user}</span><span>🪙 ${x.amount} - ${x.status || "Pending"}</span></div>`).join("")
         : `<div style="color:#a1a1aa;padding:6px 0;">ဤဖုန်းနံပါတ်/အကောင့်အတွက် မှတ်တမ်း မရှိသေးပါ</div>`;
     }
-
     document.getElementById("walletForm").addEventListener("submit", (e) => {
       e.preventDefault(); sfxClick();
       const method = document.getElementById("walletMethod").value;
       const amount = Number(document.getElementById("walletAmount").value);
       const ref = document.getElementById("walletRef").value.trim();
-      const userKey = normalizePhone(currentUser);
-      const ownerPhone = walletMode === "withdraw" ? (normalizePhone(ref) || userKey) : userKey;
-      const modeType = walletMode === "deposit" ? "deposit" : "withdraw";
-
-      const record = {
+      const ownerPhone = walletMode === "withdraw"
+        ? (normalizePhone(ref) || normalizePhone(currentUser))
+        : normalizePhone(currentUser);
+      const list = getRequests(ownerPhone);
+      list.unshift({
         id: Date.now(),
-        user: userKey,
+        user: normalizePhone(currentUser),
         ownerPhone,
-        mode: modeType,
-        type: modeType === "deposit" ? "ငွေသွင်း" : "ငွေထုတ်",
+        type: walletMode === "deposit" ? "ငွေသွင်း" : "ငွေထုတ်",
         method,
         amount,
         ref,
         status: "Pending"
-      };
-
-      const userList = getRequests(userKey);
-      userList.unshift(record);
-      saveRequests(userList.slice(0, 30), userKey);
-
-      const allList = getAllRequests();
-      allList.unshift(record);
-      saveAllRequests(allList.slice(0, 200));
-
+      });
+      saveRequests(list.slice(0, 30), ownerPhone);
       renderWalletHistory();
-      if (unitUnlocked) renderUnitControl();
       walletMsg.style.color = "#86efac";
       walletMsg.textContent = `တင်ပြီးပါပြီ (🪙 ${amount} • ${method})`;
       e.target.reset();
-    });
-
-    // Unit Control (Admin Queue)
-    const unitPanel = document.getElementById("unitControlPanel");
-    const unitQueueList = document.getElementById("unitQueueList");
-    const unitMsg = document.getElementById("unitMsg");
-
-    function renderUnitControl() {
-      const list = getAllRequests();
-      if (!list.length) {
-        unitQueueList.innerHTML = `<div style="color:#a1a1aa;padding:6px 0;">တင်ထားသည့် ငွေသွင်း/ငွေထုတ် မရှိသေးပါ</div>`;
-        return;
-      }
-      unitQueueList.innerHTML = list.map((x) => {
-        const st = x.status || "Pending";
-        const pillClass = st === "Approved" ? "status-approved" : (st === "Rejected" ? "status-rejected" : "status-pending");
-        const actions = st === "Pending"
-          ? `<div class="unit-actions"><button type="button" class="approve-btn" data-unit-act="approve" data-id="${x.id}">Approve</button><button type="button" class="reject-btn" data-unit-act="reject" data-id="${x.id}">Reject</button></div>`
-          : `<span class="status-pill ${pillClass}">${st}</span>`;
-        return `<div class="unit-item"><div><strong>${x.type}</strong> (${x.method}) • ${x.user}<br><small style="color:#a1a1aa;">🪙 ${x.amount} • Ref: ${x.ref}</small></div>${actions}</div>`;
-      }).join("");
-    }
-
-    document.getElementById("openUnitControlBtn").addEventListener("click", () => {
-      sfxClick();
-      if (!unitUnlocked) {
-        const pin = prompt("Unit Control PIN ရိုက်ထည့်ပါ:");
-        if (pin !== ADMIN_PIN) {
-          unitMsg.style.color = "#fca5a5";
-          unitMsg.textContent = "PIN မှားနေပါသည်။";
-          unitPanel.classList.remove("hidden");
-          return;
-        }
-        unitUnlocked = true;
-      }
-      unitMsg.textContent = "";
-      unitPanel.classList.remove("hidden");
-      renderUnitControl();
-    });
-
-    document.getElementById("lockUnitControlBtn").addEventListener("click", () => {
-      sfxClick(); unitUnlocked = false; unitPanel.classList.add("hidden");
-    });
-
-    unitQueueList.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-unit-act]");
-      if (!btn) return;
-      const id = Number(btn.dataset.id);
-      const act = btn.dataset.unitAct;
-      const list = getAllRequests();
-      const target = list.find((item) => item.id === id);
-      if (!target || target.status !== "Pending") return;
-
-      const userKey = normalizePhone(target.user);
-      if (act === "approve") {
-        const currentBal = getUserBalance(userKey);
-        if (target.mode === "withdraw") {
-          if (currentBal < target.amount) {
-            unitMsg.style.color = "#fca5a5";
-            unitMsg.textContent = `${userKey} မှာ Coins မလုံလောက်ပါ (${currentBal} < ${target.amount})`;
-            return;
-          }
-          setUserBalance(userKey, currentBal - target.amount);
-        } else {
-          setUserBalance(userKey, currentBal + target.amount);
-        }
-        syncRequestStatus(id, "Approved", userKey);
-        unitMsg.style.color = "#86efac";
-        unitMsg.textContent = `Approved: ${userKey} (${target.type} 🪙 ${target.amount})`;
-      } else {
-        syncRequestStatus(id, "Rejected", userKey);
-        unitMsg.style.color = "#fca5a5";
-        unitMsg.textContent = `Rejected: ${userKey}`;
-      }
-      renderUnitControl();
-      renderWalletHistory();
     });
   </script>
 </body>
