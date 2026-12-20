@@ -678,6 +678,9 @@
   </div>
 
   <script>
+    // Admin site (LUCKY-DICE-) နဲ့ တူညီတဲ့ Firebase Realtime Database URL ထည့်ပါ
+    const FIREBASE_DB_URL = ""; // ဥပမာ: "https://your-project-default-rtdb.firebaseio.com"
+
     let soundOn = true;
     const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
     function playTone(freq, dur = 0.09, type = "sine") {
@@ -715,12 +718,19 @@
       b[key] = val; memoryBalances[key] = val; writeJSON("ld_balances", b);
       return val;
     }
-    function setUserBalance(user, val) {
+    function setUserBalance(user, val, pushCloud = true) {
       const key = normalizePhone(user);
       const rounded = Math.max(0, Math.round(val * 100) / 100);
       const b = readJSON("ld_balances", memoryBalances);
       b[key] = rounded; memoryBalances[key] = rounded; writeJSON("ld_balances", b);
       if (normalizePhone(currentUser) === key) { coins = rounded; coinsValue.textContent = coins; }
+      if (pushCloud && FIREBASE_DB_URL) {
+        fetch(`${FIREBASE_DB_URL}/balances/${encodeURIComponent(key)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(rounded)
+        }).catch(() => {});
+      }
       return rounded;
     }
 
@@ -768,7 +778,7 @@
     }
 
     function updateCoins(delta, text, isWin) {
-      setUserBalance(currentUser, coins + delta);
+      setUserBalance(currentUser, coins + delta, true);
       gameMsg.style.color = isWin ? "#86efac" : "#fca5a5";
       gameMsg.textContent = text;
       isWin ? sfxWin() : sfxLose();
@@ -788,12 +798,14 @@
     tabRegister.addEventListener("click", () => switchTab("register"));
     tabLogin.addEventListener("click", () => switchTab("login"));
 
-    function enterApp(username) {
+    async function enterApp(username) {
       currentUser = normalizePhone(username) || username.trim();
       coins = getUserBalance(currentUser);
       userLabel.textContent = currentUser; coinsValue.textContent = coins;
       authSection.classList.add("hidden"); mainSection.classList.remove("hidden"); appCard.classList.remove("auth-mode");
-      showNav("games"); renderWalletHistory();
+      showNav("games");
+      await syncFromFirebase();
+      renderWalletHistory();
     }
     registerForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -824,7 +836,9 @@
     function showNav(target) {
       Object.entries(viewMap).forEach(([k, el]) => el.classList.toggle("hidden", k !== target));
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.nav === (target === "gamePage" ? "games" : target)));
-      if (target === "wallet") renderWalletHistory();
+      if (target === "wallet") {
+        syncFromFirebase().then(renderWalletHistory);
+      }
     }
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => { sfxClick(); showNav(btn.dataset.nav); }));
 
@@ -1093,7 +1107,7 @@
       }, 850);
     });
 
-    // Copy & Wallet (Per-Account / Per-Phone Isolated History)
+    // Copy & Wallet + Firebase Sync
     document.querySelectorAll("[data-copy]").forEach((btn) => btn.addEventListener("click", () => {
       sfxClick(); navigator.clipboard?.writeText(btn.dataset.copy).catch(() => {}); btn.textContent = "Copied!"; setTimeout(() => (btn.textContent = "Copy"), 1200);
     }));
@@ -1120,6 +1134,46 @@
       memoryHistoryByUser[key] = list;
       writeJSON(key, list);
     }
+
+    async function pushRequestToFirebase(record) {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        await fetch(`${FIREBASE_DB_URL}/requests.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+      } catch (err) {
+        console.warn("Firebase request sync failed:", err);
+      }
+    }
+
+    async function syncFromFirebase() {
+      if (!FIREBASE_DB_URL || !currentUser) return;
+      const ownerKey = normalizePhone(currentUser);
+      try {
+        const [balRes, reqRes] = await Promise.all([
+          fetch(`${FIREBASE_DB_URL}/balances/${encodeURIComponent(ownerKey)}.json`),
+          fetch(`${FIREBASE_DB_URL}/requests.json`)
+        ]);
+        const cloudBal = await balRes.json();
+        if (typeof cloudBal === "number") {
+          setUserBalance(ownerKey, cloudBal, false);
+        }
+        const reqData = await reqRes.json();
+        if (reqData && typeof reqData === "object") {
+          const mine = Object.values(reqData)
+            .filter((x) => normalizePhone(x.user || x.ownerPhone || "") === ownerKey)
+            .sort((a, b) => (b.id || 0) - (a.id || 0));
+          if (mine.length) {
+            saveRequests(mine.slice(0, 30), ownerKey);
+          }
+        }
+      } catch (err) {
+        console.warn("Firebase pull failed:", err);
+      }
+    }
+
     function renderWalletHistory() {
       const ownerKey = normalizePhone(currentUser) || "-";
       historyOwnerLabel.textContent = ownerKey;
@@ -1131,31 +1185,50 @@
         ? list.map((x) => `<div class="history-item"><span>${x.type} (${x.method}) • ${x.ownerPhone || x.user}</span><span>🪙 ${x.amount} - ${x.status || "Pending"}</span></div>`).join("")
         : `<div style="color:#a1a1aa;padding:6px 0;">ဤဖုန်းနံပါတ်/အကောင့်အတွက် မှတ်တမ်း မရှိသေးပါ</div>`;
     }
-    document.getElementById("walletForm").addEventListener("submit", (e) => {
+
+    document.getElementById("walletForm").addEventListener("submit", async (e) => {
       e.preventDefault(); sfxClick();
       const method = document.getElementById("walletMethod").value;
       const amount = Number(document.getElementById("walletAmount").value);
       const ref = document.getElementById("walletRef").value.trim();
+      const userKey = normalizePhone(currentUser);
       const ownerPhone = walletMode === "withdraw"
-        ? (normalizePhone(ref) || normalizePhone(currentUser))
-        : normalizePhone(currentUser);
-      const list = getRequests(ownerPhone);
-      list.unshift({
+        ? (normalizePhone(ref) || userKey)
+        : userKey;
+
+      const record = {
         id: Date.now(),
-        user: normalizePhone(currentUser),
+        user: userKey,
         ownerPhone,
         type: walletMode === "deposit" ? "ငွေသွင်း" : "ငွေထုတ်",
         method,
         amount,
         ref,
         status: "Pending"
-      });
-      saveRequests(list.slice(0, 30), ownerPhone);
+      };
+
+      const list = getRequests(userKey);
+      list.unshift(record);
+      saveRequests(list.slice(0, 30), userKey);
+
+      const allList = readJSON("ld_wallet_history_all", []);
+      allList.unshift(record);
+      writeJSON("ld_wallet_history_all", allList.slice(0, 200));
+
+      await pushRequestToFirebase(record);
       renderWalletHistory();
       walletMsg.style.color = "#86efac";
       walletMsg.textContent = `တင်ပြီးပါပြီ (🪙 ${amount} • ${method})`;
       e.target.reset();
     });
+
+    setInterval(() => {
+      if (!mainSection.classList.contains("hidden") && FIREBASE_DB_URL && currentUser) {
+        syncFromFirebase().then(() => {
+          if (!viewMap.wallet.classList.contains("hidden")) renderWalletHistory();
+        });
+      }
+    }, 5000);
   </script>
 </body>
 </html>
