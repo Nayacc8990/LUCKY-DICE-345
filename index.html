@@ -678,8 +678,8 @@
   </div>
 
   <script>
-    // Admin site (LUCKY-DICE-) နဲ့ တူညီတဲ့ Firebase Realtime Database URL ထည့်ပါ
-    const FIREBASE_DB_URL = ""; // ဥပမာ: "https://your-project-default-rtdb.firebaseio.com"
+    // Admin site နဲ့ တူညီတဲ့ Firebase Realtime Database URL
+    const FIREBASE_DB_URL = "https://luckydice345-934e4-default-rtdb.firebaseio.com";
 
     let soundOn = true;
     const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
@@ -1075,7 +1075,7 @@
       Object.entries(abcdBets).forEach(([k, amt]) => {
         const pick = hands[k];
         if (pick.score > dealer.score) delta += amt * pick.mult;
-        else if (pick.score < dealer.score) delta -= amt * dealer.mult;
+        else if (pick.score < dealer.score) delta -= amt * pick.mult;
       });
       updateCoins(delta, `ဒိုင် ${dealer.score} pt — ${delta >= 0 ? `စုစုပေါင်း +🪙 ${delta}` : `စုစုပေါင်း 🪙 ${delta}`}`, delta >= 0);
     });
@@ -1177,10 +1177,15 @@
         }
         const reqData = await reqRes.json();
         if (reqData && typeof reqData === "object") {
-          const mine = Object.values(reqData)
+          const mine = Object.entries(reqData)
+            .map(([firebaseKey, x]) => ({ ...(x || {}), firebaseKey }))
             .filter((x) => samePhoneLoose(x.user || x.ownerPhone || "", ownerKey))
-            .map((x) => ({ ...x, status: normalizeStatus(x.status) }))
-            .sort((a, b) => (b.id || 0) - (a.id || 0));
+            .map((x) => ({
+              ...x,
+              id: x.id || x.createdAt || x.firebaseKey,
+              status: normalizeStatus(x.status ?? x.state ?? x.result)
+            }))
+            .sort((a, b) => String(b.id).localeCompare(String(a.id), undefined, { numeric: true }));
           saveRequests(mine.slice(0, 30), ownerKey);
         }
       } catch (err) {
@@ -1197,9 +1202,9 @@
       });
       walletHistory.innerHTML = list.length
         ? list.map((x) => {
-            const st = normalizeStatus(x.status);
-            const color = st === "Success" ? "#86efac" : (st === "Rejected" ? "#fca5a5" : "#fde047");
-            return `<div class="history-item"><span>${x.type} (${x.method}) • ${x.ownerPhone || x.user}</span><span style="color:${color};font-weight:700;">🪙 ${x.amount} - ${st}</span></div>`;
+            const st = normalizeStatus(x.status ?? x.state ?? x.result);
+            const color = st === "Success" ? "#22c55e" : (st === "Rejected" ? "#fca5a5" : "#fde047");
+            return `<div class="history-item"><span>${x.type} (${x.method}) • ${x.ownerPhone || x.user}</span><span style="color:${color};font-weight:800;">🪙 ${x.amount} - ${st}</span></div>`;
           }).join("")
         : `<div style="color:#a1a1aa;padding:6px 0;">ဤဖုန်းနံပါတ်/အကောင့်အတွက် မှတ်တမ်း မရှိသေးပါ</div>`;
     }
